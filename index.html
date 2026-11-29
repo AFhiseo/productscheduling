@@ -5875,6 +5875,85 @@
       .a13-gempty .ge-plus { animation: afChip 360ms var(--e-enter) 120ms backwards; }
     }
     @keyframes afGeBar { from { transform: scaleX(.15); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+    /* v15.9 모바일 전수검사 수정 */
+    /* 내 작업: 한 줄 배치에서 카드가 화면 밖으로 밀리던 문제(1fr → minmax(0,1fr)) */
+    @media (max-width: 900px) {
+      .ww-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .ww-grid > *, .ww-side > *, .ww-add > *, .ww-tm > * { min-width: 0; }
+      .ww-add { flex-wrap: wrap; }
+      .ww-add select { flex: 1 1 120px; } .ww-add input { flex: 1 1 160px; }
+      .ww-tm { min-width: 0; }
+      /* 하단 탭: 아이폰 홈 표시줄 여백, 배지 위치, 선택 표시는 위쪽 막대 하나로 */
+      body.af-v12 #afSide { height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+      body.af-v12 .container { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      body.af-v12 #afSide .tab { position: relative; }
+      body.af-v12 #afSide .tab.active { background: transparent !important; }
+      body.af-v12 #afSide .tab .a13-nbadge { position: absolute; top: 5px; left: calc(50% + 5px); margin: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; border-radius: 8px; box-sizing: border-box; }
+      body.af-v12 #afSide .tab .a13-nbadge.dot { min-width: 8px; width: 8px; height: 8px; padding: 0; top: 8px; left: calc(50% + 8px); }
+    }
+    @media (max-width: 640px) {
+      /* 더보기 메뉴 판 */
+      #afMobMoreBg { position: fixed; inset: 0; z-index: 10070; background: var(--c-rgba-0-0-0-p2); }
+      #afMobMore { position: fixed; left: 8px; right: 8px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 10071; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 8px; border-radius: 16px; background: var(--af-white); box-shadow: 0 12px 32px var(--c-rgba-26-26-26-p16), 0 0 0 1px var(--af-line); }
+      #afMobMore .mm-it { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 68px; padding: 8px 4px; border: 0; border-radius: 12px; background: transparent; color: var(--af-head); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+      #afMobMore .mm-it svg { width: 22px; height: 22px; }
+      #afMobMore .mm-it.on { color: var(--af-accent); background: var(--af-accent-soft, var(--af-surface-3)); }
+      #afMobMore .mm-it:active { background: var(--af-surface-2); }
+      #afMobMore .mm-it:focus-visible { outline: 2px solid var(--af-accent-line, var(--af-accent)); outline-offset: -2px; }
+      body.af-v13 #afSide .a13-navs .mob-more.on, body.af-v13 #afSide .a13-navs .mob-more.cur { color: var(--af-accent); }
+      body.af-v13 #afSide .a13-navs .mob-more.cur::after { content: ''; position: absolute; left: 22%; right: 22%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--af-accent); }
+      .np-kbd { display: none !important; }
+      /* 배포 목록 행: 제목·상태 한 줄, 날짜·환경·내용 한 줄, 칩·동작·메모는 아래로 */
+      body .a13-dlist .a13-dhead { display: none !important; }
+      body .a13-dlist .a13-drow { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px; margin: 0 4px; min-height: 0; }
+      body .a13-dlist .a13-drow > * { min-width: 0; }
+      body .a13-dlist .a13-drow > .nm { flex: 1 1 calc(100% - 96px); order: 1; }
+      body .a13-dlist .a13-drow > div:nth-child(3) { flex: none; order: 2; margin-left: auto; }
+      body .a13-dlist .a13-drow > .dt { order: 3; font-size: 12px; }
+      body .a13-dlist .a13-drow > .ev { order: 4; }
+      body .a13-dlist .a13-drow > .ct { order: 5; }
+      body .a13-dlist .a13-drow > .sv { order: 6; }
+      body .a13-dlist .a13-drow > .pj { order: 7; flex: 1 1 100%; }
+      body .a13-dlist .a13-drow > .sv:empty, body .a13-dlist .a13-drow > .pj:empty, body .a13-dlist .a13-drow > .ct:empty { display: none; }
+      body .a13-dlist .a13-drow > .ac { order: 8; flex: 1 1 100%; justify-content: flex-start; opacity: 1 !important; }
+      body .a13-dlist .a13-dnote { order: 9; flex: 1 1 100%; margin: 4px 0 0; }
+      /* 팀 표: 이름·지금 상태 / 2주 부하 막대 두 줄 */
+      .a13-tt { margin: 0 0 16px; }
+      .a13-tt-h { display: none; }
+      .a13-tt-r { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 10px 14px; }
+      .a13-tt-r > .a13-tt-load { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+      .a13-tt-r > .n { display: none; }
+      .a13-tt-r > .a13-tt-now { grid-column: 2; grid-row: 1; justify-self: end; }
+      .a13-tt-x { padding-left: 0; }
+      .a13-tt-foot { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 14px; }
+      /* 안건 상세: 버튼 줄과 카드 머리 줄바꿈 */
+      #a13project .a13-pacts { flex-wrap: wrap; row-gap: 8px; }
+      #a13project .a13-card-h { flex-wrap: wrap; row-gap: 6px; }
+      #a13project .a13-card-h > h3 { white-space: nowrap; }
+      /* 간트 범례: 글자가 세로로 쪼개지던 문제 */
+      .a13-glg { display: block !important; flex: 1 1 100%; width: 100%; white-space: normal; line-height: 2; }
+      .a13-glg i { vertical-align: middle; margin: 0 4px 0 8px; position: static !important; }
+      /* 시트 아래 줄: 버튼이 화면 밖으로 나가던 문제 */
+      .a13-np > footer { flex-wrap: wrap; row-gap: 8px; padding-left: 16px; padding-right: 16px; }
+      .a13-np > footer .np-hint { flex: 1 1 100%; order: -1; }
+      .a13-np > footer .a13-btn { flex: 1 1 auto; }
+      /* 손가락으로 누르기 작은 버튼 키우기 */
+      .wl-quick > button, .rg-r > button, .notif-filter-chip, .a13-plinks .wl-link { min-height: 36px; }
+      .rg-r > button { min-width: 48px; }
+      .a13-pacts .a13-icbtn { min-width: 40px; }
+      a.a13-tc { display: inline-block; padding: 6px 0; }
+      #a13project .a13-card-h h3:has(.a13-phrisk) { flex-wrap: wrap; }
+      #a13project .a13-phrisk { display: flex; flex-wrap: wrap; row-gap: 4px; flex: 1 1 100%; margin: 6px 0 0; min-width: 0; }
+      #a13project .a13-phrisk .st-rk { white-space: nowrap; }
+      #issueDetailActions { flex-wrap: wrap; row-gap: 6px; }
+      .issue-detail-header { flex-wrap: wrap; row-gap: 8px; }
+      /* 작은 버튼은 모양을 그대로 두고 누르는 범위만 넓힌다 */
+      .name-row button, #notifPanel button, .issue-detail-header button, #detailBookmarkBtn, .ww-morning a, .top > input[type=checkbox] { position: relative; }
+      .name-row button::after, #notifPanel button::after, .issue-detail-header button::after, #detailBookmarkBtn::after, .ww-morning a::after { content: ''; position: absolute; inset: -10px -6px; }
+      .ai-ex .a13-chip { min-height: 36px; padding-left: 12px; padding-right: 12px; }
+      .issue-detail-header > button { min-height: 36px; }
+    }
 </style>
   <!-- Firebase SDK (정적 로딩) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -6450,6 +6529,17 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.9</span>
+              <span class="rn-version-title">모바일 화면 정리</span>
+              <span class="rn-version-date">2026-11-29</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>모바일: 하단 「더보기」가 탭 위에 뜨는 메뉴로 바뀌었습니다(현황·안건·스케줄·팀·지표). 내 작업 카드가 화면 오른쪽으로 잘리던 문제, 배포 목록 행 사이 빈칸, 팀 표 오른쪽 잘림, 간트 범례 글자 세로 쪼개짐, 안건 상세 버튼 줄과 배포 상세 아래 버튼이 화면 밖으로 나가던 문제를 고쳤습니다. 하단 탭 배지 위치와 아이폰 홈 표시줄 여백도 맞췄습니다</div>
+            </div>
+          </div>
+
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.8</span>
               <span class="rn-version-title">AI 옆 패널, 마감 기준 가져오기, 간트 오늘 버튼</span>
@@ -22944,7 +23034,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.8';
+    var AF_BUILD = 'v15.9';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -24429,7 +24519,8 @@ function renderNotifList() {
       [pick('[data-page="a13status"]'), pick('[data-page="a13projects"]'), pick('.tab[data-tab="schedule"]'), pick('.tab[data-tab="team"]'), kpi].forEach(function(n) { if (n) n.classList.add('mob-x'); });
       var mm = document.createElement('button'); mm.type = 'button'; mm.className = 'tab a13-nav mob-more'; mm.setAttribute('aria-expanded', 'false');
       mm.innerHTML = '<svg class="afs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>더보기';
-      mm.onclick = function(e) { e.stopPropagation(); var o = navs.classList.toggle('mob-open'); mm.setAttribute('aria-expanded', String(o)); };
+      mm.setAttribute('aria-haspopup', 'true'); mm.setAttribute('aria-controls', 'afMobMore');
+      mm.onclick = function(e) { e.stopPropagation(); A.mobMore(mm, navs); };
       navs.appendChild(mm);
       navs.addEventListener('click', function(e) { if (e.target.closest('.mob-x')) { navs.classList.remove('mob-open'); mm.setAttribute('aria-expanded', 'false'); } });
       var keys = { a13work: 'W', a13status: 'H', a13log: 'L', a13projects: 'P', a13issues: 'I', a13deploy: 'D', schedule: 'S', team: 'T' };
@@ -26488,7 +26579,7 @@ function renderNotifList() {
           '<div class="np-f"><span>실제 결과</span><textarea class="a13-input is-act" placeholder="실제로는 어떻게 되나요?"></textarea></div></div>' +
         '<div class="np-f"><span>첨부 <em>스크린샷·영상 — 끌어 놓기 · 붙여넣기(⌘V) · 눌러서 선택</em></span><div class="a13-drop" tabindex="0" role="button">파일을 끌어 놓거나 눌러서 선택</div><input type="file" class="is-file" multiple accept="image/*,video/*" hidden><div id="createIssueAttachmentGrid" class="create-issue-attachments"></div></div>' +
       '</div>' +
-      '<footer><span class="np-hint">Enter 등록 · Esc 닫기</span><button class="a13-btn np-cancel">취소</button><button class="a13-btn np-more">등록하고 하나 더</button><button class="a13-btn pri np-ok">등록</button></footer></aside>';
+      '<footer><span class="np-hint np-kbd">Enter 등록 · Esc 닫기</span><button class="a13-btn np-cancel">취소</button><button class="a13-btn np-more">등록하고 하나 더</button><button class="a13-btn pri np-ok">등록</button></footer></aside>';
     document.body.appendChild(wrap);
     try { _lockBodyScroll(); } catch (e) {}
     var P = wrap.querySelector('.a13-np'), q1 = function(s) { return P.querySelector(s); };
@@ -28020,6 +28111,42 @@ function renderNotifList() {
     area.appendChild(d);
   };
   (function() { try { var rg2 = window.renderGantt; if (typeof rg2 === 'function' && !rg2._ge) { window.renderGantt = function() { var r = rg2.apply(this, arguments); try { setTimeout(A.ganttEmpty, 30); } catch (e) {} return r; }; window.renderGantt._ge = 1; } } catch (e) {} })();
+
+  // ═══ v15.9 모바일: 더보기 메뉴 판 ═══
+  A.mobMore = function(btn, navs) {
+    var p = document.getElementById('afMobMore'), bg = document.getElementById('afMobMoreBg');
+    var close = function(focusBack) {
+      var pp = document.getElementById('afMobMore'), bb = document.getElementById('afMobMoreBg');
+      if (pp) pp.remove(); if (bb) bb.remove(); btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on');
+      document.removeEventListener('keydown', onKey, true); if (focusBack) try { btn.focus(); } catch (e) {}
+    };
+    var onKey = function(e) { if (e.key === 'Escape') { e.stopPropagation(); close(true); } };
+    if (p) { close(false); return; }
+    var items = [].filter.call(navs.querySelectorAll('.mob-x'), function(n) { return n.offsetParent !== null || n.classList.contains('mob-x'); });
+    bg = document.createElement('div'); bg.id = 'afMobMoreBg'; bg.onclick = function() { close(false); };
+    p = document.createElement('div'); p.id = 'afMobMore'; p.setAttribute('role', 'menu'); p.setAttribute('aria-label', '더보기 메뉴');
+    items.forEach(function(o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mm-it' + (o.classList.contains('active') ? ' on' : ''); b.setAttribute('role', 'menuitem');
+      var ic = o.querySelector('svg'); if (ic) b.appendChild(ic.cloneNode(true));
+      var lb = document.createElement('span'); lb.textContent = [].map.call(o.childNodes, function(c) { return c.nodeType === 3 ? c.textContent : (c.classList && (c.classList.contains('a13-sr') || c.classList.contains('a13-nbadge')) ? '' : (c.tagName === 'svg' ? '' : c.textContent)); }).join('').trim(); b.appendChild(lb);
+      b.onclick = function() { close(false); setTimeout(function() { o.click(); }, 0); };
+      p.appendChild(b);
+    });
+    document.body.appendChild(bg); document.body.appendChild(p);
+    btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
+    document.addEventListener('keydown', onKey, true);
+    if (window.matchMedia && matchMedia('(hover: hover)').matches) setTimeout(function() { var f = p.querySelector('.mm-it'); if (f) f.focus(); }, 30);
+  };
+  // 지금 화면이 더보기 안 메뉴(현황·안건·스케줄·팀)이면 「더보기」 탭을 선택 상태로
+  (function() {
+    var hook = function() {
+      var navs = document.querySelector('.a13-navs'), mm = navs && navs.querySelector('.mob-more'); if (!mm) { setTimeout(hook, 800); return; }
+      var upd = function() { mm.classList.toggle('cur', !!navs.querySelector('.mob-x.active')); };
+      try { new MutationObserver(function() { clearTimeout(mm._t); mm._t = setTimeout(upd, 10); }).observe(navs, { attributes: true, subtree: true, attributeFilter: ['class'] }); } catch (e) {}
+      upd();
+    };
+    hook();
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
 

@@ -5954,6 +5954,11 @@
       .ai-ex .a13-chip { min-height: 36px; padding-left: 12px; padding-right: 12px; }
       .issue-detail-header > button { min-height: 36px; }
     }
+
+    /* v15.10 하단 탭 6칸: 360 폭에서도 글자가 한 줄에 들어가게 */
+    @media (max-width: 640px) {
+      body.af-v13 #afSide .a13-navs > .tab:not(.mob-x) { flex: 1 1 0; min-width: 0; padding-left: 0; padding-right: 0; font-size: 11px; letter-spacing: -0.2px; white-space: nowrap; }
+    }
 </style>
   <!-- Firebase SDK (정적 로딩) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -6529,6 +6534,17 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.10</span>
+              <span class="rn-version-title">모바일 하단 탭에 안건·스케줄</span>
+              <span class="rn-version-date">2026-11-29</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>모바일 하단 탭을 내 작업·업무일지·안건·스케줄·이슈로 바꿨습니다. 현황·배포·팀·지표 대시보드는 「더보기」에 있습니다</div>
+            </div>
+          </div>
+
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.9</span>
               <span class="rn-version-title">모바일 화면 정리</span>
@@ -23034,7 +23050,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.9';
+    var AF_BUILD = 'v15.10';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -24516,7 +24532,8 @@ function renderNotifList() {
       var order = [lab('내 일'), pick('[data-page="a13work"]'), pick('[data-page="a13log"]'), lab('팀'), pick('[data-page="a13status"]'), pick('[data-page="a13projects"]'), pick('.tab[data-tab="schedule"]'), pick('[data-page="a13issues"]'), pick('[data-page="a13deploy"]'), pick('.tab[data-tab="team"]'), lab('바로가기'), kpi];
       order.forEach(function(n) { if (n) navs.appendChild(n); });
       // v15.5 모바일 아래 메뉴는 내 작업·현황·이슈·배포 + 더보기. 나머지는 더보기를 누르면 한 줄 더 열림
-      [pick('[data-page="a13status"]'), pick('[data-page="a13projects"]'), pick('.tab[data-tab="schedule"]'), pick('.tab[data-tab="team"]'), kpi].forEach(function(n) { if (n) n.classList.add('mob-x'); });
+      // v15.10 하단 탭: 내 작업·업무일지·안건·스케줄·이슈 + 더보기(현황·배포·팀·지표)
+      [pick('[data-page="a13status"]'), pick('[data-page="a13deploy"]'), pick('.tab[data-tab="team"]'), kpi].forEach(function(n) { if (n) n.classList.add('mob-x'); });
       var mm = document.createElement('button'); mm.type = 'button'; mm.className = 'tab a13-nav mob-more'; mm.setAttribute('aria-expanded', 'false');
       mm.innerHTML = '<svg class="afs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>더보기';
       mm.setAttribute('aria-haspopup', 'true'); mm.setAttribute('aria-controls', 'afMobMore');
@@ -28137,7 +28154,7 @@ function renderNotifList() {
     document.addEventListener('keydown', onKey, true);
     if (window.matchMedia && matchMedia('(hover: hover)').matches) setTimeout(function() { var f = p.querySelector('.mm-it'); if (f) f.focus(); }, 30);
   };
-  // 지금 화면이 더보기 안 메뉴(현황·안건·스케줄·팀)이면 「더보기」 탭을 선택 상태로
+  // 지금 화면이 더보기 안 메뉴(현황·배포·팀)이면 「더보기」 탭을 선택 상태로
   (function() {
     var hook = function() {
       var navs = document.querySelector('.a13-navs'), mm = navs && navs.querySelector('.mob-more'); if (!mm) { setTimeout(hook, 800); return; }

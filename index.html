@@ -5983,6 +5983,10 @@
     .a13-np.wla .wla-where li { min-width: 0; padding: 10px 12px; border: 1px solid var(--af-line); border-radius: 10px; }
     .a13-np.wla .wla-where li > b { display: block; font-size: 13px; color: var(--af-head); }
     .a13-np.wla .wla-where li > span { display: block; font-size: 12px; color: var(--af-body); margin-top: 2px; }
+    .a13-np.wla .wla-tools li > span + span, .a13-np.wla .wla-tools li > .wla-code + span, .a13-np.wla .wla-tools li > .a13-btn + span { margin-top: 8px; }
+    .a13-np.wla .wla-tools li > .a13-btn { margin-top: 2px; }
+    .a13-np.wla .wla-key + .wla-key { margin-top: 6px; }
+    .a13-np.wla .wla-tx { width: 100%; font-size: 12px; line-height: 1.5; margin: 6px 0; }
     .a13-np.wla .wla-s > .a13-btn { margin-top: 2px; }
     .a13-np.wla .wla-steps, .a13-np.wla .wla-what { margin: 10px 0 6px; padding-left: 20px; font-size: 13px; color: var(--af-body); line-height: 1.6; }
     .a13-np.wla .wla-steps li + li, .a13-np.wla .wla-what li + li { margin-top: 4px; }
@@ -6570,6 +6574,18 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.16</span>
+              <span class="rn-version-title">개인 계정 Claude·ChatGPT에서 보내기</span>
+              <span class="rn-version-date">2026-11-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">추가</span>키를 만들면 Claude 커넥터 주소가 함께 나옵니다. Claude 앱(개인 계정 포함)에 커넥터로 넣으면 「업무일지 보내」로 바로 보내고, 예약 작업으로 매일 자동으로 보낼 수 있습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">추가</span>ChatGPT는 나만의 GPT에 작업(URL에서 가져오기)으로 연결합니다. 지침 문구와 주소를 화면에서 복사할 수 있습니다</div>
+            </div>
+          </div>
+
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.15</span>
               <span class="rn-version-title">자동 기록, 설치 한 번으로 매일</span>
@@ -23145,7 +23161,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.15';
+    var AF_BUILD = 'v15.16';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28485,24 +28501,39 @@ function renderNotifList() {
     var ccCmd = 'mkdir -p ~/.claude && printf "\\n" >> ~/.claude/CLAUDE.md && pbpaste >> ~/.claude/CLAUDE.md';
     var cxCmd = 'mkdir -p ~/.codex && printf "\\n" >> ~/.codex/AGENTS.md && pbpaste >> ~/.codex/AGENTS.md';
     var cmds = [['미리보기(보내지 않음)', 'python3 ~/.config/af-worklog/af_worklog.py --dry-run'], ['지금 보내기', 'python3 ~/.config/af-worklog/af_worklog.py --run'], ['설정·마지막 실행 보기', 'python3 ~/.config/af-worklog/af_worklog.py --status'], ['회사 폴더 다시 고르기·시각 바꾸기', 'AFWL_TIME=19:00 ' + instCmd], ['끄기', instCmd + ' -s -- --uninstall']];
+    var oaUrl = A.WLAPI + '/openapi.json';
+    var claudeTask = ['매일 이 시각에 실행: 오늘(한국 시간) 내 Claude 대화 중 어바웃피싱 회사 업무만 골라 「어바웃피싱 업무일지」 커넥터로 보낸다. 나에게 확인을 묻지 않는다.',
+      '1. recent_chats 로 오늘 바뀐 대화를 본다. 회사 일인지 애매한 것만 내용을 짧게 확인한다.',
+      '2. 개인 일(개인 프로젝트·개인 사업·이직·포트폴리오·개인 일정·쇼핑·운세 등)은 넣지 않는다. 한 대화에 섞여 있으면 회사 일 부분만 쓴다. 애매하면 넣지 않는다.',
+      '3. 같은 일은 합쳐 1~8건, 결과 중심 한 줄로 정리한다. 안건 번호(P숫자)는 분명할 때만 넣는다. 비밀번호·키·고객 개인정보·코드 원문은 넣지 않는다.',
+      '4. 커넥터의 list_my_worklog 로 오늘 이미 보낸 항목을 보고 같은 일은 뺀 뒤 send_worklog 로 보낸다. 넣을 것이 없으면 보내지 않는다.'].join('\n');
+    var gptInst = ['너는 어바웃피싱 업무일지 기록 도우미다.', '「업무일지 보내」 또는 「오늘 한 일 보내」라고 하면 이 대화에서 오늘(한국 시간) 내가 한 어바웃피싱 회사 업무만 골라 sendWorklog 로 바로 보낸다. 확인을 묻지 않는다.',
+      '개인 일(개인 프로젝트·개인 사업·이직·포트폴리오·개인 일정·쇼핑 등)은 넣지 않는다. 같은 일은 합쳐 1~8건, 결과 중심 한 줄. 안건 번호(P숫자)는 분명할 때만 project 에. 비밀번호·키·고객 개인정보·코드 원문은 넣지 않는다.',
+      '보내기 전에 getMyWorklog 로 오늘 이미 보낸 항목을 보고 같은 일은 뺀다. client 는 chatgpt 로 보낸다. 보낸 뒤 received 수를 한 줄로 알려 준다.'].join('\n');
     var code = function(v) { return '<div class="wla-code"><code>' + esc(v) + '</code><button class="a13-btn sm wla-copy" data-v="' + esc(v) + '">복사</button></div>'; };
     var wrap = document.createElement('div'); wrap.id = 'a13WLA'; wrap.className = 'a13-np-bg';
-    wrap.innerHTML = '<aside class="a13-np wla" role="dialog" aria-modal="true" aria-label="자동 기록 연결"><header><div><h2>자동 기록 연결</h2><p>한 번 설치하면 매일 저녁 내 맥이 회사 폴더에서 한 일을 정리해 보내고, 10분 안에 내 업무일지에 안건별로 들어갑니다. 확인을 묻지 않습니다. 회사 폴더로 고른 곳 밖의 작업은 읽지도 보내지도 않습니다.</p></div><button class="x" aria-label="닫기">×</button></header>' +
+    wrap.innerHTML = '<aside class="a13-np wla" role="dialog" aria-modal="true" aria-label="자동 기록 연결"><header><div><h2>자동 기록 연결</h2><p>쓰는 AI에 한 번 연결해 두면 회사 일만 골라 내 업무일지에 안건별로 넣습니다. 개인 계정의 Claude·ChatGPT도 되고, 맥에서 매일 자동으로 보낼 수도 있습니다. 확인을 묻지 않고, 개인 일은 넣지 않습니다.</p></div><button class="x" aria-label="닫기">×</button></header>' +
       '<div class="body">' +
-      '<section class="wla-s"><h3><span class="n">1</span>내 키 만들기</h3><p class="a13-hint">키는 이 화면에서 한 번만 보입니다. 서버에는 알아볼 수 없게 바꾼 값만 저장됩니다. 키를 만든 뒤 이 창을 닫지 말고 2번으로 가세요.</p><div class="wla-keys" aria-live="polite">불러오는 중…</div>' +
+      '<section class="wla-s"><h3><span class="n">1</span>내 키 만들기</h3><p class="a13-hint">키는 이 화면에서 한 번만 보입니다. 서버에는 알아볼 수 없게 바꾼 값만 저장됩니다. 키를 만들면 Claude 커넥터 주소도 함께 나옵니다. 이 창을 닫지 말고 2번으로 가세요.</p><div class="wla-keys" aria-live="polite">불러오는 중…</div>' +
       '<div class="wla-new"><input class="a13-input wla-label" placeholder="어느 PC인지 (예: 회사 맥북)" maxlength="40" aria-label="키 이름"><button class="a13-btn pri wla-make">새 키 만들기</button></div><div class="wla-out" aria-live="polite"></div></section>' +
-      '<section class="wla-s"><h3><span class="n">2</span>맥에 설치</h3><p class="a13-hint">아래 명령을 맥 터미널에 붙여 넣고 실행하세요. 차례로 묻는 것에 답하면 끝납니다.</p>' + code(instCmd) +
-      '<ol class="wla-steps"><li>키를 물으면 1번의 「키 복사」를 누르고 터미널에 붙여 넣습니다(화면에는 보이지 않습니다).</li><li>내 맥의 git 저장소 목록이 나오면 회사 일을 하는 폴더 번호만 고릅니다. 목록에 없는 회사 폴더는 경로로 적습니다.</li><li>개인 프로젝트 이름처럼 빼야 할 단어가 있으면 적습니다.</li></ol>' +
-      '<p class="a13-hint">설치가 끝나면 바로 한 번 보내고, 그다음부터 매일 19:00에 자동으로 보냅니다. 맥이 잠자기였으면 깨어날 때, 꺼져 있었으면 다음 실행 때 밀린 날까지 그 날짜로 보냅니다. 처음 자동 실행 때 「python3이(가) 폴더에 접근하려고 합니다」 창이 뜨면 허용하세요.</p></section>' +
+      '<section class="wla-s"><h3><span class="n">2</span>쓰는 AI에 연결</h3><p class="a13-hint">쓰는 것만 하면 됩니다. 여러 개를 써도 같은 일은 한 번만 들어갑니다.</p><ul class="wla-where wla-tools">' +
+      '<li><b>Claude 앱 (개인 계정 포함)</b><span>설정 → 커넥터 → 사용자 지정 커넥터 추가에서 이름은 「어바웃피싱 업무일지」, 주소는 1번에서 받은 Claude 커넥터 주소를 넣습니다. 그다음 아무 대화에서 「업무일지 보내」라고 하면 됩니다.</span>' +
+      '<span>매일 자동으로 보내려면 Claude 앱 예약 작업을 매일 19시로 만들고 아래 문구를 넣으세요. 클라우드에서 돌아서 컴퓨터를 켜 두지 않아도 됩니다.</span><textarea class="a13-input wla-tx wla-ctask" rows="5" readonly aria-label="Claude 예약 작업 문구">' + esc(claudeTask) + '</textarea><button class="a13-btn sm wla-copy" data-v="' + esc(claudeTask) + '">예약 작업 문구 복사</button></li>' +
+      '<li><b>ChatGPT (Plus 이상, 개인 계정 포함)</b><span>GPT 만들기 → 구성에서 이름을 「어바웃피싱 업무일지」로 하고, 새 작업 만들기 → 「URL에서 가져오기」에 아래 주소를 넣습니다. 인증은 API 키, 인증 유형은 Bearer로 하고 1번의 키를 붙여 넣습니다. 지침에는 아래 문구를 넣고 「나만 보기」로 저장합니다.</span>' + code(oaUrl) +
+      '<textarea class="a13-input wla-tx wla-gpt" rows="4" readonly aria-label="GPT 지침">' + esc(gptInst) + '</textarea><button class="a13-btn sm wla-copy" data-v="' + esc(gptInst) + '">GPT 지침 복사</button>' +
+      '<span>하루 끝에 아무 대화에서 「@어바웃피싱 업무일지 오늘 한 일 보내」라고 하면 됩니다. ChatGPT는 매일 자동 실행이 안 돼서 한 번은 직접 불러야 합니다.</span></li>' +
+      '<li><b>맥에서 매일 자동 (Cursor·Claude Code·Codex(GPT))</b><span>아래 명령을 맥 터미널에서 실행하고, 키를 물으면 1번의 「키 복사」로 붙여 넣은 뒤 회사 폴더 번호와 제외 단어를 답합니다.</span>' + code(instCmd) +
+      '<span>설치가 끝나면 바로 한 번 보내고, 그다음부터 매일 19:00에 자동으로 보냅니다. 맥이 잠자기였으면 깨어날 때, 꺼져 있었으면 다음 실행 때 밀린 날까지 그 날짜로 보냅니다. 회사 폴더로 고른 곳 밖의 작업은 읽지도 보내지도 않습니다. 처음 자동 실행 때 「python3이(가) 폴더에 접근하려고 합니다」 창이 뜨면 허용하세요.</span></li></ul></section>' +
       '<section class="wla-s"><h3><span class="n">3</span>무엇을 보내나</h3><ul class="wla-what">' +
-      '<li>고른 회사 폴더의 git 기록: 내 커밋, 푸시 전 커밋, 커밋 전 변경</li>' +
+      '<li>Claude·ChatGPT: 대화 중 회사 업무만 골라 보냅니다. 개인 일은 넣지 않도록 연결 쪽 규칙에 적혀 있습니다</li>' +
+      '<li>맥: 고른 회사 폴더의 git 기록(내 커밋, 푸시 전 커밋, 커밋 전 변경)</li>' +
       '<li>Claude Code와 Codex(GPT) 작업 기록 중 회사 폴더 안에서 한 것만. 회사 폴더 밖에서 한 대화는 읽지 않습니다</li>' +
       '<li>Cursor로 한 작업은 git 변경으로 잡힙니다</li>' +
       '<li>제외 단어가 들어간 근거와 항목은 요약 전과 후에 두 번 뺍니다</li>' +
       '<li>정리는 맥에 있는 Claude Code, Codex(GPT), Cursor CLI 중 하나로 합니다. 셋 다 없으면 커밋 제목으로 간단히 정리합니다</li></ul>' +
-      '<p class="a13-hint">ChatGPT와 Claude 앱의 대화창, 예약 작업은 회사 네트워크 설정 때문에 이 서버로 보낼 수 없습니다.</p><div class="wla-stat" aria-live="polite"></div><button class="a13-btn sm wla-pull">지금 가져오기</button></section>' +
-      '<section class="wla-s"><h3><span class="n">4</span>관리 명령</h3><ul class="wla-where">' + cmds.map(function(c) { return '<li><b>' + esc(c[0]) + '</b>' + code(c[1]) + '</li>'; }).join('') + '</ul></section>' +
-      '<section class="wla-s"><h3><span class="n">5</span>원할 때 직접 보내기 (선택)</h3><p class="a13-hint">자동 실행과 별도로, 작업 중에 「업무일지 보내」라고 해서 바로 보내고 싶으면 아래 규칙을 쓰는 도구에 넣으세요. 확인 없이 바로 보냅니다.</p><textarea class="a13-input wla-prompt" rows="8" readonly aria-label="업무일지 보내기 규칙">' + esc(prompt) + '</textarea><button class="a13-btn sm wla-copy" data-v="' + esc(prompt) + '">규칙 복사</button>' +
+      '<p class="a13-hint">키와 Claude 커넥터 주소는 비밀번호처럼 다루세요. 남에게 보내거나 문서에 붙여 넣지 말고, 샜다면 1번에서 그 키를 지우고 새로 만드세요.</p><div class="wla-stat" aria-live="polite"></div><button class="a13-btn sm wla-pull">지금 가져오기</button></section>' +
+      '<section class="wla-s"><h3><span class="n">4</span>맥 관리 명령</h3><ul class="wla-where">' + cmds.map(function(c) { return '<li><b>' + esc(c[0]) + '</b>' + code(c[1]) + '</li>'; }).join('') + '</ul></section>' +
+      '<section class="wla-s"><h3><span class="n">5</span>맥 도구에서 직접 보내기 (선택)</h3><p class="a13-hint">맥 설치와 별도로, Cursor·Claude Code·Codex 작업 중에 「업무일지 보내」라고 해서 바로 보내고 싶으면 아래 규칙을 쓰는 도구에 넣으세요. 확인 없이 바로 보냅니다.</p><textarea class="a13-input wla-prompt" rows="8" readonly aria-label="업무일지 보내기 규칙">' + esc(prompt) + '</textarea><button class="a13-btn sm wla-copy" data-v="' + esc(prompt) + '">규칙 복사</button>' +
       '<ul class="wla-where"><li><b>Cursor</b><span>설정 → Rules → User Rules 에 붙여 넣기</span></li><li><b>Claude Code</b><span>규칙을 복사한 뒤 터미널에서 실행(모든 프로젝트에 적용)</span>' + code(ccCmd) + '</li><li><b>Codex (GPT)</b><span>규칙을 복사한 뒤 터미널에서 실행(~/.codex/AGENTS.md, 모든 프로젝트에 적용). VS Code·Cursor의 Codex 확장도 같은 파일을 씁니다</span>' + code(cxCmd) + '</li></ul></section>' +
       '<details class="wla-spec"><summary>API 명세 (개발자용)</summary><div class="wla-specb">' +
       '<p><b>POST</b> <code>' + esc(url) + '</code></p><p>헤더 <code>Authorization: Bearer 내 키</code>, <code>Content-Type: application/json</code></p>' +
@@ -28540,8 +28571,11 @@ function renderNotifList() {
         var hash = Array.prototype.map.call(new Uint8Array(hb), function(x) { return ('0' + x.toString(16)).slice(-2); }).join('');
         return wlApi('/v1/keys', { hash: hash, memberId: me(), memberName: (meObj() || {}).name || '', label: P.querySelector('.wla-label').value.trim() });
       }).then(function() {
-        out.innerHTML = '<div class="wla-key"><input class="a13-input" readonly value="' + esc(key) + '" aria-label="새 키"><button class="a13-btn pri sm wla-kc">키 복사</button></div><p class="a13-hint wla-warn">이 창을 닫으면 키를 다시 볼 수 없습니다. 2번 설치 명령이 키를 물으면 「키 복사」를 눌러 붙여 넣으세요. 채팅·문서·AI 대화에는 붙여 넣지 마세요.</p>';
-        var kc = out.querySelector('.wla-kc'), ki = out.querySelector('input'); kc.dataset.l = '키 복사'; kc.onclick = function() { copy(ki.value, kc); }; ki.onfocus = function() { ki.select(); };
+        out.innerHTML = '<div class="wla-key"><input class="a13-input" readonly value="' + esc(key) + '" aria-label="새 키"><button class="a13-btn pri sm wla-kc">키 복사</button></div>' +
+          '<div class="wla-key"><input class="a13-input wla-cu" readonly value="' + esc(A.WLAPI + '/mcp/' + key) + '" aria-label="Claude 커넥터 주소"><button class="a13-btn sm wla-kc2">Claude 커넥터 주소 복사</button></div>' +
+          '<p class="a13-hint wla-warn">이 창을 닫으면 키와 주소를 다시 볼 수 없습니다. 키는 ChatGPT GPT 작업과 맥 설치에, 커넥터 주소는 Claude 앱에 씁니다. 채팅·문서에는 붙여 넣지 마세요.</p>';
+        var kc = out.querySelector('.wla-kc'), ki = out.querySelector('input'); kc.dataset.l = '키 복사'; kc.onclick = function() { copy(ki.value, kc); };
+        var kc2 = out.querySelector('.wla-kc2'), cu = out.querySelector('.wla-cu'); kc2.dataset.l = 'Claude 커넥터 주소 복사'; kc2.onclick = function() { copy(cu.value, kc2); }; cu.onfocus = function() { cu.select(); }; ki.onfocus = function() { ki.select(); };
         key = null; btn.disabled = false; loadKeys();
       }, function(e) { btn.disabled = false; out.innerHTML = '<p class="ai-err">' + esc(e.msg || '만들지 못했습니다') + '</p>'; });
     };

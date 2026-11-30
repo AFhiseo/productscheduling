@@ -5968,6 +5968,27 @@
     .a13-np .np-lk-add .np-lk-etc { flex: 0 1 140px; min-width: 0; }
     .a13-np .np-lk-add .np-lk-etc[hidden] { display: none; }
     @media (max-width: 640px) { .a13-np .np-lk-add.etc .np-lk-etc { flex: 1 1 calc(100% - 98px); } .a13-np .np-lk-add.etc .np-lk-url { flex: 1 1 calc(100% - 72px); } }
+
+    /* v15.12 자동 기록 연결 */
+    .wl-src.au { color: var(--af-accent); background: var(--af-accent-soft, var(--af-surface-3)); }
+    .wl-autobtn { margin-left: auto; }
+    .a13-np.wla .wla-s { padding: 4px 0 16px; border-bottom: 1px solid var(--af-line); margin-bottom: 14px; }
+    .a13-np.wla .wla-s h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 15px; color: var(--af-head); }
+    .a13-np.wla .wla-s h3 .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--af-accent-soft, var(--af-surface-3)); color: var(--af-accent); font-size: 12px; }
+    .a13-np.wla .wla-new, .a13-np.wla .wla-key, .a13-np.wla .wla-code { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .a13-np.wla .wla-new input, .a13-np.wla .wla-key input { flex: 1; min-width: 0; }
+    .a13-np.wla .wla-code code { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; background: var(--af-surface-2); font-size: 12px; overflow-x: auto; white-space: nowrap; }
+    .a13-np.wla .wla-prompt { width: 100%; font-size: 12px; line-height: 1.5; margin: 6px 0; }
+    .a13-np.wla .wla-kl { list-style: none; margin: 6px 0 0; padding: 0; }
+    .a13-np.wla .wla-kl li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 6px 0; }
+    .a13-np.wla .wla-kl li .wla-rv { margin-left: auto; }
+    .a13-np.wla .wla-warn { color: var(--af-danger, var(--c-d93025)); }
+    .a13-np.wla .a13-hint { display: block; white-space: normal; overflow-wrap: anywhere; margin: 2px 0 0; }
+    .a13-np.wla .ai-err { font-size: 13px; color: var(--af-danger, var(--c-d93025)); margin: 4px 0; }
+    .a13-np.wla .wla-stat { margin: 8px 0; font-size: 13px; color: var(--af-body); }
+    .a13-np.wla .wla-specb table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0; }
+    .a13-np.wla .wla-specb td, .a13-np.wla .wla-specb th { border-bottom: 1px solid var(--af-line); padding: 6px 4px; text-align: left; vertical-align: top; }
+    @media (max-width: 640px) { .a13-np.wla .wla-new, .a13-np.wla .wla-code { flex-wrap: wrap; } .wl-autobtn { margin-left: 0; } }
 </style>
   <!-- Firebase SDK (정적 로딩) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -6543,6 +6564,17 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.12</span>
+              <span class="rn-version-title">업무일지 자동 기록 연결</span>
+              <span class="rn-version-date">2026-11-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">추가</span>업무일지 「자동 기록 연결」: 내 PC의 Claude 예약 작업이 그날 한 일(커밋 전 작업 포함)을 보내면, 대시보드를 열 때 내 업무일지에 안건별로 들어갑니다. 키 만들기, 예약 작업 문구, 연결 확인을 한 화면에서 합니다. 프로젝트를 고치면 다음부터 같은 저장소·브랜치는 같은 안건으로 분류합니다</div>
+            </div>
+          </div>
+
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.11</span>
               <span class="rn-version-title">업무일지에 그날 배포 가져오기, 뒤로가기</span>
@@ -23072,7 +23104,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.11';
+    var AF_BUILD = 'v15.12';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -26991,7 +27023,7 @@ function renderNotifList() {
   function wlPrevWork(date) { var d = wlAdd(date, -1); while (wlDow(d) === 0 || wlDow(d) === 6) d = wlAdd(d, -1); return d; }
   function wlDaysBetween(a, b) { return Math.round((dOnly(b) - dOnly(a)) / 864e5); }
   function wlId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function wlItems(o) { return Object.keys(o || {}).map(function(k) { var v = o[k] || {}; return { id: k, t: v.t || '', d: !!v.d, o: v.o || 0, c: v.c || '', p: v.p || '', r: v.r || '', n: v.n || '' }; }).filter(function(x) { return x.t; }).sort(function(a, b) { return a.o - b.o; }); }
+  function wlItems(o) { return Object.keys(o || {}).map(function(k) { var v = o[k] || {}; return { id: k, t: v.t || '', d: !!v.d, o: v.o || 0, c: v.c || '', p: v.p || '', r: v.r || '', n: v.n || '', g: v.g || '' }; }).filter(function(x) { return x.t; }).sort(function(a, b) { return a.o - b.o; }); }
   function wlDay(mid, date) { return ((A.wl[mid] || {}).days || {})[date] || null; }
   function wlWk(mid, key) { return ((A.wl[mid] || {}).weeks || {})[key] || null; }
   function wlNode(mid, kind, key) { return kind === 'w' ? wlWk(mid, key) : wlDay(mid, key); }
@@ -27387,6 +27419,7 @@ function renderNotifList() {
   };
   A.wlSetProj = function(kind, id, pid) {
     var mid = me(), key = wlKeyOf(kind); var p = {}; p['plan/' + id + '/p'] = pid || null; wlWrite(mid, wlBase(kind, key), p); closePop(); wlRefresh(kind);
+    try { var it0 = ((wlNode(mid, kind, key) || {}).plan || {})[id]; if (it0 && it0.g && String(it0.r || '').indexOf('auto:') === 0 && pid && pid !== '_adhoc') A.wlAutoLearn(it0.g, pid); } catch (e) {}
   };
   A.wlProjPop = function(ev, kind, id) {
     if (ev && ev.stopPropagation) ev.stopPropagation();
@@ -27474,6 +27507,7 @@ function renderNotifList() {
     if (!r) return '';
     if (r.indexOf('week:') === 0) return '<span class="wl-src wk" title="이번주 계획에서 가져옴">주간</span>';
     if (r.indexOf('tpl:') === 0) return '<span class="wl-src tp" title="반복 항목">↻ 반복</span>';
+    if (r.indexOf('auto:') === 0) return '<span class="wl-src au" title="개발 PC 예약 작업에서 자동으로 기록">자동</span>';
     if (r.indexOf('meet:') === 0) return '<span class="wl-src mt" title="구글 캘린더 회의">회의</span>';
     return '<span class="wl-src">' + (r.indexOf('task:') === 0 ? '태스크' : r.indexOf('deploy:') === 0 ? '배포' : '이슈') + '</span>';
   }
@@ -27823,6 +27857,7 @@ function renderNotifList() {
     var tabs = [['mine', '내 일지'], ['team', '팀 보기'], ['weekly', '주간 정리']];
     var h = '<div class="a13-ph wl-ph"><div><h1>업무일지</h1><p>오늘 계획과 한 일을 적으면 팀 보기와 주간 정리에 자동으로 모입니다</p></div></div><div class="wl-top"><div class="a13-seg wl-tabs" role="tablist">' + tabs.map(function(t) { return '<button role="tab" aria-selected="' + (u.tab === t[0]) + '" class="' + (u.tab === t[0] ? 'on' : '') + '" onclick="AF13.wlTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div>';
     if (u.tab !== 'weekly') h += '<div class="wl-date"><button class="a13-btn" onclick="AF13.wlNav(-1)" aria-label="전날">‹</button><input type="date" class="a13-input" value="' + u.date + '" onchange="AF13.wlDate(this.value)" aria-label="날짜"><button class="a13-btn" onclick="AF13.wlNav(1)" aria-label="다음날">›</button><button class="a13-btn" onclick="AF13.wlNav(0)"' + (u.date === wlToday() ? ' disabled' : '') + '>오늘</button></div>';
+    if (u.tab === 'mine' && (u.who || me()) === me()) h += '<button class="a13-btn sm ghost wl-autobtn" onclick="AF13.wlAutoSheet()" title="개발 PC에서 한 작업을 매일 자동으로 업무일지에 넣기">자동 기록 연결</button>';
     if (u.tab === 'mine') h += '<label class="wl-wholbl">다른 사람 일지<select class="a13-input wl-who" onchange="AF13.wlWho(this.value)">' + wlMembers().map(function(m) { var sel = (u.who || me()) === m.id; return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(m.name) + (m.id === me() ? ' (나)' : '') + '</option>'; }).join('') + '</select></label>';
     h += '</div>';
     if (A.wlErr) h += '<div class="a13-empty"><b>일지를 불러오지 못했습니다</b>잠시 뒤 새로고침해 주세요 (' + esc(A.wlErr) + ')</div>';
@@ -28275,6 +28310,164 @@ function renderNotifList() {
     var og = A.go; A.go = function() { var r = og.apply(this, arguments); A.navRec(); return r; };
     setTimeout(function first() { if (!state.currentTab && !(A.cur && A.cur.page)) { setTimeout(first, 500); return; } A.navRec(); }, 300);
   })();
+
+  // ═══ v15.12 업무일지 자동 기록 (af-worklog-api) ═══
+  A.WLAPI = 'https://af-worklog-api.sparkling-sound-d52d.workers.dev';
+  function wlApi(path, body) {
+    var u = window.firebase && firebase.auth && firebase.auth().currentUser;
+    if (!u || typeof u.getIdToken !== 'function' || typeof fetch !== 'function') return Promise.reject({ msg: '로그인이 필요합니다' });
+    return u.getIdToken().then(function(tok) {
+      return fetch(A.WLAPI + path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined });
+    }).then(function(r) { return r.json().catch(function() { return {}; }).then(function(j) { if (r.ok && j.ok) return j; throw { msg: j.message || ('서버 오류 ' + r.status), status: r.status }; }); },
+      function(e) { if (e && e.msg) throw e; throw { msg: '서버에 연결하지 못했습니다' }; });
+  }
+  A.wlApi = wlApi;
+  function wlRepoKey(s) { return String(s || '').toLowerCase().replace(/[.#$\[\]\/\s]+/g, '_').slice(0, 100); }
+  function wlAutoMap(mid) { var m = ((A.wl[mid] || {}).autoMap) || {}, o = {}; Object.keys(m).forEach(function(k) { if (k !== 'at' && typeof m[k] === 'string') o[k] = m[k]; }); return o; }
+  A.wlAutoLearn = function(g, pid) {
+    var mid = me(); if (!mid || !g || !proj(pid)) return;
+    var p = {}; p[wlRepoKey(g)] = pid; var repo = String(g).split('@')[0]; if (repo && repo !== g) p[wlRepoKey(repo)] = pid;
+    wlWrite(mid, 'autoMap', p);
+  };
+  var WL_SRC = { 'claude-session': 'Claude 작업 기록', 'git-uncommitted': '커밋 전', 'git-unpushed': '푸시 전', 'git-commit': '커밋', 'files': '파일 변경', 'manual': '직접 입력', 'other': '기타' };
+  function wlAutoRule(it, mid) {
+    var up = function(v) { v = String(v || '').trim().toUpperCase(); return /^P\d{1,4}$/.test(v) && proj(v) ? v : ''; };
+    var p = up(it.project); if (p) return { p: p, how: '보낸 안건 번호' };
+    var m = /(?:^|[^A-Za-z0-9])(P\d{1,4})(?![0-9])/i.exec([it.text, it.branch, it.detail].join(' '));
+    if (m && up(m[1])) return { p: up(m[1]), how: '안건 번호' };
+    if (it.repo && it.branch) { var am = wlAutoMap(mid), v = am[wlRepoKey(it.repo + '@' + it.branch)]; if (v && proj(v)) return { p: v, how: '저장소·브랜치' }; }
+    return null;
+  }
+  function wlAutoCtx(mid, items) {
+    var ps = wlActiveProjects().slice(0, 70).map(function(p) {
+      var mine = p.pm === mid || PH.some(function(ph) { return arr(p.assignments && p.assignments[ph]).indexOf(mid) !== -1; });
+      var tasks = arr(p.tasks).filter(function(t) { return t && t.status !== 'done'; }).slice(0, 6).map(function(t) { return t.title; }).join('; ');
+      return p.id + ' | ' + p.name + (arr(p.serviceTypes).length ? ' | ' + arr(p.serviceTypes).join(',') : '') + (mine ? ' | 내 담당' : '') + (tasks ? ' | Task: ' + tasks : '');
+    });
+    var am = wlAutoMap(mid);
+    return { 안건: ps, 저장소_안건_짝: Object.keys(am).slice(0, 40).map(function(k) { return k + ' → ' + am[k]; }), 항목: items.map(function(it) { return { id: it.id, text: it.text, detail: it.detail || '', repo: it.repo || '', branch: it.branch || '' }; }) };
+  }
+  function wlAutoWrite(mid, x) {
+    var it = x.it, date = it.work_date, ref = 'auto:' + it.id;
+    if (!wlCanEdit(mid) || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return Promise.resolve(false);
+    if (wlItems((wlDay(mid, date) || {}).plan).some(function(y) { return y.r === ref; })) return Promise.resolve(true);
+    var src = String(it.sources || '').split(',').map(function(k) { return WL_SRC[k]; }).filter(Boolean);
+    var n = [it.detail || '', it.minutes ? '약 ' + it.minutes + '분' : '', src.length ? src.join('·') : ''].filter(Boolean).join(' / ').slice(0, 300);
+    var v = { t: String(it.text || '').slice(0, 300), d: true, o: Date.parse(it.received_at || '') || Date.now() };
+    if (x.p) v.p = x.p; v.r = ref; if (n) v.n = n; if (it.repo) v.g = String(it.repo + (it.branch ? '@' + it.branch : '')).slice(0, 160);
+    var ref2 = dbRef('worklogs/' + mid + '/days/' + date); if (!ref2) return Promise.resolve(false);
+    var patch = {}; patch['plan/' + wlId()] = v; patch.at = new Date().toISOString();
+    return ref2.update(patch).then(function() { return true; }, function(e) { console.warn('[wlauto] write', e && e.code); return false; });
+  }
+  A.wlAutoPull = function(force) {
+    var mid = me();
+    if (A._wlAP || !mid || !A.wlReady) return Promise.resolve(0);
+    if (!force && Date.now() - (A._wlAPt || 0) < 180000) return Promise.resolve(0);
+    A._wlAP = true; A._wlAPt = Date.now();
+    var fin = function(n) { A._wlAP = false; return n; };
+    return wlApi('/v1/inbox/claim', { limit: 30 }).then(function(j) {
+      var items = arr(j.items); if (!items.length) return 0;
+      var mine = items.filter(function(i) { return i.member_id === mid; });
+      var plans = mine.map(function(it) { var r = wlAutoRule(it, mid); return { it: it, p: r ? r.p : '', how: r ? r.how : '' }; });
+      var need = plans.filter(function(x) { return !x.p; });
+      var aiP = need.length && A.aiCall ? A.aiCall('wlclassify', '', wlAutoCtx(mid, need.map(function(x) { return x.it; }))).then(function(a) {
+        var m = {}; arr((a.result || {}).items).forEach(function(r) { var p = r && String(r.p || '').toUpperCase(); if (r && r.id && p && proj(p) && r.conf !== 'low') m[r.id] = p; }); return m;
+      }, function() { return {}; }) : Promise.resolve({});
+      return aiP.then(function(m) {
+        plans.forEach(function(x) { if (!x.p && m[x.it.id]) { x.p = m[x.it.id]; x.how = 'AI'; } });
+        return Promise.all(plans.map(function(x) { return wlAutoWrite(mid, x).then(function(ok) { return { id: x.it.id, ok: ok, project: x.p || '' }; }); }));
+      }).then(function(res) {
+        items.filter(function(i) { return i.member_id !== mid; }).forEach(function(i) { res.push({ id: i.id, ok: false }); });
+        var n = res.filter(function(r) { return r.ok; }).length;
+        return wlApi('/v1/inbox/ack', { results: res }).then(function() { return n; }, function() { return n; });
+      }).then(function(n) {
+        if (n) { toast('개발 PC에서 보낸 작업 ' + n + '건을 업무일지에 넣었습니다'); A.ui.wl.autoN = (A.ui.wl.autoN || 0) + n; }
+        return n;
+      });
+    }).then(fin, function() { return fin(0); });
+  };
+  // 자동 기록 연결 시트
+  A.wlAutoSheet = function() {
+    var old = document.getElementById('a13WLA'); if (old) old.remove();
+    var mo = meObj() || {}, url = A.WLAPI + '/v1/worklog';
+    var prompt = ['매일 퇴근 전에 오늘(한국 시간) 내가 로컬에서 한 작업을 정리해서 팀 업무일지 서버로 보내 줘.', '',
+      '1. 오늘 작업 근거를 모은다. 있는 것만 쓰고 없으면 건너뛴다.',
+      '   - Claude Code 작업 기록: ~/.claude/projects/ 아래에서 오늘 바뀐 .jsonl 세션 파일. 내가 요청한 일과 실제로 바뀐 파일을 본다.',
+      '   - 작업 폴더: ~/work/여기에-본인-작업-폴더 (여러 개면 쉼표로)',
+      '     git 저장소면 git status --short, git diff --stat, 오늘 내 커밋(git log --since=midnight --author="$(git config user.email)"), 푸시 안 한 커밋(git log @{u}.. 2>/dev/null)을 본다.',
+      '     git이 아니면 오늘 바뀐 파일 목록(find . -type f -newermt "$(date +%F)" -not -path "*/node_modules/*" -not -path "*/.git/*")을 본다.',
+      '2. 같은 일은 하나로 합쳐 할 일 단위 3~10개로 정리한다. 항목마다:',
+      '   - text: 무엇을 했는지 한 줄(60자 이내, 예: 물때 그래프 풍향 표시 정리)',
+      '   - detail: 근거 한두 줄(바꾼 파일 수, 커밋 전인지, 커밋 수)',
+      '   - project: 안건 번호(P숫자)를 알면. 브랜치 이름이나 커밋 메시지에 있는 P번호도 된다',
+      '   - repo, branch: 있으면',
+      '   - sources: claude-session, git-uncommitted, git-unpushed, git-commit, files, manual 중 해당하는 것',
+      '   - minutes: 걸린 시간을 알 수 있을 때만',
+      '   비밀번호·키·토큰·고객 개인정보·코드 원문은 넣지 않는다.',
+      '3. 아래처럼 보낸다. 키는 ~/.config/af-worklog/key 파일에서 읽고, 키를 화면이나 로그에 출력하지 않는다.',
+      '   본문 {"date":"YYYY-MM-DD","client":"claude-scheduled","items":[...]} 를 /tmp/af-worklog.json 에 쓰고',
+      '   curl -sS -X POST ' + url + ' -H "Authorization: Bearer $(cat ~/.config/af-worklog/key)" -H "Content-Type: application/json" --data @/tmp/af-worklog.json',
+      '4. 응답의 received 수와 항목별 status를 한 줄로 알려 준다. 실패하면 message를 그대로 알려 준다.',
+      '오늘 작업 근거가 하나도 없으면 보내지 않고 「오늘 보낼 작업 없음」이라고만 남긴다.'].join('\n');
+    var saveCmd = 'mkdir -p ~/.config/af-worklog && pbpaste > ~/.config/af-worklog/key && chmod 600 ~/.config/af-worklog/key';
+    var pingCmd = 'curl -sS ' + A.WLAPI + '/v1/ping -H "Authorization: Bearer $(cat ~/.config/af-worklog/key)"';
+    var wrap = document.createElement('div'); wrap.id = 'a13WLA'; wrap.className = 'a13-np-bg';
+    wrap.innerHTML = '<aside class="a13-np wla" role="dialog" aria-modal="true" aria-label="자동 기록 연결"><header><div><h2>자동 기록 연결</h2><p>내 PC의 Claude 예약 작업이 그날 한 일을 보내면, 대시보드를 열 때 내 업무일지에 안건별로 들어갑니다. 커밋 전 작업도 됩니다.</p></div><button class="x" aria-label="닫기">×</button></header>' +
+      '<div class="body">' +
+      '<section class="wla-s"><h3><span class="n">1</span>내 키 만들기</h3><p class="a13-hint">키는 이 화면에서 한 번만 보입니다. 서버에는 알아볼 수 없게 바꾼 값만 저장됩니다.</p><div class="wla-keys" aria-live="polite">불러오는 중…</div>' +
+      '<div class="wla-new"><input class="a13-input wla-label" placeholder="어느 PC인지 (예: 회사 맥북)" maxlength="40" aria-label="키 이름"><button class="a13-btn pri wla-make">새 키 만들기</button></div><div class="wla-out" aria-live="polite"></div></section>' +
+      '<section class="wla-s"><h3><span class="n">2</span>키를 파일에 저장</h3><p class="a13-hint">키를 복사한 뒤 터미널에서 실행하세요(맥).</p><div class="wla-code"><code>' + esc(saveCmd) + '</code><button class="a13-btn sm wla-copy" data-v="' + esc(saveCmd) + '">복사</button></div></section>' +
+      '<section class="wla-s"><h3><span class="n">3</span>Claude 예약 작업 만들기</h3><p class="a13-hint">Claude 앱에서 내 PC에서 도는 예약 작업을 평일 저녁(예: 18:30)으로 만들고 아래 문구를 붙여 넣으세요. 작업 폴더 줄은 본인 폴더로 바꿉니다. 하루에 여러 번 보내도 같은 내용은 한 번만 들어갑니다.</p><textarea class="a13-input wla-prompt" rows="9" readonly aria-label="예약 작업 문구">' + esc(prompt) + '</textarea><button class="a13-btn sm wla-copy" data-v="' + esc(prompt) + '">문구 복사</button></section>' +
+      '<section class="wla-s"><h3><span class="n">4</span>연결 확인</h3><div class="wla-code"><code>' + esc(pingCmd) + '</code><button class="a13-btn sm wla-copy" data-v="' + esc(pingCmd) + '">복사</button></div><p class="a13-hint">' + esc(mo.name || '내') + ' 이름이 나오면 연결된 것입니다. 보낸 기록은 대시보드를 열면 몇 분 안에 들어오고, 아래 버튼으로 바로 가져올 수도 있습니다.</p><div class="wla-stat" aria-live="polite"></div><button class="a13-btn sm wla-pull">지금 가져오기</button></section>' +
+      '<details class="wla-spec"><summary>API 명세 (개발자용)</summary><div class="wla-specb">' +
+      '<p><b>POST</b> <code>' + esc(url) + '</code></p><p>헤더 <code>Authorization: Bearer 내 키</code>, <code>Content-Type: application/json</code></p>' +
+      '<table><tr><th>칸</th><th>필수</th><th>설명</th></tr>' +
+      [['date', '', 'YYYY-MM-DD(한국 날짜). 비우면 오늘. 최근 7일까지'], ['client', '', '보낸 곳 이름'], ['items[]', '필수', '한 번에 30개까지'], ['items[].text', '필수', '한 일 한 줄, 200자까지'], ['items[].detail', '', '근거, 1000자까지'], ['items[].project', '', '안건 번호 P숫자'], ['items[].repo / branch', '', '저장소·브랜치. 프로젝트를 고치면 이 짝을 학습'], ['items[].sources', '', 'claude-session, git-uncommitted, git-unpushed, git-commit, files, manual'], ['items[].minutes', '', '걸린 분'], ['items[].id', '', '같은 일을 고쳐 보낼 때 쓰는 내 번호. 비우면 날짜+text로 만듦']].map(function(r) { return '<tr><td><code>' + r[0] + '</code></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>' +
+      '<p><b>GET</b> <code>' + esc(url) + '?date=YYYY-MM-DD</code> 보낸 기록과 반영 상태, <b>GET</b> <code>' + esc(A.WLAPI) + '/v1/ping</code> 키 확인</p><p class="a13-hint">한 시간에 40번까지. 이미 업무일지에 들어간 항목은 다시 보내도 바뀌지 않습니다.</p></div></details>' +
+      '</div><footer><span class="np-hint">일지에 들어간 항목은 「자동」 표시가 붙고, 프로젝트를 고치면 다음부터 그 저장소·브랜치는 같은 안건으로 분류합니다.</span><button class="a13-btn np-close">닫기</button></footer></aside>';
+    document.body.appendChild(wrap);
+    var P = wrap.querySelector('.a13-np');
+    var close = function() { wrap.remove(); };
+    P.querySelector('.x').onclick = close; P.querySelector('.np-close').onclick = close;
+    wrap.addEventListener('click', function(e) { if (e.target === wrap) close(); });
+    wrap.addEventListener('keydown', function(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    var copy = function(v, b) { try { navigator.clipboard.writeText(v).then(function() { b.textContent = '복사됨'; setTimeout(function() { b.textContent = b.dataset.l || '복사'; }, 1500); }); } catch (e) { toast('복사하지 못했습니다', 'error'); } };
+    P.querySelectorAll('.wla-copy').forEach(function(b) { b.dataset.l = b.textContent; b.onclick = function() { copy(b.dataset.v, b); }; });
+    var keysBox = P.querySelector('.wla-keys'), out = P.querySelector('.wla-out'), stat = P.querySelector('.wla-stat');
+    var loadKeys = function() {
+      wlApi('/v1/keys').then(function(j) {
+        var ks = arr(j.keys);
+        keysBox.innerHTML = ks.length ? '<ul class="wla-kl">' + ks.map(function(k) { return '<li><b>' + esc(k.label || '예약 작업') + '</b><span class="a13-hint">' + esc(String(k.created_at || '').slice(0, 10)) + ' 만듦 · ' + (k.last_used_at ? '마지막 사용 ' + esc(String(k.last_used_at).slice(0, 16).replace('T', ' ')) : '아직 안 씀') + '</span><button class="wl-link wla-rv" data-id="' + esc(k.id) + '">지우기</button></li>'; }).join('') + '</ul>' : '<p class="a13-hint">아직 만든 키가 없습니다.</p>';
+        keysBox.querySelectorAll('.wla-rv').forEach(function(b) { b.onclick = function() { if (!confirm('이 키를 지울까요? 이 키를 쓰는 예약 작업은 더 이상 보낼 수 없습니다.')) return; wlApi('/v1/keys/revoke', { id: b.dataset.id }).then(loadKeys, function(e) { toast(e.msg || '지우지 못했습니다', 'error'); }); }; });
+      }, function(e) { keysBox.innerHTML = '<p class="ai-err">' + esc(e.msg || '불러오지 못했습니다') + '</p>'; });
+    };
+    var loadStat = function() {
+      wlApi('/v1/inbox/summary').then(function(j) {
+        var mine = arr(j.rows).filter(function(r) { return r.member_id === me(); }), c = {}; mine.forEach(function(r) { c[r.status] = (c[r.status] || 0) + r.n; });
+        stat.textContent = '최근 7일 받은 기록 ' + ((c.pending || 0) + (c.claimed || 0) + (c.imported || 0)) + '건 · 일지에 들어감 ' + (c.imported || 0) + '건 · 대기 ' + ((c.pending || 0) + (c.claimed || 0)) + '건';
+      }, function() { stat.textContent = ''; });
+    };
+    P.querySelector('.wla-make').onclick = function() {
+      var btn = this; if (btn.disabled) return; btn.disabled = true;
+      var b = new Uint8Array(24); crypto.getRandomValues(b);
+      var key = 'afwl_' + btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)).then(function(hb) {
+        var hash = Array.prototype.map.call(new Uint8Array(hb), function(x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+        return wlApi('/v1/keys', { hash: hash, memberId: me(), memberName: (meObj() || {}).name || '', label: P.querySelector('.wla-label').value.trim() });
+      }).then(function() {
+        out.innerHTML = '<div class="wla-key"><input class="a13-input" readonly value="' + esc(key) + '" aria-label="새 키"><button class="a13-btn pri sm wla-kc">키 복사</button></div><p class="a13-hint wla-warn">이 창을 닫으면 키를 다시 볼 수 없습니다. 복사한 뒤 2번 명령으로 파일에 저장하세요. 채팅·문서에 붙여 넣지 마세요.</p>';
+        var kc = out.querySelector('.wla-kc'), ki = out.querySelector('input'); kc.dataset.l = '키 복사'; kc.onclick = function() { copy(ki.value, kc); }; ki.onfocus = function() { ki.select(); };
+        key = null; btn.disabled = false; loadKeys();
+      }, function(e) { btn.disabled = false; out.innerHTML = '<p class="ai-err">' + esc(e.msg || '만들지 못했습니다') + '</p>'; });
+    };
+    P.querySelector('.wla-pull').onclick = function() { var b = this; b.disabled = true; A.wlAutoPull(true).then(function(n) { b.disabled = false; toast(n ? n + '건을 넣었습니다' : '새로 들어온 기록이 없습니다', 'info'); loadStat(); if (A.cur.page === 'a13log') A.render(true); }); };
+    loadKeys(); loadStat();
+    if (window.matchMedia && matchMedia('(hover: hover)').matches) setTimeout(function() { var f = P.querySelector('.wla-label'); if (f) f.focus(); }, 50);
+  };
+  // 대시보드가 열려 있으면 3분마다 내 대기함 확인, 업무일지 화면에 들어오면 바로 확인
+  setInterval(function() { if (document.visibilityState === 'visible') A.wlAutoPull(false); }, 60000);
+  (function() { var og = A.go; A.go = function(page) { var r = og.apply(this, arguments); if (page === 'a13log') { var t = A._wlAPt || 0; if (Date.now() - t > 30000) { A._wlAPt = 0; A.wlAutoPull(false); } } return r; }; })();
+  setTimeout(function first() { if (!A.wlReady) { setTimeout(first, 1500); return; } A.wlAutoPull(true); if (/#worklog-api/.test(location.hash)) { A.go('a13log'); A.wlAutoSheet(); } }, 2500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
 

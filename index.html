@@ -6565,6 +6565,17 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.13</span>
+              <span class="rn-version-title">자동 기록 바로 반영 준비</span>
+              <span class="rn-version-date">2026-11-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>서버가 업무일지에 바로 넣은 자동 항목 중 안건이 비어 있는 것은, 본인이 대시보드를 열 때 한 번 더 AI로 분류합니다. 크롬에 열린 대시보드로 오늘 한 일을 바로 넣는 통로도 추가했습니다</div>
+            </div>
+          </div>
+
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.12</span>
               <span class="rn-version-title">업무일지 자동 기록 연결</span>
               <span class="rn-version-date">2026-11-30</span>
@@ -23104,7 +23115,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.12';
+    var AF_BUILD = 'v15.13';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28366,7 +28377,7 @@ function renderNotifList() {
     A._wlAP = true; A._wlAPt = Date.now();
     var fin = function(n) { A._wlAP = false; return n; };
     return wlApi('/v1/inbox/claim', { limit: 30 }).then(function(j) {
-      var items = arr(j.items); if (!items.length) return 0;
+      var items = arr(j.items); if (!items.length) return wlAutoReclass(mid).then(function() { return 0; });
       var mine = items.filter(function(i) { return i.member_id === mid; });
       var plans = mine.map(function(it) { var r = wlAutoRule(it, mid); return { it: it, p: r ? r.p : '', how: r ? r.how : '' }; });
       var need = plans.filter(function(x) { return !x.p; });
@@ -28382,9 +28393,50 @@ function renderNotifList() {
         return wlApi('/v1/inbox/ack', { results: res }).then(function() { return n; }, function() { return n; });
       }).then(function(n) {
         if (n) { toast('개발 PC에서 보낸 작업 ' + n + '건을 업무일지에 넣었습니다'); A.ui.wl.autoN = (A.ui.wl.autoN || 0) + n; }
-        return n;
+        return wlAutoReclass(mid).then(function() { return n; });
       });
     }).then(fin, function() { return fin(0); });
+  };
+
+  // ═══ v15.13 자동 항목 재분류 + 대시보드에서 바로 넣기 ═══
+  function wlAutoClassify(mid, list) {
+    // list: [{id, text, detail, project, repo, branch}] → { id: pid }
+    var out = {}, need = [];
+    list.forEach(function(it) { var r = wlAutoRule(it, mid); if (r) out[it.id] = r.p; else need.push(it); });
+    if (!need.length || !A.aiCall) return Promise.resolve(out);
+    return A.aiCall('wlclassify', '', wlAutoCtx(mid, need)).then(function(a) {
+      arr((a.result || {}).items).forEach(function(r) { var p = r && String(r.p || '').toUpperCase(); if (r && r.id && p && proj(p) && r.conf !== 'low') out[r.id] = p; }); return out;
+    }, function() { return out; });
+  }
+  function wlAutoReclass(mid) {
+    if (!wlCanEdit(mid) || A._wlRC) return Promise.resolve(0);
+    var days = ((A.wl[mid] || {}).days) || {}, todo = [];
+    Object.keys(days).sort().slice(-7).forEach(function(d) { var pl = (days[d] || {}).plan || {}; Object.keys(pl).forEach(function(k) { var v = pl[k] || {}; if (String(v.r || '').indexOf('auto:') === 0 && !v.p && !v.cx && v.t) { var g = String(v.g || ''), at = g.indexOf('@'); todo.push({ id: d + '|' + k, d: d, k: k, text: v.t, detail: v.n || '', repo: at > 0 ? g.slice(0, at) : g, branch: at > 0 ? g.slice(at + 1) : '' }); } }); });
+    if (!todo.length) return Promise.resolve(0);
+    A._wlRC = true; todo = todo.slice(0, 20);
+    return wlAutoClassify(mid, todo).then(function(m) {
+      return Promise.all(todo.map(function(x) { var ref = dbRef('worklogs/' + mid + '/days/' + x.d + '/plan/' + x.k); if (!ref) return 0; var p = { cx: 1 }; if (m[x.id]) p.p = m[x.id]; return ref.update(p).then(function() { return m[x.id] ? 1 : 0; }, function() { return 0; }); }));
+    }).then(function(r) { A._wlRC = false; return r.reduce(function(a, b) { return a + b; }, 0); }, function() { A._wlRC = false; return 0; });
+  }
+  A.wlAutoReclass = function() { return wlAutoReclass(me()); };
+  // 크롬에 열린 대시보드에서 예약 작업이 호출: AF13.wlAutoAddLocal([{text, detail, project, sources, minutes, repo, branch, date}], {source:'claude-daily'})
+  A.wlAutoAddLocal = function(items, opt) {
+    var mid = me(); opt = opt || {};
+    if (!mid || !A.wlReady) return Promise.resolve({ ok: false, error: '대시보드가 아직 준비되지 않았습니다. 로그인 후 몇 초 뒤 다시 실행하세요' });
+    var today = wlToday(), list = arr(items).slice(0, 30).map(function(it, i) {
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(it && it.date || '') ? it.date : today, text = String(it && it.text || '').trim().slice(0, 200);
+      var h = 0, k = date + '|' + text; for (var j = 0; j < k.length; j++) h = (h * 31 + k.charCodeAt(j)) | 0;
+      return { id: 'local-' + date.replace(/-/g, '') + '-' + (h >>> 0).toString(36), work_date: date, text: text, detail: String(it.detail || '').slice(0, 1000), project: it.project || '', repo: it.repo || '', branch: it.branch || '', sources: arr(it.sources).join(','), minutes: +it.minutes || 0, received_at: new Date().toISOString() };
+    }).filter(function(x) { return x.text; });
+    if (!list.length) return Promise.resolve({ ok: true, added: 0, skipped: 0, items: [] });
+    return wlAutoClassify(mid, list).then(function(m) {
+      return Promise.all(list.map(function(it) { var x = { it: it, p: m[it.id] || '' }; var had = wlItems((wlDay(mid, it.work_date) || {}).plan).some(function(y) { return y.r === 'auto:' + it.id; }); return wlAutoWrite(mid, x).then(function(ok) { return { text: it.text, date: it.work_date, project: x.p, ok: ok, dup: had }; }); }));
+    }).then(function(res) {
+      var added = res.filter(function(r) { return r.ok && !r.dup; }).length;
+      if (added) toast((opt.source === 'claude-daily' ? '오늘 한 일 ' : '') + added + '건을 업무일지에 넣었습니다');
+      if (A.cur.page === 'a13log') A.render(true);
+      return { ok: true, added: added, skipped: res.length - added, items: res };
+    });
   };
   // 자동 기록 연결 시트
   A.wlAutoSheet = function() {

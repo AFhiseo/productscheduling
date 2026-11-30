@@ -4848,6 +4848,11 @@
     .wl-note { margin: 0 0 2px 30px; border: none; border-left: 2px solid var(--af-accent-line); background: var(--c-fbfbfe); font: inherit; font-size: 13px; color: var(--af-head); padding: 5px 8px; border-radius: 0 6px 6px 0; }
     input.wl-note:focus { outline: none; background: var(--af-white); box-shadow: 0 0 0 2px var(--c-ede7ff); }
     .wl-note.ro { color: var(--af-body); }
+    .wl-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px 30px; min-width: 0; }
+    .wl-links a { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; font-size: 12px; font-weight: 600; color: var(--af-cta); background: var(--af-accent-soft); border-radius: 6px; padding: 3px 8px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wl-links a:hover { text-decoration: underline; }
+    .wl-links a:focus-visible { outline: 2px solid var(--af-cta); outline-offset: 1px; }
+    .wl-links svg { flex: none; width: 12px; height: 12px; }
     .wl-add { padding: 4px 4px 4px 6px; gap: 6px; }
     .wl-add .wl-psel { flex: none; max-width: 150px; border: none; background: var(--af-accent-soft); color: var(--af-cta); font-weight: 700; font-size: 12px; border-radius: 8px; padding: 6px 6px; cursor: pointer; }
     .wl-add .a13-btn { flex: none; }
@@ -6614,6 +6619,16 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.19</span>
+              <span class="rn-version-title">업무일지 링크</span>
+              <span class="rn-version-date">2026-11-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">신규</span>자동으로 기록된 업무일지 항목에 결과물 링크(배포 주소, Figma, 문서 등)가 있으면 항목 아래에 눌러서 열 수 있게 보여 줍니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.18</span>
               <span class="rn-version-title">개선 의견 창구</span>
@@ -23222,7 +23237,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.18';
+    var AF_BUILD = 'v15.19';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -27141,7 +27156,7 @@ function renderNotifList() {
   function wlPrevWork(date) { var d = wlAdd(date, -1); while (wlDow(d) === 0 || wlDow(d) === 6) d = wlAdd(d, -1); return d; }
   function wlDaysBetween(a, b) { return Math.round((dOnly(b) - dOnly(a)) / 864e5); }
   function wlId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function wlItems(o) { return Object.keys(o || {}).map(function(k) { var v = o[k] || {}; return { id: k, t: v.t || '', d: !!v.d, o: v.o || 0, c: v.c || '', p: v.p || '', r: v.r || '', n: v.n || '', g: v.g || '' }; }).filter(function(x) { return x.t; }).sort(function(a, b) { return a.o - b.o; }); }
+  function wlItems(o) { return Object.keys(o || {}).map(function(k) { var v = o[k] || {}; return { id: k, t: v.t || '', d: !!v.d, o: v.o || 0, c: v.c || '', p: v.p || '', r: v.r || '', n: v.n || '', g: v.g || '', u: v.u || null }; }).filter(function(x) { return x.t; }).sort(function(a, b) { return a.o - b.o; }); }
   function wlDay(mid, date) { return ((A.wl[mid] || {}).days || {})[date] || null; }
   function wlWk(mid, key) { return ((A.wl[mid] || {}).weeks || {})[key] || null; }
   function wlNode(mid, kind, key) { return kind === 'w' ? wlWk(mid, key) : wlDay(mid, key); }
@@ -27201,6 +27216,22 @@ function renderNotifList() {
     return null;
   }
   // 결과 한 줄이 비어 있을 때 보드 상태로 채워 보여 줄 문구(저장하지 않음)
+  // 링크: [{u: 주소, l: 이름}] 중 http(s)만 3개까지
+  function wlLinks(v) {
+    var a = v; if (typeof a === 'string') { try { a = JSON.parse(a); } catch (e) { a = []; } }
+    if (!Array.isArray(a)) a = a && typeof a === 'object' ? Object.keys(a).map(function(k) { return a[k]; }) : [];
+    return a.map(function(o) { return o && typeof o === 'object' ? { u: String(o.u || o.url || ''), l: String(o.l || o.label || '') } : { u: String(o || ''), l: '' }; })
+      .filter(function(o) { return /^https?:\/\/[^\s<>"']+$/i.test(o.u); }).slice(0, 3);
+  }
+  function wlLinkName(o) {
+    if (o.l) return o.l.slice(0, 40);
+    try { var h = new URL(o.u).hostname.replace(/^www\./, ''); return /claude\.ai$/.test(h) ? (o.u.indexOf('/chat/') > 0 ? '작업 대화' : 'Claude') : /figma\.com$/.test(h) ? 'Figma' : h; } catch (e) { return '링크'; }
+  }
+  function wlLinksHtml(x) {
+    var L = wlLinks(x && x.u); if (!L.length) return '';
+    return '<div class="wl-links">' + L.map(function(o) { return '<a href="' + esc(o.u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(o.u) + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5l3-3"/><path d="M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1"/><path d="M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></svg>' + esc(wlLinkName(o)) + '</a>'; }).join('') + '</div>';
+  }
+  A.wlLinks = wlLinks;
   function wlAutoNote(x) {
     if (x.n || !wlAuto(x)) return '';
     var L = wlLinked(x); if (!L) return '';
@@ -27644,7 +27675,7 @@ function renderNotifList() {
         (edit && kind === 'w' && !done ? '<button class="wl-today" onclick="AF13.wlWeekToToday(\'' + x.id + '\')" title="' + (A.ui.wl.date === wlToday() ? '오늘' : '이 날') + ' 계획에 담기">→ 오늘</button>' : '') +
         (edit ? '<button class="wl-del" onclick="AF13.wlDel(\'' + kind + '\',\'' + x.id + '\')" aria-label="삭제">×</button>' : '') + '</div>' +
         (done ? (edit ? '<input class="wl-note" value="' + esc(x.n) + '" placeholder="' + (wlAutoNote(x) ? esc(wlAutoNote(x)) + ' (자동) — 고치려면 입력' : '결과 한 줄 (선택) — 예: 스테이징 반영 완료 · Esc로 건너뛰기') + '" onkeydown="if((event.key===\'Enter\'&&!event.isComposing&&event.keyCode!==229)||event.key===\'Escape\')this.blur()" onblur="AF13.wlNote(\'' + kind + '\',\'' + x.id + '\',this)" aria-label="결과 한 줄">' : (x.n || wlAutoNote(x) ? '<div class="wl-note ro">' + esc(x.n || wlAutoNote(x)) + '</div>' : '')) : '') +
-        '</li>';
+        wlLinksHtml(x) + '</li>';
     }).join('') + '</ul>';
   }
   function wlAddRow(kind) {
@@ -28572,6 +28603,7 @@ function renderNotifList() {
     var n = [it.detail || '', it.minutes ? '약 ' + it.minutes + '분' : '', src.length ? src.join('·') : ''].filter(Boolean).join(' / ').slice(0, 300);
     var v = { t: String(it.text || '').slice(0, 300), d: true, o: Date.parse(it.received_at || '') || Date.now() };
     if (x.p) v.p = x.p; v.r = ref; if (n) v.n = n; if (it.repo) v.g = String(it.repo + (it.branch ? '@' + it.branch : '')).slice(0, 160);
+    var lk = wlLinks(it.links); if (lk.length) v.u = lk.map(function(o) { return o.l ? { u: o.u, l: o.l } : { u: o.u }; });
     var ref2 = dbRef('worklogs/' + mid + '/days/' + date); if (!ref2) return Promise.resolve(false);
     var patch = {}; patch['plan/' + wlId()] = v; patch.at = new Date().toISOString();
     return ref2.update(patch).then(function() { return true; }, function(e) { console.warn('[wlauto] write', e && e.code); return false; });

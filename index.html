@@ -6620,6 +6620,16 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.20</span>
+              <span class="rn-version-title">주간 정리 정리</span>
+              <span class="rn-version-date">2026-12-02</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">개선</span>주간 정리 대상에서 송창석님을 뺐고, 주간 정리에는 항목 뒤 메모(「Claude 작업 기록」「커밋」, 소요 시간 등)를 빼고 프로젝트별로 한 일만 남겼습니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.19</span>
               <span class="rn-version-title">업무일지 링크</span>
               <span class="rn-version-date">2026-11-30</span>
@@ -23237,7 +23247,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.19';
+    var AF_BUILD = 'v15.20';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -27163,6 +27173,8 @@ function renderNotifList() {
   function wlMembers() { var l = TEAM.filter(function(m) { return typeof _isOnBoard !== 'function' || _isOnBoard(m) || m.id === me(); }); return l.length > 1 ? l : TEAM.slice(); }
   function wlName(mid) { var m = TEAM.find(function(x) { return x.id === mid; }); return m ? m.name : mid; }
   var WL_PART_BY_NAME = { '구범모': '기획파트', '김채린': '기획파트', '김현철': '디자인파트', '강상배': '개발파트', '최상수': '개발파트', '정지섭': '개발파트', '송창석': '개발파트' };
+  // 주간 정리에서 빼는 사람(서현일 요청 12/2)
+  var WL_WK_EXCLUDE = { '송창석': 1 };
   function wlPart(m) {
     if (m && m.part) return /파트$/.test(m.part) ? m.part : m.part + '파트';
     if (m && WL_PART_BY_NAME[m.name]) return WL_PART_BY_NAME[m.name];
@@ -27866,13 +27878,13 @@ function renderNotifList() {
     var wk;
     if (wkKey) { var m = /^(\d{4})-W(\d{2})$/.exec(wkKey); var j4 = new Date(+m[1], 0, 4); var mon = new Date(j4); mon.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (+m[2] - 1) * 7); wk = wlWeek(ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate())); }
     else wk = wlWeek(wlToday());
-    var ms = wlMembers(), days = [0, 1, 2, 3, 4].map(function(i) { return wlAdd(wk.mon, i); });
+    var ms = wlMembers().filter(function(m) { return !WL_WK_EXCLUDE[m.name]; }), days = [0, 1, 2, 3, 4].map(function(i) { return wlAdd(wk.mon, i); });
     var rows = {}, list = [], weekOver = wlToday() > wk.fri, vexp = !!opts.vexp;
     function put(pid, key, x, who) {
       var r = rows[key];
       if (!r) { r = rows[key] = { p: x.p || pid || '', t: x.t, n: '', done: false, who: {}, x: x, verify: /^검증 — /.test(x.t) }; list.push(r); }
       if (pid && !r.p) r.p = pid;
-      var nt = x.n || wlAutoNote(x); if (nt) r.n = nt;
+      // 주간 정리에는 메모(근거·출처·소요 시간)를 붙이지 않고 한 일 제목만 남긴다
       if (wlDone(x)) r.done = true;
       if (!isWeek) r.days = true;
       r.who[who] = 1;
@@ -27936,7 +27948,6 @@ function renderNotifList() {
         var r = rows[k];
         if (!r) { r = rows[k] = rows[mm.id + '|t:' + x.t] = { p: x.p || '', t: x.t, n: '', who: {}, verify: /^검증 — /.test(x.t) }; out.push(r); }
         if (x.p && !r.p) r.p = x.p;
-        var nt = x.n || wlAutoNote(x); if (nt) r.n = nt;
         r.who[mm.name] = 1;
       };
       list.forEach(function(mm) {

@@ -6620,6 +6620,16 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.21</span>
+              <span class="rn-version-title">업무일지 미작성 알림</span>
+              <span class="rn-version-date">2026-12-03</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>평일 오전 10시에 전 근무일 업무일지를 안 쓴 사람을 구글챗 플랫폼개발팀 방에서 태그해 알립니다(주말·공휴일·종일 휴가 제외). 알림 링크를 누르면 그 날짜 내 일지가 바로 열립니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.20</span>
               <span class="rn-version-title">주간 정리 정리</span>
               <span class="rn-version-date">2026-12-02</span>
@@ -23247,7 +23257,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.20';
+    var AF_BUILD = 'v15.21';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28810,7 +28820,15 @@ function renderNotifList() {
   // 대시보드가 열려 있으면 3분마다 내 대기함 확인, 업무일지 화면에 들어오면 바로 확인
   setInterval(function() { if (document.visibilityState === 'visible') A.wlAutoPull(false); }, 60000);
   (function() { var og = A.go; A.go = function(page) { var r = og.apply(this, arguments); if (page === 'a13log') { var t = A._wlAPt || 0; if (Date.now() - t > 30000) { A._wlAPt = 0; A.wlAutoPull(false); } } return r; }; })();
-  setTimeout(function first() { if (!A.wlReady) { setTimeout(first, 1500); return; } A.wlAutoPull(true); if (/#worklog-api/.test(location.hash)) { A.go('a13log'); A.wlAutoSheet(); } }, 2500);
+  // #worklog=2026-12-03 → 그 날짜 내 업무일지 (구글챗 미작성 알림 링크)
+  A.wlOpenFromHash = function() {
+    var m = /#worklog=(\d{4}-\d{2}-\d{2})/.exec(location.hash || ''); if (!m) return false;
+    var u = A.ui.wl; u.date = m[1]; u.who = ''; u.tab = 'mine'; A.go('a13log');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    return true;
+  };
+  window.addEventListener('hashchange', function() { if (/#worklog=/.test(location.hash) && A.wlReady) A.wlOpenFromHash(); });
+  setTimeout(function first() { if (!A.wlReady) { setTimeout(first, 1500); return; } A.wlAutoPull(true); if (/#worklog-api/.test(location.hash)) { A.go('a13log'); A.wlAutoSheet(); } else A.wlOpenFromHash(); }, 2500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
 

@@ -6017,6 +6017,17 @@
     .a13-np .np-lk-add .np-lk-etc[hidden] { display: none; }
     @media (max-width: 640px) { .a13-np .np-lk-add.etc .np-lk-etc { flex: 1 1 calc(100% - 98px); } .a13-np .np-lk-add.etc .np-lk-url { flex: 1 1 calc(100% - 72px); } }
 
+    /* v15.23 업무일지 미작성 알림 */
+    .a13-np.wlr .wlr-rule { font-size: 12px; color: var(--af-body); margin: 0 0 12px; }
+    .a13-np.wlr .wlr-modes { margin-bottom: 14px; flex-wrap: wrap; }
+    .a13-np.wlr .wlr-days { font-size: 13px; color: var(--af-head); margin: 0 0 8px; }
+    .a13-np.wlr .wlr-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--af-line); }
+    .a13-np.wlr .wlr-list li { display: flex; gap: 12px; align-items: baseline; padding: 10px 2px; border-bottom: 1px solid var(--af-line); font-size: 13px; }
+    .a13-np.wlr .wlr-list b { flex: none; min-width: 64px; color: var(--af-head); }
+    .a13-np.wlr .wlr-list span { color: var(--af-body); min-width: 0; overflow-wrap: anywhere; }
+    .a13-np.wlr .wlr-empty, .a13-np.wlr .wlr-wait, .a13-np.wlr .wlr-leave { font-size: 13px; color: var(--af-body); margin: 8px 0; }
+    .a13-np.wlr .wlr-warn { font-size: 13px; color: var(--af-danger, var(--c-dc2626)); margin: 10px 0; }
+    .a13-np.wlr footer { gap: 8px; }
     /* v15.12 자동 기록 연결 */
     .wl-src.au { color: var(--af-accent); background: var(--af-accent-soft, var(--af-surface-3)); }
     .a13-np.wla .wla-s { padding: 4px 0 16px; border-bottom: 1px solid var(--af-line); margin-bottom: 14px; }
@@ -6634,6 +6645,17 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.23</span>
+              <span class="rn-version-title">업무일지 미작성 알림 직접 보내기</span>
+              <span class="rn-version-date">2026-12-04</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>미작성 알림이 노션 대신 이 대시보드 업무일지를 봅니다. 평일 오전 9시(월·화는 전 근무일, 수·목·금은 이번 주 누적), 금요일 오후 4시(금요일 당일)에 구글챗 플랫폼개발팀 방으로 갑니다. 공휴일과 종일 휴가인 날은 빠집니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>알림 권한이 있는 사람은 업무일지 화면의 「미작성 알림」 버튼으로 미리 보고 직접 보낼 수 있습니다. 권한은 팀원 관리의 「일지 알림」 칸에서 줍니다(처음에는 서현일·구범모·김채린)</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.22</span>
               <span class="rn-version-title">개선 의견 #2~#9 처리</span>
@@ -9889,6 +9911,7 @@
                   '<input type="color" value="' + m.color + '" style="width:28px;height:28px;border:none;cursor:pointer;" data-member-field="color" data-member-idx="' + i + '">' +
                   '<button onclick="_togglePermission(' + i + ')" style="cursor:pointer;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;white-space:nowrap;' + permBtnStyle + '" title="클릭하여 권한 변경">' + permLabel + '</button>' +
                   '<label style="display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--af-body);cursor:pointer;white-space:nowrap;" title="팀 탭(멤버별 할당 프로젝트 보드)에 이 멤버를 표시할지 여부 — 플랫폼개발팀만 켜두세요"><input type="checkbox" data-member-field="board" data-member-idx="' + i + '"' + (_isOnBoard(m) ? ' checked' : '') + '> 팀보드</label>' +
+                  '<label style="display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--af-body);cursor:pointer;white-space:nowrap;" title="업무일지 화면에서 미작성 알림을 구글챗으로 직접 보낼 수 있는 권한"><input type="checkbox" data-member-field="remind" data-member-idx="' + i + '" onchange="_toggleRemindPerm(' + i + ', this.checked)"' + (_afCanRemind(m) ? ' checked' : '') + '> 일지 알림</label>' +
                   (isAutoMember ? '<span style="font-size:10px;padding:2px 6px;border-radius:4px;background:var(--c-fef3c7);color:var(--c-92400e);font-weight:600;">신규</span>' : '') +
                 '</div>' +
                 '<div style="display:flex;gap:6px;align-items:center;">' +
@@ -10036,6 +10059,18 @@
       return (d.getMonth()+1) + '/' + d.getDate();
     }
 
+    var AF_REMIND_DEFAULT = ['hiseo@aboutfishing.kr', 'bmkoo@aboutfishing.kr', 'crkim@aboutfishing.kr'];
+    function _afCanRemind(m) { return !!m && (typeof m.remind === 'boolean' ? m.remind : AF_REMIND_DEFAULT.indexOf(String(m.email || '').toLowerCase()) !== -1); }
+    window._afCanRemind = _afCanRemind;
+    // 팀원 관리: 업무일지 미작성 알림 권한 — 누르는 즉시 저장(새 필드 remind 하나만 씀)
+    function _toggleRemindPerm(idx, on) {
+      var _m = _afMemberAt(idx); if (!_m) return; idx = TEAM.indexOf(_m); if (!TEAM[idx]) return;
+      TEAM[idx].remind = !!on;
+      localStorage.setItem('af_team', JSON.stringify(TEAM));
+      if (_fb.db && _teamLoadedFromFB) dbRef('settings/teamV2/' + TEAM[idx].id + '/remind').set(!!on);
+      _showToast(TEAM[idx].name + '님 업무일지 알림 권한 ' + (on ? '켬' : '끔'), 2000);
+    }
+    window._toggleRemindPerm = _toggleRemindPerm;
     function _togglePermission(idx) {
       var _m = _afMemberAt(idx); if (!_m) return; idx = TEAM.indexOf(_m);
       if (!TEAM[idx]) return;
@@ -23287,7 +23322,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.22';
+    var AF_BUILD = 'v15.23';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28092,7 +28127,7 @@ function renderNotifList() {
     A._wlListen();
     var u = A.ui.wl; if (!u.date) u.date = wlToday();
     var tabs = [['mine', '내 일지'], ['team', '팀 보기'], ['weekly', '주간 정리']];
-    var h = '<div class="a13-ph wl-ph"><div><h1>업무일지</h1><p>오늘 계획과 한 일을 적으면 팀 보기와 주간 정리에 자동으로 모입니다</p></div>' + (me() ? '<div class="a13-row"><button class="a13-btn wl-autobtn" onclick="AF13.wlAutoSheet()" title="내 맥에서 한 회사 일을 매일 업무일지에 자동으로 넣기">자동 기록 연결</button></div>' : '') + '</div><div class="wl-top"><div class="a13-seg wl-tabs" role="tablist">' + tabs.map(function(t) { return '<button role="tab" aria-selected="' + (u.tab === t[0]) + '" class="' + (u.tab === t[0] ? 'on' : '') + '" onclick="AF13.wlTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div>';
+    var h = '<div class="a13-ph wl-ph"><div><h1>업무일지</h1><p>오늘 계획과 한 일을 적으면 팀 보기와 주간 정리에 자동으로 모입니다</p></div>' + (me() ? '<div class="a13-row">' + (A.wlCanRemind() ? '<button class="a13-btn wl-rmbtn" onclick="AF13.wlRemindSheet()" title="업무일지를 안 쓴 사람을 구글챗 플랫폼개발팀 방에 알리기">미작성 알림</button>' : '') + '<button class="a13-btn wl-autobtn" onclick="AF13.wlAutoSheet()" title="내 맥에서 한 회사 일을 매일 업무일지에 자동으로 넣기">자동 기록 연결</button></div>' : '') + '</div><div class="wl-top"><div class="a13-seg wl-tabs" role="tablist">' + tabs.map(function(t) { return '<button role="tab" aria-selected="' + (u.tab === t[0]) + '" class="' + (u.tab === t[0] ? 'on' : '') + '" onclick="AF13.wlTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div>';
     if (u.tab !== 'weekly') h += '<div class="wl-date"><button class="a13-btn" onclick="AF13.wlNav(-1)" aria-label="전날">‹</button><input type="date" class="a13-input" value="' + u.date + '" onchange="AF13.wlDate(this.value)" aria-label="날짜"><button class="a13-btn" onclick="AF13.wlNav(1)" aria-label="다음날">›</button><button class="a13-btn" onclick="AF13.wlNav(0)"' + (u.date === wlToday() ? ' disabled' : '') + '>오늘</button></div>';
     if (u.tab === 'mine') h += '<label class="wl-wholbl">다른 사람 일지<select class="a13-input wl-who" onchange="AF13.wlWho(this.value)">' + wlMembers().map(function(m) { var sel = (u.who || me()) === m.id; return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(m.name) + (m.id === me() ? ' (나)' : '') + '</option>'; }).join('') + '</select></label>';
     h += '</div>';
@@ -28773,6 +28808,63 @@ function renderNotifList() {
     });
   };
   // 자동 기록 연결 시트
+  // ═══ v15.23 업무일지 미작성 알림 (af-worklog-api /v1/remind) ═══
+  // 자동 발송은 서버가 한다(평일 09:00, 금 16:00). 이 창은 권한자가 미리 보고 직접 보내는 곳.
+  A.wlCanRemind = function() { var m = (typeof TEAM !== 'undefined' ? TEAM : []).filter(function(x) { return x && x.id === me(); })[0]; return !!(window._afCanRemind && window._afCanRemind(m)); };
+  A.wlRemindSheet = function() {
+    var old = document.getElementById('a13WLR'); if (old) old.remove();
+    var MODES = [['auto', '지금 규칙대로'], ['prev', '전 근무일'], ['week', '이번 주 누적'], ['today', '오늘']];
+    var mode = 'auto', last = null;
+    var wrap = document.createElement('div'); wrap.id = 'a13WLR'; wrap.className = 'a13-np-bg';
+    wrap.innerHTML = '<aside class="a13-np wlr" role="dialog" aria-modal="true" aria-label="업무일지 미작성 알림"><header><div><h2>업무일지 미작성 알림</h2><p>안 쓴 사람을 구글챗 플랫폼개발팀 방에서 태그합니다. 공휴일과 종일 휴가인 날은 빠집니다.</p></div><button class="x" aria-label="닫기">×</button></header>' +
+      '<div class="body">' +
+      '<p class="wlr-rule">자동 발송: 평일 오전 9시(월·화는 전 근무일, 수·목·금은 이번 주 월요일부터 어제까지) · 금요일 오후 4시(금요일 당일)</p>' +
+      '<div class="a13-seg wlr-modes" role="tablist" aria-label="확인할 날짜">' + MODES.map(function(x) { return '<button role="tab" data-m="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="wlr-out" aria-live="polite"><p class="wlr-wait">불러오는 중…</p></div>' +
+      '</div><footer><span class="np-hint">보낸 알림에는 보낸 사람 이름이 붙습니다</span><button class="a13-btn wlr-test" disabled>시험으로 보내기</button><button class="a13-btn pri wlr-send" disabled>구글챗으로 보내기</button></footer></aside>';
+    document.body.appendChild(wrap);
+    var P = wrap.querySelector('.a13-np'), out = P.querySelector('.wlr-out'), bSend = P.querySelector('.wlr-send'), bTest = P.querySelector('.wlr-test');
+    var close = function() { wrap.remove(); };
+    P.querySelector('.x').onclick = close;
+    wrap.addEventListener('click', function(e) { if (e.target === wrap) close(); });
+    wrap.addEventListener('keydown', function(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    var api = function(path, method) {
+      var u = firebase.auth && firebase.auth().currentUser; if (!u) return Promise.reject(new Error('로그인이 필요합니다'));
+      return u.getIdToken().then(function(t) { return fetch(A.WLAPI + path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + t } }); })
+        .then(function(r) { return r.json().then(function(j) { if (!r.ok || j.ok === false) throw new Error(j.message || ('오류 ' + r.status)); return j; }); });
+    };
+    var md = function(d) { var x = new Date(d.slice(0, 10) + 'T00:00:00Z'); return (x.getUTCMonth() + 1) + '/' + x.getUTCDate() + '(' + '일월화수목금토'.charAt(x.getUTCDay()) + ')' + (d.length > 10 ? d.slice(10) : ''); };
+    var show = function(j) {
+      last = j;
+      var days = j.days || [];
+      var h = '<p class="wlr-days">확인한 날짜: ' + (days.length ? days.map(md).join(', ') : '없음') + (j.people ? ' · 대상 ' + j.people + '명' : '') + '</p>';
+      if (j.note) h += '<p class="wlr-empty">' + esc(j.note) + '</p>';
+      else if (!(j.missing || []).length) h += '<p class="wlr-empty">모두 작성했습니다. 보낼 알림이 없습니다.</p>';
+      else h += '<ul class="wlr-list">' + j.missing.map(function(p) { return '<li><b>' + esc(p.name) + '</b><span>' + p.dates.map(md).map(esc).join(', ') + '</span></li>'; }).join('') + '</ul>';
+      if ((j.leave || []).length) h += '<p class="wlr-leave">종일 휴가로 빠진 사람: ' + j.leave.map(esc).join(', ') + '</p>';
+      if (j.webhook === false) h += '<p class="wlr-warn">구글챗 연결(웹후크)이 아직 서버에 등록되지 않아 보낼 수 없습니다.</p>';
+      out.innerHTML = h;
+      bSend.disabled = !(j.missing || []).length || j.webhook === false; bTest.disabled = j.webhook === false || !days.length;
+    };
+    var load = function() {
+      [].forEach.call(P.querySelectorAll('.wlr-modes button'), function(b) { var on = b.dataset.m === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      out.innerHTML = '<p class="wlr-wait">불러오는 중…</p>'; bSend.disabled = bTest.disabled = true;
+      api('/v1/remind?mode=' + mode).then(show).catch(function(e) { out.innerHTML = '<p class="wlr-warn">' + esc(e.message) + '</p>'; });
+    };
+    [].forEach.call(P.querySelectorAll('.wlr-modes button'), function(b) { b.onclick = function() { mode = b.dataset.m; load(); }; });
+    var send = function(test) {
+      if (!last) return;
+      if (!test && !confirm((last.missing || []).length + '명을 플랫폼개발팀 방에서 태그해 알립니다. 보낼까요?')) return;
+      bSend.disabled = bTest.disabled = true;
+      api('/v1/remind/send?mode=' + mode + (test ? '&test=1' : ''), 'POST').then(function(j) {
+        toast(j.sent ? (test ? '시험 알림을 보냈습니다' : '구글챗으로 보냈습니다 · ' + (j.missing || []).length + '명') : ('보내지 못했습니다' + (j.reason ? ': ' + j.reason : '')));
+        show(j);
+      }).catch(function(e) { toast('보내지 못했습니다: ' + e.message); bSend.disabled = bTest.disabled = false; });
+    };
+    bSend.onclick = function() { send(false); }; bTest.onclick = function() { send(true); };
+    load();
+    setTimeout(function() { var b = P.querySelector('.wlr-modes button.on') || P.querySelector('.x'); if (b) b.focus(); }, 30);
+  };
   A.wlAutoSheet = function() {
     var old = document.getElementById('a13WLA'); if (old) old.remove();
     var url = A.WLAPI + '/v1/worklog', oaUrl = A.WLAPI + '/openapi.json';

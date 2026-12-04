@@ -6017,6 +6017,10 @@
     .a13-np .np-lk-add .np-lk-etc[hidden] { display: none; }
     @media (max-width: 640px) { .a13-np .np-lk-add.etc .np-lk-etc { flex: 1 1 calc(100% - 98px); } .a13-np .np-lk-add.etc .np-lk-url { flex: 1 1 calc(100% - 72px); } }
 
+    /* v15.24 개선 의견 #10 #11 */
+    .a13-iflink { white-space: nowrap; }
+    .wl-pick-h .wl-pdone { margin-left: auto; font-size: 12px; }
+    .wl-donechip { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; margin-right: 4px; border-radius: 4px; color: var(--af-body); background: var(--af-surface-2, var(--af-surface)); }
     /* v15.23 업무일지 미작성 알림 */
     .a13-np.wlr .wlr-rule { font-size: 12px; color: var(--af-body); margin: 0 0 12px; }
     .a13-np.wlr .wlr-modes { margin-bottom: 14px; flex-wrap: wrap; }
@@ -6645,6 +6649,20 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.24</span>
+              <span class="rn-version-title">미작성 알림 규칙·업무일지 명단·개선 의견 #10 #11</span>
+              <span class="rn-version-date">2026-12-04</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>미작성 알림은 월요일에 보내지 않고, 화~금 오전 9시에 이번 주 월요일부터 어제까지를 모아 봅니다. 금요일 오후 4시에는 금요일 당일을 봅니다. 휴가를 등록한 날(종일·반차)은 빠집니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>업무일지 팀 보기 순서를 서현일·구범모·김채린·김현철·강상배·최상수·정지섭으로 고정하고, 서현일은 CPO로 따로 표시합니다. 서현일은 작성 예외, 강상배는 금요일 작성 예외로 미작성에 세지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>이슈 화면 「필터 링크 복사」: 지금 고른 안건·필터 그대로 열리는 주소를 복사해 개발자에게 공유할 수 있습니다(김채린님 의견 #10)</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>업무일지 「Task·이슈에서 가져오기」에 「완료 포함」 칸을 두어 완료한 Task·이슈도 가져올 수 있습니다(나에게 할당됨은 최근 2주, 김채린님 의견 #11)</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>팀원 관리 「업무일지」 칸으로 업무일지 명단에 넣을 사람을 정합니다. 송창석은 명단에서 뺐습니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.23</span>
               <span class="rn-version-title">업무일지 미작성 알림 직접 보내기</span>
@@ -9912,6 +9930,7 @@
                   '<button onclick="_togglePermission(' + i + ')" style="cursor:pointer;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;white-space:nowrap;' + permBtnStyle + '" title="클릭하여 권한 변경">' + permLabel + '</button>' +
                   '<label style="display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--af-body);cursor:pointer;white-space:nowrap;" title="팀 탭(멤버별 할당 프로젝트 보드)에 이 멤버를 표시할지 여부 — 플랫폼개발팀만 켜두세요"><input type="checkbox" data-member-field="board" data-member-idx="' + i + '"' + (_isOnBoard(m) ? ' checked' : '') + '> 팀보드</label>' +
                   '<label style="display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--af-body);cursor:pointer;white-space:nowrap;" title="업무일지 화면에서 미작성 알림을 구글챗으로 직접 보낼 수 있는 권한"><input type="checkbox" data-member-field="remind" data-member-idx="' + i + '" onchange="_toggleRemindPerm(' + i + ', this.checked)"' + (_afCanRemind(m) ? ' checked' : '') + '> 일지 알림</label>' +
+                  '<label style="display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--af-body);cursor:pointer;white-space:nowrap;" title="업무일지 팀 보기·주간 정리·미작성 알림 명단에 넣을지 여부"><input type="checkbox" data-member-field="wl" data-member-idx="' + i + '" onchange="_toggleWlList(' + i + ', this.checked)"' + ((window._afWlInList ? window._afWlInList(m) : true) ? ' checked' : '') + '> 업무일지</label>' +
                   (isAutoMember ? '<span style="font-size:10px;padding:2px 6px;border-radius:4px;background:var(--c-fef3c7);color:var(--c-92400e);font-weight:600;">신규</span>' : '') +
                 '</div>' +
                 '<div style="display:flex;gap:6px;align-items:center;">' +
@@ -10071,6 +10090,15 @@
       _showToast(TEAM[idx].name + '님 업무일지 알림 권한 ' + (on ? '켬' : '끔'), 2000);
     }
     window._toggleRemindPerm = _toggleRemindPerm;
+    // 팀원 관리: 업무일지 명단에 넣을지(새 필드 wl 하나만 씀)
+    function _toggleWlList(idx, on) {
+      var _m = _afMemberAt(idx); if (!_m) return; idx = TEAM.indexOf(_m); if (!TEAM[idx]) return;
+      TEAM[idx].wl = !!on;
+      localStorage.setItem('af_team', JSON.stringify(TEAM));
+      if (_fb.db && _teamLoadedFromFB) dbRef('settings/teamV2/' + TEAM[idx].id + '/wl').set(!!on);
+      _showToast(TEAM[idx].name + '님 업무일지 명단 ' + (on ? '포함' : '제외'), 2000);
+    }
+    window._toggleWlList = _toggleWlList;
     function _togglePermission(idx) {
       var _m = _afMemberAt(idx); if (!_m) return; idx = TEAM.indexOf(_m);
       if (!TEAM[idx]) return;
@@ -23322,7 +23350,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.23';
+    var AF_BUILD = 'v15.24';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -24499,6 +24527,33 @@ function renderNotifList() {
   A.PARTS = ['FE', 'BE', '디자인', '기획'];
   A.ifPart = function(pt) { var f = A.ui.if; f.parts = (f.parts || []).slice(); var k = f.parts.indexOf(pt); if (k === -1) f.parts.push(pt); else f.parts.splice(k, 1); saveIf(); A.render(true); };
   A._saveIf = saveIf;
+  // 필터 링크: #issues=pid=P03&sevs=Block,Major&view=list … 고른 필터 그대로 이슈 화면이 열린다
+  var IF_LINK = { a: ['sevs', 'cats', 'tags', 'parts'], b: ['mine', 'verify', 'open'], s: ['view', 'pid', 'svc', 'folder', 'q'] };
+  A.ifLinkUrl = function() {
+    var f = A.ui.if || {}, ps = [];
+    IF_LINK.s.forEach(function(k) { if (f[k]) ps.push(k + '=' + encodeURIComponent(f[k])); });
+    IF_LINK.b.forEach(function(k) { if (f[k]) ps.push(k + '=1'); });
+    IF_LINK.a.forEach(function(k) { if ((f[k] || []).length) ps.push(k + '=' + f[k].map(encodeURIComponent).join(',')); });
+    return location.origin + location.pathname + '#issues=' + (ps.join('&') || 'all');
+  };
+  A.ifCopyLink = function() {
+    var url = A.ifLinkUrl(), f = A.ui.if || {}, p = f.pid ? proj(f.pid) : null;
+    var done = function() { toast((p ? p.id + ' ' + p.name + ' ' : '') + '이슈 필터 링크를 복사했습니다'); };
+    try { navigator.clipboard.writeText(url).then(done, function() { window.prompt('아래 주소를 복사하세요', url); }); } catch (e) { window.prompt('아래 주소를 복사하세요', url); }
+    return url;
+  };
+  A.ifOpenFromHash = function() {
+    var m = /#issues=([^#]*)/.exec(location.hash || ''); if (!m) return false;
+    var f = A.ui.if = A.ui.if || {}, q = {};
+    m[1].split('&').forEach(function(kv) { var i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = kv.slice(i + 1); });
+    IF_LINK.s.forEach(function(k) { f[k] = q[k] != null ? decodeURIComponent(q[k]) : (k === 'view' ? (f.view || 'board') : ''); });
+    IF_LINK.b.forEach(function(k) { f[k] = q[k] === '1'; });
+    IF_LINK.a.forEach(function(k) { f[k] = q[k] ? q[k].split(',').map(decodeURIComponent).filter(Boolean) : []; });
+    if (f.pid && !proj(f.pid)) f.pid = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    A.go('a13issues');
+    return true;
+  };
   A.ifSet = function(k, v) { var f = A.ui.if; f[k] = v; if (k === 'mine' && v) f.verify = false; if (k === 'verify' && v) f.mine = false; saveIf(); A.render(true); };
   A.ifSev = function(s) { var a = A.ui.if.sevs, i = a.indexOf(s); if (i === -1) a.push(s); else a.splice(i, 1); A.ui.if.sev = ''; saveIf(); A.render(true); };
   A.ifReset = function() { var f = A.ui.if; f.mine = false; f.verify = false; f.pid = ''; f.sev = ''; f.sevs = []; f.svc = ''; f.q = ''; f.cats = []; f.tags = []; f.folder = ''; f.parts = []; f.open = false; saveIf(); A.render(true); };
@@ -25519,6 +25574,12 @@ function renderNotifList() {
       var pc = {}; filteredIssues().forEach(function(i) { if (i.status !== '완료') projIdsOf(i).forEach(function(p) { pc[p] = (pc[p] || 0) + 1; }); });
       [].forEach.call(psel.options, function(o) { if (o.value && pc[o.value] && !/·\s미해결/.test(o.textContent)) o.textContent += ' · 미해결 ' + pc[o.value]; });
       (sb || seg || tb.firstChild).after(psel);
+    }
+    if (!tb.querySelector('.a13-iflink')) {
+      var lb = document.createElement('button'); lb.type = 'button'; lb.className = 'a13-btn sm a13-iflink';
+      lb.textContent = '필터 링크 복사'; lb.title = '지금 고른 안건·필터 그대로 열리는 주소를 복사합니다(개발자에게 공유용)';
+      lb.onclick = function() { A.ifCopyLink(); };
+      (psel || sb || seg || tb.firstChild).after(lb);
     }
     var rest = [].filter.call(sels, function(x) { return x !== psel; });
     if (rest.length) { more.appendChild(lab('서비스')); rest.forEach(function(x) { more.appendChild(x); }); }
@@ -27268,15 +27329,31 @@ function renderNotifList() {
   function wlDay(mid, date) { return ((A.wl[mid] || {}).days || {})[date] || null; }
   function wlWk(mid, key) { return ((A.wl[mid] || {}).weeks || {})[key] || null; }
   function wlNode(mid, kind, key) { return kind === 'w' ? wlWk(mid, key) : wlDay(mid, key); }
-  function wlMembers() { var l = TEAM.filter(function(m) { return typeof _isOnBoard !== 'function' || _isOnBoard(m) || m.id === me(); }); return l.length > 1 ? l : TEAM.slice(); }
+  // 업무일지 명단: 팀원 관리 「업무일지」 칸(settings/teamV2/{id}/wl). 값이 없으면 송창석만 빠짐(서현일 요청 12/4)
+  var WL_OFF_DEFAULT = { '송창석': 1 };
+  function wlInList(m) { return !!m && (typeof m.wl === 'boolean' ? m.wl : !WL_OFF_DEFAULT[m.name]); }
+  window._afWlInList = wlInList;
+  // 팀 보기 순서(서현일 요청 12/4). 목록에 없는 사람은 그 뒤에 팀원 순서대로
+  var WL_ORDER = ['서현일', '구범모', '김채린', '김현철', '강상배', '최상수', '정지섭'];
+  // 작성 예외: 서현일은 작성 대상 아님, 강상배는 금요일 예외(0=일 … 5=금). 미작성으로 세지 않는다
+  var WL_NO_WRITE = { '서현일': 1 }, WL_DOW_EXEMPT = { '강상배': [5] };
+  function wlExempt(m, date) { return !!m && (!!WL_NO_WRITE[m.name] || (!!date && (WL_DOW_EXEMPT[m.name] || []).indexOf(wlDow(date)) !== -1)); }
+  A._wlExempt = wlExempt;
+  function wlMembers() {
+    var l = TEAM.filter(function(m) { return (typeof _isOnBoard !== 'function' || _isOnBoard(m)) && wlInList(m); });
+    if (l.length < 2) l = TEAM.filter(wlInList);
+    var oi = function(m) { var i = WL_ORDER.indexOf(m.name); return i === -1 ? 100 + TEAM.indexOf(m) : i; };
+    return l.slice().sort(function(a, b) { return oi(a) - oi(b); });
+  }
   function wlName(mid) { var m = TEAM.find(function(x) { return x.id === mid; }); return m ? m.name : mid; }
-  var WL_PART_BY_NAME = { '구범모': '기획파트', '김채린': '기획파트', '김현철': '디자인파트', '강상배': '개발파트', '최상수': '개발파트', '정지섭': '개발파트', '송창석': '개발파트' };
+  var WL_PART_BY_NAME = { '서현일': 'CPO', '구범모': '기획파트', '김채린': '기획파트', '김현철': '디자인파트', '강상배': '개발파트', '최상수': '개발파트', '정지섭': '개발파트', '송창석': '개발파트' };
   // 주간 정리에서 빼는 사람(서현일 요청 12/2)
   var WL_WK_EXCLUDE = { '송창석': 1 };
   function wlPart(m) {
-    if (m && m.part) return /파트$/.test(m.part) ? m.part : m.part + '파트';
+    if (m && m.part) return /파트$|^CPO$/.test(m.part) ? m.part : m.part + '파트';
     if (m && WL_PART_BY_NAME[m.name]) return WL_PART_BY_NAME[m.name];
     var r = (m && m.role) || '';
+    if (/CPO/i.test(r)) return 'CPO';
     if (/디자인|CDO|Design/i.test(r)) return '디자인파트';
     if (/기획|PM|CPO|PO|QA/i.test(r)) return '기획파트';
     return '개발파트';
@@ -27289,6 +27366,7 @@ function renderNotifList() {
       if (!m || !m.id) return;
       var listed = !!(m.part || WL_PART_BY_NAME[m.name]); if (!listed) return;
       var pn = wlPart(m), r = m.role || '';
+      if (pn === 'CPO') return;
       if (pn === '기획파트') { a.plan.push(m.id); if (/QA/i.test(r)) a.qa.push(m.id); }
       else if (pn === '디자인파트') a.design.push(m.id);
       else if (/백엔드|인프라|서버|backend/i.test(r)) a.back.push(m.id);
@@ -27412,7 +27490,7 @@ function renderNotifList() {
     var missN = 0;
     var rows = ms.map(function(m) {
       var di = wlItems((wlDay(m.id, t) || {}).plan), l = A.leaveOf(m.id, t), bk = (wlDay(m.id, t) || {}).blocker, dn = di.filter(wlDone).length;
-      var st = di.length ? '<span class="ww-bar"><i style="width:' + Math.round(dn / di.length * 100) + '%"></i></span><span class="ww-n">' + dn + '/' + di.length + '</span>' : (l && l.k === '종일' ? '<span class="ww-n lv">휴가</span>' : (missN++, '<span class="ww-n miss">미작성</span>'));
+      var st = di.length ? '<span class="ww-bar"><i style="width:' + Math.round(dn / di.length * 100) + '%"></i></span><span class="ww-n">' + dn + '/' + di.length + '</span>' : (l ? '<span class="ww-n lv">' + (l.k === '종일' ? '휴가' : esc(lvLabel(l))) + '</span>' : wlExempt(m, t) ? '<span class="ww-n">작성 예외</span>' : (missN++, '<span class="ww-n miss">미작성</span>'));
       return '<div class="ww-tm" role="button" tabindex="0" onclick="AF13.wwOpen(\'team\')" onkeydown="if(event.key===\'Enter\')AF13.wwOpen(\'team\')"><span class="nm">' + esc(m.name) + (l && l.k !== '종일' ? ' <small>' + esc(lvLabel(l)) + '</small>' : '') + '</span>' + st + (bk ? '<span class="ww-bk" title="' + esc(bk) + '">블로커</span>' : '') + '</div>';
     }).join('');
     h += '<div class="a13-card ww"><div class="a13-card-h"><h3>팀 일지 <span class="a13-cnt' + (missN ? ' red' : '') + '">' + (missN ? '미작성 ' + missN : '모두 작성') + '</span></h3><button class="a13-btn sm ghost" onclick="AF13.wwOpen(\'team\')">팀 보기</button></div>' + rows + '</div>';
@@ -27655,6 +27733,8 @@ function renderNotifList() {
     return false;
   };
   A.wlPickTab = function(t) { A.ui.wl.pick = t; try { localStorage.setItem('a13_wl_pick', t); } catch (e) {} var pk = document.getElementById('wl-pick'); if (pk) pk.innerHTML = wlPickBody(); };
+  A.wlPickDone = function(on) { A.ui.wl.pickDone = !!on; try { localStorage.setItem('a13_wl_pickdone', on ? '1' : ''); } catch (e) {} var pk = document.getElementById('wl-pick'); if (pk) pk.innerHTML = wlPickBody(); };
+  try { if (A.ui && A.ui.wl && localStorage.getItem('a13_wl_pickdone') === '1') A.ui.wl.pickDone = true; } catch (e) {}
   A.wlPickProj = function(v) { A.ui.wl.pickP = v; var pk = document.getElementById('wl-pick'); if (pk) pk.innerHTML = wlPickBody(); };
   A.wlToggle = function(kind, id) {
     var mid = me(), key = wlKeyOf(kind), n = wlNode(mid, kind, key); var it = n && n.plan && n.plan[id]; if (!it) return;
@@ -27872,7 +27952,9 @@ function renderNotifList() {
     var u = A.ui.wl, key = wlKeyOf('d'), have = {};
     wlItems((wlDay(me(), key) || {}).plan).forEach(function(x) { if (x.r) have[x.r] = 1; });
     var tab = u.pick === 'proj' ? 'proj' : 'mine';
-    var h = '<div class="wl-pick-h"><b>Task·이슈에서 가져오기</b><div class="a13-seg"><button class="' + (tab === 'mine' ? 'on' : '') + '" onclick="AF13.wlPickTab(\'mine\')">나에게 할당됨</button><button class="' + (tab === 'proj' ? 'on' : '') + '" onclick="AF13.wlPickTab(\'proj\')">프로젝트별 보기</button></div></div>';
+    var showDone = !!u.pickDone, DONE_DAYS = 14, since = wlAdd(wlToday(), -DONE_DAYS);
+    var doneSub = '<span class="wl-donechip">완료</span>';
+    var h = '<div class="wl-pick-h"><b>Task·이슈에서 가져오기</b><label class="wl-tg wl-pdone" title="완료한 Task·이슈도 목록에 보여 줍니다(나에게 할당됨: 최근 ' + DONE_DAYS + '일)"><input type="checkbox"' + (showDone ? ' checked' : '') + ' onchange="AF13.wlPickDone(this.checked)"> 완료 포함</label><div class="a13-seg"><button class="' + (tab === 'mine' ? 'on' : '') + '" onclick="AF13.wlPickTab(\'mine\')">나에게 할당됨</button><button class="' + (tab === 'proj' ? 'on' : '') + '" onclick="AF13.wlPickTab(\'proj\')">프로젝트별 보기</button></div></div>';
     var groups = {}, order = [];
     function push(pid, row) { if (!groups[pid]) { groups[pid] = []; order.push(pid); } if (!groups[pid].some(function(x) { return x.ref === row.ref; })) groups[pid].push(row); }
     if (tab === 'mine') {
@@ -27891,19 +27973,23 @@ function renderNotifList() {
       });
       var wk2 = wlWeek(wlToday());
       (_deployBundles || []).filter(function(b) { return !todayDep[b.id] && (b.status === 'planning' || b.status === 'ready') && b.targetDate && b.targetDate >= wk2.mon && b.targetDate <= wk2.fri && (b.createdBy === uid || arr(b.projects).some(function(pid) { var p = proj(pid); return p && (p.pm === me() || PH.some(function(ph) { return arr(p.assignments && p.assignments[ph]).indexOf(me()) !== -1; })); })); }).forEach(function(b) { push('@deploy', { ref: 'deploy:' + b.id, t: b.title || b.id, sub: '<span class="a13-hint">' + esc(fmtD(b.targetDate)) + '</span>', kind: '배포' }); });
-      if (!order.length) h += '<div class="wl-empty">나에게 할당된 진행 중 Task·이슈가 없습니다. 「프로젝트별 보기」에서 골라 보세요.</div>';
+      if (showDone) {
+        state.projects.forEach(function(p) { arr(p.tasks).forEach(function(t) { if (t.status === 'done' && arr(t.assignees).indexOf(me()) !== -1 && (!t.end || t.end >= since)) push('@done', { ref: 'task:' + p.id + ':' + t.id, t: t.title, sub: doneSub + '<span class="wl-pchip">' + esc(wlProjShort(p.id)) + '</span>' + (t.end ? ' <span class="a13-hint">' + esc(wlMD(t.end)) + '</span>' : ''), kind: '태스크', due: t.end || '' }); }); });
+        (_issues || []).filter(function(i) { return i.status === '완료' && issueAssignees(i).indexOf(me()) !== -1 && (!i.updated || wlKst(i.updated) >= since); }).forEach(function(i) { push('@done', { ref: 'issue:' + i.id, t: i.title, sub: doneSub + '<span class="a13-hint">' + esc(i.id) + '</span>', kind: '이슈', due: i.updated ? wlKst(i.updated) : '' }); });
+      }
+      if (!order.length) h += '<div class="wl-empty">나에게 할당된 ' + (showDone ? '' : '진행 중 ') + 'Task·이슈가 없습니다. 「프로젝트별 보기」에서 골라 보세요.</div>';
     } else {
       var list = wlActiveProjects(), sel = u.pickP || (list[0] && list[0].id) || '';
       h += '<select class="a13-input wl-pick-p" onchange="AF13.wlPickProj(this.value)" aria-label="프로젝트 선택">' + list.map(function(p) { return '<option value="' + esc(p.id) + '"' + (p.id === sel ? ' selected' : '') + '>' + esc(p.id + ' ' + p.name) + '</option>'; }).join('') + '</select>';
       var p = proj(sel);
       if (p) {
-        arr(p.tasks).filter(function(t) { return t.status !== 'done'; }).forEach(function(t) { push(p.id, { ref: 'task:' + p.id + ':' + t.id, t: t.title, sub: (arr(t.assignees).length ? avs(t.assignees) : '') + (t.end ? ' ' + ddH(t.end) : ''), kind: '태스크' }); });
-        (_issues || []).filter(function(i) { return (arr(i.projectIds).indexOf(p.id) !== -1 || i.projectId === p.id) && i.status !== '완료'; }).forEach(function(i) { push(p.id, { ref: 'issue:' + i.id, t: i.title, sub: '<span class="a13-hint">' + esc(i.id) + ' · ' + esc(i.status) + '</span>', kind: '이슈' }); });
+        arr(p.tasks).filter(function(t) { return showDone || t.status !== 'done'; }).forEach(function(t) { push(p.id, { ref: 'task:' + p.id + ':' + t.id, t: t.title, sub: (t.status === 'done' ? doneSub : '') + (arr(t.assignees).length ? avs(t.assignees) : '') + (t.end && t.status !== 'done' ? ' ' + ddH(t.end) : ''), kind: '태스크' }); });
+        (_issues || []).filter(function(i) { return (arr(i.projectIds).indexOf(p.id) !== -1 || i.projectId === p.id) && (showDone || i.status !== '완료'); }).forEach(function(i) { push(p.id, { ref: 'issue:' + i.id, t: i.title, sub: (i.status === '완료' ? doneSub : '') + '<span class="a13-hint">' + esc(i.id) + ' · ' + esc(i.status) + '</span>', kind: '이슈' }); });
         if (!order.length) h += '<div class="wl-empty">이 프로젝트에 진행 중인 Task·이슈가 없습니다. 위 입력칸에 직접 적어 주세요.</div>';
       }
     }
-    var GL = { '@deployToday': (key === wlToday() ? '오늘' : wlMD(key)) + ' 배포 목록', '@verify': '내가 검증할 이슈', '@reported': '내가 등록한 이슈', '@deploy': '이번 주 배포', '@over': '마감 지남', '@today': '오늘 마감', '@week': '이번 주 마감', '@later': '다음 주 이후', '@nodue': '마감일 없음' };
-    var GRK = { '@deployToday': -1, '@verify': 0, '@over': 1, '@today': 2, '@week': 3, '@later': 4, '@nodue': 5, '@deploy': 6, '@reported': 7 };
+    var GL = { '@done': '완료한 항목 (최근 2주)', '@deployToday': (key === wlToday() ? '오늘' : wlMD(key)) + ' 배포 목록', '@verify': '내가 검증할 이슈', '@reported': '내가 등록한 이슈', '@deploy': '이번 주 배포', '@over': '마감 지남', '@today': '오늘 마감', '@week': '이번 주 마감', '@later': '다음 주 이후', '@nodue': '마감일 없음' };
+    var GRK = { '@deployToday': -1, '@verify': 0, '@over': 1, '@today': 2, '@week': 3, '@later': 4, '@nodue': 5, '@deploy': 6, '@reported': 7, '@done': 8 };
     if (tab === 'mine') order.sort(function(a, b) { return (GRK[a] == null ? 9 : GRK[a]) - (GRK[b] == null ? 9 : GRK[b]); });
     var addedN = 0; order.forEach(function(pid) { groups[pid].forEach(function(r) { if (have[r.ref]) addedN++; }); });
     if (!u.pickShowAdded) order = order.filter(function(pid) { return groups[pid].some(function(r) { return !have[r.ref]; }); });
@@ -27954,7 +28040,7 @@ function renderNotifList() {
   function wlTeam(u) {
     var date = u.date, wk = wlWeek(date), ms = wlMembers(), prev = wlPrevWork(date);
     var onLeave = ms.filter(function(m) { var l = A.leaveOf(m.id, date); return l && l.k === '종일'; });
-    var missing = ms.filter(function(m) { return !wlItems((wlDay(m.id, date) || {}).plan).length && onLeave.indexOf(m) === -1; });
+    var missing = ms.filter(function(m) { return !wlItems((wlDay(m.id, date) || {}).plan).length && !A.leaveOf(m.id, date) && !wlExempt(m, date); });
     var blk = ms.filter(function(m) { return (wlDay(m.id, date) || {}).blocker; });
     var h = '<div class="wl-chips">' +
       '<span class="wl-chip ' + (missing.length ? 'warn' + (date === wlToday() ? ' now' : '') : 'ok') + '">' + (missing.length ? (date === wlToday() ? '오늘 ' : wlMD(date) + ' ') + '미작성 ' + missing.length + '명 · ' + missing.map(function(m) { return esc(m.name); }).join(', ') : '모두 작성') + '</span>' +
@@ -27964,7 +28050,7 @@ function renderNotifList() {
     var maxCarry = function(m) { var di = wlItems((wlDay(m.id, date) || {}).plan); return di.reduce(function(mx, x) { return x.c && !wlDone(x) ? Math.max(mx, wlDaysBetween(x.c, date)) : mx; }, 0); };
     var longCarry = ms.filter(function(m) { return maxCarry(m) >= 3; });
     var rank = function(m) { if ((wlDay(m.id, date) || {}).blocker) return 0; if (missing.indexOf(m) !== -1) return 1; if (maxCarry(m) >= 3) return 2; if (onLeave.indexOf(m) !== -1) return 4; return 3; };
-    ms = ms.slice().sort(function(a, b) { return rank(a) - rank(b); });
+    // 순서는 wlMembers 고정 순서 그대로(서현일 요청 12/4)
     if (longCarry.length) h = h.replace('<label class="wl-tg wl-allbtn">', '<span class="wl-chip warn">3일+ 이월 ' + longCarry.map(function(m) { return esc(m.name); }).join(', ') + '</span><label class="wl-tg wl-allbtn">');
     h += '<div class="wl-team"><div class="wl-th"><div>이름</div><div>' + wlMD(prev) + ' 한 일</div><div>' + (date === wlToday() ? '오늘' : wlMD(date)) + ' 계획</div><div>블로커·특이사항</div></div>';
     ms.forEach(function(m) {
@@ -28047,7 +28133,7 @@ function renderNotifList() {
     ms.forEach(function(mm) { wlItems((wlWk(mm.id, nextWk.key) || {}).plan).forEach(function(x) { if (!nseen[x.t]) { nseen[x.t] = 1; nxt.push({ t: x.t, p: x.p, who: [mm.name] }); } }); });
     if (nxt.length) { L.push(hd('다음 주 계획')); nxt.forEach(function(r) { L.push('- ' + (r.p ? '[' + (wlProjName(r.p) || r.p) + '] ' : '') + r.t + (names ? ' · ' + r.who.join(', ') : '')); }); L.push(''); }
     L.push('이상입니다.');
-    var miss = ms.filter(function(mm) { return !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { var lv = days.filter(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); return mm.name + (lv.length ? '(' + lv.map(function(d) { return wlMD(d); }).join(', ') + ' 휴가)' : ''); });
+    var miss = ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { var lv = days.filter(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); return mm.name + (lv.length ? '(' + lv.map(function(d) { return wlMD(d); }).join(', ') + ' 휴가)' : ''); });
     return { text: L.join('\n'), wk: wk, missing: miss, projects: projCount, etc: etc };
   };
   // 파트별(기획·디자인·개발) → [프로젝트] → * 한 일. 완료한 일만, 회의는 빼고.
@@ -28068,7 +28154,7 @@ function renderNotifList() {
       });
       return out;
     }
-    var PN = ['기획파트', '디자인파트', '개발파트'], groups = {};
+    var PN = ['CPO', '기획파트', '디자인파트', '개발파트'], groups = {};
     ms.forEach(function(mm) { var pn = wlPart(mm); (groups[pn] = groups[pn] || []).push(mm); });
     var order = PN.concat(Object.keys(groups).filter(function(k) { return PN.indexOf(k) === -1; }));
     var B = function(x) { return bold ? '*' + x + '*' : x; };
@@ -28095,7 +28181,7 @@ function renderNotifList() {
       L.push('');
     });
     L.push('이상입니다.');
-    var miss = ms.filter(function(mm) { return !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { return mm.name; });
+    var miss = ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { return mm.name; });
     return { text: L.join('\n'), wk: wk, missing: miss, projects: Object.keys(projSet).length, etc: etc, total: total };
   }
   function wlWkOpts() { var u = A.ui.wl; return { names: u.names, by: u.by, bold: u.bold, vexp: u.vexp }; }
@@ -28129,7 +28215,7 @@ function renderNotifList() {
     var tabs = [['mine', '내 일지'], ['team', '팀 보기'], ['weekly', '주간 정리']];
     var h = '<div class="a13-ph wl-ph"><div><h1>업무일지</h1><p>오늘 계획과 한 일을 적으면 팀 보기와 주간 정리에 자동으로 모입니다</p></div>' + (me() ? '<div class="a13-row">' + (A.wlCanRemind() ? '<button class="a13-btn wl-rmbtn" onclick="AF13.wlRemindSheet()" title="업무일지를 안 쓴 사람을 구글챗 플랫폼개발팀 방에 알리기">미작성 알림</button>' : '') + '<button class="a13-btn wl-autobtn" onclick="AF13.wlAutoSheet()" title="내 맥에서 한 회사 일을 매일 업무일지에 자동으로 넣기">자동 기록 연결</button></div>' : '') + '</div><div class="wl-top"><div class="a13-seg wl-tabs" role="tablist">' + tabs.map(function(t) { return '<button role="tab" aria-selected="' + (u.tab === t[0]) + '" class="' + (u.tab === t[0] ? 'on' : '') + '" onclick="AF13.wlTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div>';
     if (u.tab !== 'weekly') h += '<div class="wl-date"><button class="a13-btn" onclick="AF13.wlNav(-1)" aria-label="전날">‹</button><input type="date" class="a13-input" value="' + u.date + '" onchange="AF13.wlDate(this.value)" aria-label="날짜"><button class="a13-btn" onclick="AF13.wlNav(1)" aria-label="다음날">›</button><button class="a13-btn" onclick="AF13.wlNav(0)"' + (u.date === wlToday() ? ' disabled' : '') + '>오늘</button></div>';
-    if (u.tab === 'mine') h += '<label class="wl-wholbl">다른 사람 일지<select class="a13-input wl-who" onchange="AF13.wlWho(this.value)">' + wlMembers().map(function(m) { var sel = (u.who || me()) === m.id; return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(m.name) + (m.id === me() ? ' (나)' : '') + '</option>'; }).join('') + '</select></label>';
+    if (u.tab === 'mine') h += '<label class="wl-wholbl">다른 사람 일지<select class="a13-input wl-who" onchange="AF13.wlWho(this.value)">' + (function() { var l = wlMembers(); var mm = TEAM.filter(function(x) { return x.id === me(); })[0]; if (mm && l.indexOf(mm) === -1) l.unshift(mm); return l; })().map(function(m) { var sel = (u.who || me()) === m.id; return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(m.name) + (m.id === me() ? ' (나)' : '') + '</option>'; }).join('') + '</select></label>';
     h += '</div>';
     if (A.wlErr) h += '<div class="a13-empty"><b>일지를 불러오지 못했습니다</b>잠시 뒤 새로고침해 주세요 (' + esc(A.wlErr) + ')</div>';
     else if (!A.wlReady) h += '<div class="a13-empty"><b>일지를 불러오는 중…</b></div>';
@@ -28163,6 +28249,7 @@ function renderNotifList() {
         A._listenMeta();
         try { A._wlListen(); } catch (e) {}
         if (/#folder=/.test(location.hash)) { A.openFolderFromHash(); return; }
+        if (/#issues=/.test(location.hash) && A.ifOpenFromHash()) { if (!canW()) { var c1 = document.querySelector('.a13-create'); if (c1) c1.style.display = 'none'; } return; }
         if (/[?&]project=/.test(location.search) && A.openProjectFromQuery()) { if (!canW()) { var c0 = document.querySelector('.a13-create'); if (c0) c0.style.display = 'none'; } return; }
         var deep = /#(project|issue|bundle|deploy)=/.test(location.hash) || /[?&](install|deploy|issue)=/.test(location.search);
         if (!deep && (state.currentTab === 'home' || state.currentTab === 'schedule')) {
@@ -28816,9 +28903,9 @@ function renderNotifList() {
     var MODES = [['auto', '지금 규칙대로'], ['prev', '전 근무일'], ['week', '이번 주 누적'], ['today', '오늘']];
     var mode = 'auto', last = null;
     var wrap = document.createElement('div'); wrap.id = 'a13WLR'; wrap.className = 'a13-np-bg';
-    wrap.innerHTML = '<aside class="a13-np wlr" role="dialog" aria-modal="true" aria-label="업무일지 미작성 알림"><header><div><h2>업무일지 미작성 알림</h2><p>안 쓴 사람을 구글챗 플랫폼개발팀 방에서 태그합니다. 공휴일과 종일 휴가인 날은 빠집니다.</p></div><button class="x" aria-label="닫기">×</button></header>' +
+    wrap.innerHTML = '<aside class="a13-np wlr" role="dialog" aria-modal="true" aria-label="업무일지 미작성 알림"><header><div><h2>업무일지 미작성 알림</h2><p>안 쓴 사람을 구글챗 플랫폼개발팀 방에서 태그합니다. 주말·공휴일과 휴가를 등록한 날은 빠집니다.</p></div><button class="x" aria-label="닫기">×</button></header>' +
       '<div class="body">' +
-      '<p class="wlr-rule">자동 발송: 평일 오전 9시(월·화는 전 근무일, 수·목·금은 이번 주 월요일부터 어제까지) · 금요일 오후 4시(금요일 당일)</p>' +
+      '<p class="wlr-rule">자동 발송: 화~금 오전 9시(이번 주 월요일부터 어제까지 누적, 월요일은 보내지 않음) · 금요일 오후 4시(금요일 당일). 작성 예외: 서현일, 강상배(금요일)</p>' +
       '<div class="a13-seg wlr-modes" role="tablist" aria-label="확인할 날짜">' + MODES.map(function(x) { return '<button role="tab" data-m="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="wlr-out" aria-live="polite"><p class="wlr-wait">불러오는 중…</p></div>' +
       '</div><footer><span class="np-hint">보낸 알림에는 보낸 사람 이름이 붙습니다</span><button class="a13-btn wlr-test" disabled>시험으로 보내기</button><button class="a13-btn pri wlr-send" disabled>구글챗으로 보내기</button></footer></aside>';
@@ -28841,7 +28928,7 @@ function renderNotifList() {
       if (j.note) h += '<p class="wlr-empty">' + esc(j.note) + '</p>';
       else if (!(j.missing || []).length) h += '<p class="wlr-empty">모두 작성했습니다. 보낼 알림이 없습니다.</p>';
       else h += '<ul class="wlr-list">' + j.missing.map(function(p) { return '<li><b>' + esc(p.name) + '</b><span>' + p.dates.map(md).map(esc).join(', ') + '</span></li>'; }).join('') + '</ul>';
-      if ((j.leave || []).length) h += '<p class="wlr-leave">종일 휴가로 빠진 사람: ' + j.leave.map(esc).join(', ') + '</p>';
+      if ((j.leave || []).length) h += '<p class="wlr-leave">휴가로 빠진 사람: ' + j.leave.map(esc).join(', ') + '</p>';
       if (j.webhook === false) h += '<p class="wlr-warn">구글챗 연결(웹후크)이 아직 서버에 등록되지 않아 보낼 수 없습니다.</p>';
       out.innerHTML = h;
       bSend.disabled = !(j.missing || []).length || j.webhook === false; bTest.disabled = j.webhook === false || !days.length;
@@ -28994,7 +29081,7 @@ function renderNotifList() {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     return true;
   };
-  window.addEventListener('hashchange', function() { if (/#worklog=/.test(location.hash) && A.wlReady) A.wlOpenFromHash(); });
+  window.addEventListener('hashchange', function() { if (/#worklog=/.test(location.hash) && A.wlReady) A.wlOpenFromHash(); else if (/#issues=/.test(location.hash)) A.ifOpenFromHash(); });
   setTimeout(function first() { if (!A.wlReady) { setTimeout(first, 1500); return; } A.wlAutoPull(true); if (/#worklog-api/.test(location.hash)) { A.go('a13log'); A.wlAutoSheet(); } else A.wlOpenFromHash(); }, 2500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();

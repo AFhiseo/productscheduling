@@ -6665,6 +6665,16 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.28</span>
+              <span class="rn-version-title">주간 정리 주차 맞춤</span>
+              <span class="rn-version-date">2026-12-04</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>주간 정리 제목의 주차를 팀에서 부르는 주차(그해 첫 월요일이 든 주가 1주차)로 맞췄습니다. 11/30~12/4는 48주차입니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.27</span>
               <span class="rn-version-title">AI 요약 형식·스케줄 링크·모바일 스케줄</span>
               <span class="rn-version-date">2026-12-04</span>
@@ -23397,7 +23407,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.27';
+    var AF_BUILD = 'v15.28';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -27373,7 +27383,10 @@ function renderNotifList() {
     var th = new Date(mon); th.setDate(mon.getDate() + 3);
     var y = th.getFullYear(), j1 = new Date(y, 0, 4), w = 1 + Math.round(((th - j1) / 864e5 - 3 + ((j1.getDay() + 6) % 7)) / 7);
     var monS = ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate());
-    return { key: y + '-W' + String(w).padStart(2, '0'), y: y, w: w, mon: monS, fri: wlAdd(monS, 4) };
+    // 팀 주차(보이는 숫자): 그해 첫 월요일이 든 주가 1주차. key 는 저장 경로라 ISO 그대로 둔다
+    var ty = mon.getFullYear(), fm = new Date(ty, 0, 1); fm.setDate(1 + ((8 - fm.getDay()) % 7));
+    var tw = Math.round((new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()) - fm) / (7 * 864e5)) + 1;
+    return { key: y + '-W' + String(w).padStart(2, '0'), y: y, w: w, ty: ty, tw: tw, mon: monS, fri: wlAdd(monS, 4) };
   }
   A._wlWeek = wlWeek;
   function wlMD(s) { var d = dOnly(s); return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '일월화수목금토'[d.getDay()] + ')'; }
@@ -28154,9 +28167,9 @@ function renderNotifList() {
     var line = function(r, withProj) { return '- ' + (withProj && r.p ? '[' + [r.p].concat((r.ps || []).filter(function(z) { return z !== r.p; })).map(function(z) { return wlProjName(z) || z; }).join(' · ') + '] ' : '') + r.t + (r.n ? ' — ' + r.n : '') + stTag(r) + (names && by === 'proj' ? ' · ' + Object.keys(r.who).join(', ') : ''); };
     var verifyLine = function(rs) { var pass = rs.filter(function(r) { return r.done; }).length, reR = rs.filter(function(r) { var L = wlLinked(r.x); return L && L.st === '재오픈'; }), re = reR.length; return '- 이슈 검증 ' + rs.length + '건 (통과 ' + pass + (re ? ' · 재오픈 ' + re : '') + (rs.length - pass - re > 0 ? ' · 진행 중 ' + (rs.length - pass - re) : '') + ')' + (re ? ' — 재오픈: ' + reR.map(function(r) { return r.t.replace(/^검증 — /, ''); }).join(', ') : '') + (names && by === 'proj' ? ' · ' + Object.keys(rs.reduce(function(o, r) { Object.keys(r.who).forEach(function(w) { o[w] = 1; }); return o; }, {})).join(', ') : ''); };
     var hd = function(x) { return bold ? '*[' + x + ']*' : '[' + x + ']'; };
-    var yy = String(wk.y).slice(2);
+    var yy = String(wk.ty).slice(2);
     if (by === 'part') return wlWeeklyByPart(wk, ms, days, names, bold, yy);
-    var L = [(bold ? '*' : '') + '[플랫폼개발팀 ' + yy + '년 W' + wk.w + ' 주간 업무 공유]' + (bold ? '*' : ''), ''];
+    var L = [(bold ? '*' : '') + '[플랫폼개발팀 ' + yy + '년 W' + wk.tw + ' 주간 업무 공유]' + (bold ? '*' : ''), ''];
     var projCount = 0, etc = 0;
     if (!list.length) L.push('(이번주 작성된 일지가 없습니다)', '');
     if (by === 'proj') {
@@ -28214,7 +28227,7 @@ function renderNotifList() {
     ms.forEach(function(mm) { var pn = wlPart(mm); (groups[pn] = groups[pn] || []).push(mm); });
     var order = PN.concat(Object.keys(groups).filter(function(k) { return PN.indexOf(k) === -1; }));
     var B = function(x) { return bold ? '*' + x + '*' : x; };
-    var L = [B('[플랫폼개발팀 ' + yy + '년 W' + wk.w + ' 주간 업무 공유]'), ''], projSet = {}, etc = 0, total = 0;
+    var L = [B('[플랫폼개발팀 ' + yy + '년 W' + wk.tw + ' 주간 업무 공유]'), ''], projSet = {}, etc = 0, total = 0;
     order.forEach(function(pn) {
       var pms = groups[pn]; if (!pms) return;
       var rs = collect(pms);
@@ -28331,8 +28344,8 @@ function renderNotifList() {
     opts = opts || {};
     var d = A.wlProjPartData(wkKey, !!opts.aiDoing), names = opts.names !== false && !!opts.names, bold = !!opts.bold;
     var key = wlPPKey(d, !!opts.aiDoing), ai = wlPPGet(key), map = (ai && ai.map) || {};
-    var yy = String(d.wk.y).slice(2), hd = function(x) { return bold ? '*[' + x + ']*' : '[' + x + ']'; };
-    var L = [(bold ? '*' : '') + '[플랫폼개발팀 ' + yy + '년 W' + d.wk.w + ' 프로젝트별 주간 요약]' + (bold ? '*' : ''), ''];
+    var yy = String(d.wk.ty).slice(2), hd = function(x) { return bold ? '*[' + x + ']*' : '[' + x + ']'; };
+    var L = [(bold ? '*' : '') + '[플랫폼개발팀 ' + yy + '년 W' + d.wk.tw + ' 프로젝트별 주간 요약]' + (bold ? '*' : ''), ''];
     var projCount = 0, etc = 0, aiLines = 0, lines = 0;
     if (!d.projects.length) L.push(opts.aiDoing ? '(이번 주 작성된 일지가 없습니다)' : '(이번 주 완료로 체크한 일이 없습니다. 「진행 중인 일 포함」을 켜면 진행 중인 일도 모읍니다)', '');
     d.projects.forEach(function(p) {
@@ -28359,7 +28372,7 @@ function renderNotifList() {
     var key = wlPPKey(d, !!u.aiDoing), input = wlPPInput(d), batches = [];
     for (var i = 0; i < input.length; i += 4) batches.push(input.slice(i, i + 4));
     A.wlAiBusy = true; A.render(true);
-    var label = d.wk.y + '년 W' + d.wk.w + ' (' + wlMD(d.wk.mon) + '~' + wlMD(d.wk.fri) + ')';
+    var label = d.wk.ty + '년 W' + d.wk.tw + ' (' + wlMD(d.wk.mon) + '~' + wlMD(d.wk.fri) + ')';
     var map = {}, models = {}, fails = 0;
     Promise.all(batches.map(function(b) {
       return A.aiCall('wlprojpart', '', { week: label, projects: b }).then(function(r) {

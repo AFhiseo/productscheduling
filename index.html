@@ -6017,6 +6017,18 @@
     .a13-np .np-lk-add .np-lk-etc[hidden] { display: none; }
     @media (max-width: 640px) { .a13-np .np-lk-add.etc .np-lk-etc { flex: 1 1 calc(100% - 98px); } .a13-np .np-lk-add.etc .np-lk-url { flex: 1 1 calc(100% - 72px); } }
 
+    /* v15.27 스케줄 모바일: 스크롤하면 도구 모음을 한 줄(보기 전환·필터·오늘)로 */
+    .a13-gtb-more { display: none; }
+    @media (max-width: 768px) {
+      .gantt-toolbar.is-sticky { flex-wrap: nowrap; height: auto; padding: 6px 10px; gap: 6px; overflow: hidden; }
+      .gantt-toolbar.is-sticky > :not(.view-toggle):not(.zoom-controls):not(.a13-gtb-more) { display: none !important; }
+      .gantt-toolbar.is-sticky .zoom-controls { order: 3; margin-left: 0; }
+      .gantt-toolbar.is-sticky .zoom-controls > :not(#ganttToday) { display: none !important; }
+      .gantt-toolbar.is-sticky .view-toggle { padding: 3px; flex-shrink: 0; }
+      .gantt-toolbar.is-sticky .a13-gtb-more { display: inline-flex; align-items: center; order: 2; margin-left: auto; white-space: nowrap; min-height: 36px; }
+      .gantt-toolbar.is-sticky .a13-gtb-more.on { color: var(--af-accent); border-color: var(--af-accent); }
+      .a13-glg .a13-hint { display: none; }
+    }
     /* v15.25 AI 요약 · 프로젝트별 */
     .wl-aist { display: inline-block; font-size: 12px; font-weight: 700; color: var(--af-body); background: var(--af-surface); border-radius: 6px; padding: 1px 7px; }
     .wl-aibtn[disabled] { opacity: .6; cursor: progress; }
@@ -6652,6 +6664,18 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.27</span>
+              <span class="rn-version-title">AI 요약 형식·스케줄 링크·모바일 스케줄</span>
+              <span class="rn-version-date">2026-12-04</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-improve">개선</span>주간 정리 AI 요약을 [프로젝트] 아래 [기획]·[디자인]·[개발] 소제목과 항목(*)으로 바꿨습니다. 「외 N건」 없이, 제목과 메모를 읽고 같은 일은 묶고 다른 일은 나눠 씁니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>주간 정리 맨 끝에 스케줄 대시보드 링크가 붙습니다. 누르면 스케줄 화면이 바로 열립니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-improve">개선</span>휴대폰 스케줄 화면에서 아래로 내리면 위에 붙는 도구 모음이 한 줄(보기 전환·필터·오늘)로 줄어 일정이 더 넓게 보입니다. 「필터」를 누르면 위로 올라가 전체 도구가 열립니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.26</span>
               <span class="rn-version-title">AI 요약 보기 정리</span>
@@ -22393,7 +22417,7 @@ function renderNotifList() {
           toolbar.style.left = schedRect.left + 'px';
           toolbar.style.width = schedRect.width + 'px';
 
-          var hdrTop = appHeaderBottom + toolbarH;
+          var hdrTop = appHeaderBottom + (toolbar.offsetHeight || toolbarH);
           namesHeader.style.top = hdrTop + 'px';
           namesHeader.style.left = namesCol.getBoundingClientRect().left + 'px';
           namesHeader.style.width = namesCol.offsetWidth + 'px';
@@ -22426,7 +22450,7 @@ function renderNotifList() {
           toolbarSpacer.style.height = toolbarH + 'px';
 
           // Names header
-          var hdrTop = appHeaderBottom + toolbarH;
+          var hdrTop = appHeaderBottom + (toolbar.offsetHeight || toolbarH);
           namesHeader.classList.add('is-sticky');
           namesHeader.style.top = hdrTop + 'px';
           namesHeader.style.left = namesCol.getBoundingClientRect().left + 'px';
@@ -23373,7 +23397,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.26';
+    var AF_BUILD = 'v15.27';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -25289,6 +25313,14 @@ function renderNotifList() {
       var fb = document.getElementById('floatingAddProjectBtn');
       if (fb && !fb.classList.contains('a13-inbar')) { fb.classList.add('a13-inbar'); bt.parentNode.insertBefore(fb, bt); }
     }
+    // v15.27 모바일: 스크롤해 도구 모음이 한 줄로 줄었을 때 쓰는 「필터」 버튼(고른 필터 수 표시, 누르면 위로 올라가 전체 도구)
+    if (bar && !bar.querySelector('.a13-gtb-more')) {
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'btn btn-secondary a13-gtb-more'; mb.title = '위로 올라가 검색·필터·도구 열기';
+      var upd = function() { var n = 0, f = document.getElementById('scheduleFilters'); if (f) { [].forEach.call(f.querySelectorAll('select'), function(x) { if (x.selectedIndex > 0) n++; }); [].forEach.call(f.querySelectorAll('input'), function(x) { if (String(x.value || '').trim()) n++; }); } mb.textContent = n ? '필터 ' + n : '필터'; mb.classList.toggle('on', n > 0); mb.setAttribute('aria-label', n ? '필터 ' + n + '개 적용 중, 위로 올라가 도구 열기' : '위로 올라가 필터·도구 열기'); };
+      mb.onclick = function() { var sp = document.getElementById('toolbarSpacer'), hd = document.querySelector('.header'); var el0 = sp && sp.style.display !== 'none' ? sp : bar; var y = window.scrollY + el0.getBoundingClientRect().top - (hd ? hd.getBoundingClientRect().bottom : 0) - 8; var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: Math.max(0, y), behavior: rm ? 'auto' : 'smooth' }); };
+      bar.addEventListener('change', upd); bar.addEventListener('input', upd);
+      bar.appendChild(mb); upd(); A._gtbUpd = upd;
+    } else if (A._gtbUpd) A._gtbUpd();
   };
   A.ganttLabelFix = function() {
     var gs = document.getElementById('ganttScroll'); if (!gs) return;
@@ -28156,7 +28188,7 @@ function renderNotifList() {
     list.forEach(function(r) { if (!r.done && !r.verify) { var k2 = r.t; if (!nseen[k2]) { nseen[k2] = 1; nxt.push({ t: r.t, p: r.p, who: Object.keys(r.who) }); } } });
     ms.forEach(function(mm) { wlItems((wlWk(mm.id, nextWk.key) || {}).plan).forEach(function(x) { if (!nseen[x.t]) { nseen[x.t] = 1; nxt.push({ t: x.t, p: x.p, who: [mm.name] }); } }); });
     if (nxt.length) { L.push(hd('다음 주 계획')); nxt.forEach(function(r) { L.push('- ' + (r.p ? '[' + (wlProjName(r.p) || r.p) + '] ' : '') + r.t + (names ? ' · ' + r.who.join(', ') : '')); }); L.push(''); }
-    L.push('이상입니다.');
+    L.push('이상입니다.', '', '스케줄 대시보드: ' + A.SCHED_URL);
     var miss = ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { var lv = days.filter(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); return mm.name + (lv.length ? '(' + lv.map(function(d) { return wlMD(d); }).join(', ') + ' 휴가)' : ''); });
     return { text: L.join('\n'), wk: wk, missing: miss, projects: projCount, etc: etc };
   };
@@ -28204,11 +28236,19 @@ function renderNotifList() {
       });
       L.push('');
     });
-    L.push('이상입니다.');
+    L.push('이상입니다.', '', '스케줄 대시보드: ' + A.SCHED_URL);
     var miss = ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { return mm.name; });
     return { text: L.join('\n'), wk: wk, missing: miss, projects: Object.keys(projSet).length, etc: etc, total: total };
   }
   // ═══ v15.25 AI 요약 · 프로젝트별: [프로젝트] → 파트별 한 줄 ═══
+  A.SCHED_URL = 'https://afhiseo.github.io/productscheduling/#view=schedule';
+  A.openScheduleFromHash = function() {
+    if (!/#view=schedule/.test(location.hash || '')) return false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    var t = document.querySelector('.a13-navs .tab[data-tab="schedule"]'); if (t) { t.click(); return true; }
+    return false;
+  };
+  window.addEventListener('hashchange', function() { if (/#view=schedule/.test(location.hash)) A.openScheduleFromHash(); });
   var WL_PART_SHORT = { '기획파트': '기획', '디자인파트': '디자인', '개발파트': '개발' };
   var WL_PP_ORDER = ['CPO', '기획파트', '디자인파트', '개발파트'];
   function wlPPShort(pn) { return WL_PART_SHORT[pn] || pn; }
@@ -28221,9 +28261,10 @@ function renderNotifList() {
     function add(mm, x, k, fromWeek) {
       if (!x || !x.t || (x.r && x.r.indexOf('meet:') === 0) || /^회의 — /.test(x.t)) return;
       var r = rows[k] || rows[mm.id + '|t:' + x.t];
-      if (!r) { r = { p: x.p || '', ps: (x.ps || []).slice(), t: String(x.t), done: false, inDays: false, parts: {}, who: {} }; list.push(r); }
+      if (!r) { r = { p: x.p || '', ps: (x.ps || []).slice(), t: String(x.t), n: '', done: false, inDays: false, parts: {}, who: {} }; list.push(r); }
       rows[k] = rows[mm.id + '|t:' + x.t] = r;
       if (x.p && !r.p) r.p = x.p;
+      if (x.n && !r.n) r.n = String(x.n);
       (x.ps || []).forEach(function(z) { if (r.ps.indexOf(z) === -1) r.ps.push(z); });
       if (wlDone(x)) r.done = true;
       if (!fromWeek) r.inDays = true;
@@ -28241,10 +28282,10 @@ function renderNotifList() {
       ks.forEach(function(k) {
         if (!g[k]) { g[k] = {}; keys.push(k); }
         Object.keys(r.parts).forEach(function(pn) {
-          var pt = g[k][pn] = g[k][pn] || { done: [], doing: [], vd: 0, vo: 0, who: {} };
+          var pt = g[k][pn] = g[k][pn] || { done: [], doing: [], vd: 0, vo: 0, who: {}, memo: {} };
           var isV = /^검증 — /.test(r.t);
           if (isV) { if (st === 'done') pt.vd++; else pt.vo++; }
-          else if (pt[st].indexOf(r.t) === -1) pt[st].push(r.t);
+          else { if (pt[st].indexOf(r.t) === -1) pt[st].push(r.t); if (r.n) pt.memo[r.t] = r.n; }
           Object.keys(r.who).forEach(function(w) { pt.who[w] = 1; });
         });
       });
@@ -28257,22 +28298,21 @@ function renderNotifList() {
         var pt = g[k][pn], done = pt.done.slice(), doing = pt.doing.slice();
         if (pt.vd) done.push('이슈 검증 ' + pt.vd + '건 통과');
         if (pt.vo) doing.push('이슈 검증 ' + pt.vo + '건');
-        return { part: wlPPShort(pn), done: done, doing: doing, who: Object.keys(pt.who) };
+        return { part: wlPPShort(pn), done: done, doing: doing, who: Object.keys(pt.who), memo: pt.memo };
       }) };
     });
     return { wk: wk, projects: projects, total: total, ms: ms, days: days };
   };
-  // AI 없이 만드는 기본 한 줄: 제목을 앞에서 몇 개만, 나머지는 「외 N건」
-  function wlPPLine(pt) {
-    var cut = function(t) { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > 34 ? t.slice(0, 33) + '…' : t; };
-    var pick = function(a, n) { return a.slice(0, n).map(cut).join(', ') + (a.length > n ? ' 외 ' + (a.length - n) + '건' : ''); };
-    var s1 = pt.done.length ? pick(pt.done, 3) : '';
-    if (pt.doing.length) s1 += (s1 ? ' / ' : '') + pick(pt.doing, s1 ? 1 : 2) + ' (진행 중)';
-    return s1;
+  // AI 없이 만드는 기본 요약: 일지 제목을 항목으로(생략 없음)
+  function wlPPItems(pt) {
+    var cut = function(t) { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > 80 ? t.slice(0, 79) + '…' : t; };
+    return pt.done.map(cut).concat(pt.doing.map(function(t) { return cut(t) + ' (진행 중)'; }));
   }
   function wlPPHash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-  function wlPPInput(d) { return d.projects.map(function(p) { return { id: p.id, name: p.name, parts: p.parts.map(function(pt) { return { part: pt.part, done: pt.done.slice(0, 30).map(function(t) { return String(t).slice(0, 120); }), doing: pt.doing.slice(0, 15).map(function(t) { return String(t).slice(0, 120); }) }; }) }; }); }
-  function wlPPKey(d, withDoing) { return d.wk.key + '|' + (withDoing ? 1 : 0) + '|' + wlPPHash(JSON.stringify(wlPPInput(d))); }
+  // AI에는 제목과 메모를 함께 보낸다(링크는 뺌). 사람 이름은 보내지 않는다
+  function wlPPMemo(pt, t) { var n = pt.memo && pt.memo[t]; var tt = String(t).slice(0, 120); if (!n) return tt; n = String(n).replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim(); return n ? tt + ' — ' + n.slice(0, 160) : tt; }
+  function wlPPInput(d) { return d.projects.map(function(p) { return { id: p.id, name: p.name, parts: p.parts.map(function(pt) { return { part: pt.part, done: pt.done.slice(0, 40).map(function(t) { return wlPPMemo(pt, t); }), doing: pt.doing.slice(0, 20).map(function(t) { return wlPPMemo(pt, t); }) }; }) }; }); }
+  function wlPPKey(d, withDoing) { return 'v2|' + d.wk.key + '|' + (withDoing ? 1 : 0) + '|' + wlPPHash(JSON.stringify(wlPPInput(d))); }
   A.wlAiSum = A.wlAiSum || {};
   function wlPPGet(key) {
     if (A.wlAiSum[key]) return A.wlAiSum[key];
@@ -28299,12 +28339,15 @@ function renderNotifList() {
       if (p.id === '_none') etc = p.parts.reduce(function(n, pt) { return n + pt.done.length + pt.doing.length; }, 0); else if (p.id !== WL_ADHOC) projCount++;
       L.push(hd(p.name));
       p.parts.forEach(function(pt) {
-        var a = map[p.id] && map[p.id][pt.part]; lines++; if (a) aiLines++;
-        L.push('- ' + pt.part + ': ' + (a || wlPPLine(pt)) + (names && pt.who.length ? ' · ' + pt.who.join(', ') : ''));
+        var a = map[p.id] && map[p.id][pt.part]; if (typeof a === 'string') a = [a]; lines++; if (a && a.length) aiLines++;
+        L.push('[' + pt.part + ']' + (names && pt.who.length ? ' ' + pt.who.join(', ') : ''));
+        ((a && a.length) ? a : wlPPItems(pt)).forEach(function(t) { L.push('* ' + t); });
+        L.push('');
       });
       L.push('');
     });
-    L.push('이상입니다.');
+    while (L.length > 2 && L[L.length - 1] === '' && L[L.length - 2] === '') L.pop();
+    L.push('이상입니다.', '', '스케줄 대시보드: ' + A.SCHED_URL);
     var miss = d.ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !d.days.some(function(x) { return wlItems((wlDay(mm.id, x) || {}).plan).length; }) && !d.days.every(function(x) { var l = A.leaveOf(mm.id, x); return l && l.k === '종일'; }); }).map(function(mm) { return mm.name; });
     return { text: L.join('\n'), wk: d.wk, missing: miss, projects: projCount, etc: etc, total: d.total, ai: ai, aiLines: aiLines, lines: lines, key: key };
   };
@@ -28314,7 +28357,7 @@ function renderNotifList() {
     var u = A.ui.wl, wkKey = wlCurWk(), d = A.wlProjPartData(wkKey, !!u.aiDoing);
     if (!d.projects.length) { toast('요약할 일이 없습니다', 'error'); return; }
     var key = wlPPKey(d, !!u.aiDoing), input = wlPPInput(d), batches = [];
-    for (var i = 0; i < input.length; i += 8) batches.push(input.slice(i, i + 8));
+    for (var i = 0; i < input.length; i += 4) batches.push(input.slice(i, i + 4));
     A.wlAiBusy = true; A.render(true);
     var label = d.wk.y + '년 W' + d.wk.w + ' (' + wlMD(d.wk.mon) + '~' + wlMD(d.wk.fri) + ')';
     var map = {}, models = {}, fails = 0;
@@ -28326,8 +28369,8 @@ function renderNotifList() {
           if (!p || !ok[p.id]) return;
           (p.parts || []).forEach(function(pt) {
             if (!pt || !ok[p.id][pt.part]) return;
-            var line = String(pt.line || '').replace(/\s*\n+\s*/g, ' ').replace(/\*\*/g, '').trim().slice(0, 140);
-            if (line) { map[p.id] = map[p.id] || {}; map[p.id][pt.part] = line; }
+            var its = (Array.isArray(pt.items) ? pt.items : pt.line ? [pt.line] : []).map(function(t) { return String(t || '').replace(/\s*\n+\s*/g, ' ').replace(/\*\*/g, '').replace(/^[*\-•·]\s*/, '').replace(/\s*(외|등)\s*\d+\s*건\s*$/, '').trim().slice(0, 140); }).filter(Boolean).slice(0, 8);
+            if (its.length) { map[p.id] = map[p.id] || {}; map[p.id][pt.part] = its; }
           });
         });
       }, function(e) { fails++; A._wlAiErr = (e && e.msg) || 'AI 응답 없음'; });
@@ -28363,7 +28406,7 @@ function renderNotifList() {
       '<label class="wl-tg"><input type="checkbox"' + (u.bold ? ' checked' : '') + ' onchange="AF13.wlBold(this.checked)"> 구글챗 굵게</label>' +
       (u.by === 'ai' ? '<label class="wl-tg"><input type="checkbox"' + (u.aiDoing ? ' checked' : '') + ' onchange="AF13.wlAiDoing(this.checked)"> 진행 중인 일 포함</label>' : '<label class="wl-tg"><input type="checkbox"' + (u.vexp ? ' checked' : '') + ' onchange="AF13.wlVexp(this.checked)"> 검증 항목 펼치기</label>') + '</div>' +
       (r.missing.length ? '<div class="wl-nudge">이번주 일지를 한 번도 안 쓴 사람(주 전체 휴가는 제외): ' + r.missing.map(esc).join(', ') + '</div>' : '') +
-      '<div class="wl-wkhint">' + (u.by === 'ai' ? '프로젝트마다 파트(CPO·기획·디자인·개발)별로 이번 주에 처리한 일을 한 줄로 묶었습니다. 기본은 완료로 체크한 일만, 회의는 뺍니다. 「AI로 요약하기」를 누르면 Claude가 세부 항목을 큰 덩어리로 다시 씁니다' + (r.ai ? ' <span class="wl-aist">AI 요약 ' + r.aiLines + '/' + r.lines + '줄 · ' + esc(r.ai.model || '') + ' · ' + esc(new Date(r.ai.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + (r.aiLines < r.lines ? ' · AI가 답하지 않은 ' + (r.lines - r.aiLines) + '줄은 기본 요약' : '') + '</span>' : ' <span class="wl-aist">지금은 기본 요약(제목 묶음)입니다</span>') + '. 아래에서 바로 고친 뒤 복사하세요.' : u.by === 'part' ? '기획·디자인·개발 파트별로, 이번 주 완료로 체크한 일만 프로젝트 아래 모았습니다. 갑자기 들어온 일은 [돌발·지원], 프로젝트가 없는 일은 [기타]로 갑니다. 회의는 넣지 않습니다. 아래에서 바로 고친 뒤 복사하세요.' : '월~금 일지와 이번주 계획을 모았습니다. 같은 일은 하나로 합치고 완료한 일이 먼저 옵니다. 끝나지 않은 일은 기한 전이면 "(진행 중)", 지났으면 "(미완료)". 검증은 프로젝트별 한 줄로 묶고, 맨 아래 「다음 주 계획」을 붙입니다. 아래에서 바로 고친 뒤 복사하세요.') + (draft != null ? ' <button class="wl-link" onclick="AF13.wlRedraft()">고친 내용 버리고 다시 만들기</button>' : '') + '</div>' +
+      '<div class="wl-wkhint">' + (u.by === 'ai' ? '프로젝트마다 파트(CPO·기획·디자인·개발)별로 이번 주에 처리한 일을 모았습니다. 기본은 완료로 체크한 일만, 회의는 뺍니다. 「AI로 요약하기」를 누르면 Claude가 제목과 메모를 읽고 같은 일은 묶고 다른 일은 나눠 다시 씁니다' + (r.ai ? ' <span class="wl-aist">AI 요약 ' + r.aiLines + '/' + r.lines + '개 파트 · ' + esc(r.ai.model || '') + ' · ' + esc(new Date(r.ai.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + (r.aiLines < r.lines ? ' · AI가 답하지 않은 ' + (r.lines - r.aiLines) + '개 파트는 기본 요약' : '') + '</span>' : ' <span class="wl-aist">지금은 기본 요약(제목 묶음)입니다</span>') + '. 아래에서 바로 고친 뒤 복사하세요.' : u.by === 'part' ? '기획·디자인·개발 파트별로, 이번 주 완료로 체크한 일만 프로젝트 아래 모았습니다. 갑자기 들어온 일은 [돌발·지원], 프로젝트가 없는 일은 [기타]로 갑니다. 회의는 넣지 않습니다. 아래에서 바로 고친 뒤 복사하세요.' : '월~금 일지와 이번주 계획을 모았습니다. 같은 일은 하나로 합치고 완료한 일이 먼저 옵니다. 끝나지 않은 일은 기한 전이면 "(진행 중)", 지났으면 "(미완료)". 검증은 프로젝트별 한 줄로 묶고, 맨 아래 「다음 주 계획」을 붙입니다. 아래에서 바로 고친 뒤 복사하세요.') + (draft != null ? ' <button class="wl-link" onclick="AF13.wlRedraft()">고친 내용 버리고 다시 만들기</button>' : '') + '</div>' +
       '<textarea class="wl-pre" id="wlWkTa" rows="' + Math.min(90, String(draft != null ? draft : r.text).split('\n').length + 2) + '" oninput="AF13.wlDraft(this)" aria-label="주간 정리 초안">' + esc(draft != null ? draft : r.text) + '</textarea></div>';
   }
 
@@ -28407,6 +28450,7 @@ function renderNotifList() {
         A._listenMeta();
         try { A._wlListen(); } catch (e) {}
         if (/#folder=/.test(location.hash)) { A.openFolderFromHash(); return; }
+        if (/#view=schedule/.test(location.hash) && A.openScheduleFromHash()) { if (!canW()) { var c2 = document.querySelector('.a13-create'); if (c2) c2.style.display = 'none'; } return; }
         if (/#issues=/.test(location.hash) && A.ifOpenFromHash()) { if (!canW()) { var c1 = document.querySelector('.a13-create'); if (c1) c1.style.display = 'none'; } return; }
         if (/[?&]project=/.test(location.search) && A.openProjectFromQuery()) { if (!canW()) { var c0 = document.querySelector('.a13-create'); if (c0) c0.style.display = 'none'; } return; }
         var deep = /#(project|issue|bundle|deploy)=/.test(location.hash) || /[?&](install|deploy|issue)=/.test(location.search);

@@ -6017,6 +6017,9 @@
     .a13-np .np-lk-add .np-lk-etc[hidden] { display: none; }
     @media (max-width: 640px) { .a13-np .np-lk-add.etc .np-lk-etc { flex: 1 1 calc(100% - 98px); } .a13-np .np-lk-add.etc .np-lk-url { flex: 1 1 calc(100% - 72px); } }
 
+    /* v15.25 AI 요약 · 프로젝트별 */
+    .wl-aist { display: inline-block; font-size: 12px; font-weight: 700; color: var(--af-body); background: var(--af-surface); border-radius: 6px; padding: 1px 7px; }
+    .wl-aibtn[disabled] { opacity: .6; cursor: progress; }
     /* v15.24 개선 의견 #10 #11 */
     .a13-iflink { white-space: nowrap; }
     .wl-pick-h .wl-pdone { margin-left: auto; font-size: 12px; }
@@ -6649,6 +6652,16 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.25</span>
+              <span class="rn-version-title">주간 정리 AI 요약</span>
+              <span class="rn-version-date">2026-12-04</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>주간 정리에 「AI 요약 · 프로젝트별」 보기를 넣었습니다. 프로젝트마다 CPO·기획·디자인·개발 파트가 이번 주에 처리한 일을 한 줄씩 보여 줍니다. 「AI로 요약하기」를 누르면 Claude가 세부 항목을 큰 덩어리로 묶어 다시 씁니다. 결과는 이 브라우저에 저장되고, 일지가 바뀐 줄은 다시 누를 때까지 기본 요약으로 보입니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.24</span>
               <span class="rn-version-title">미작성 알림 규칙·업무일지 명단·개선 의견 #10 #11</span>
@@ -23350,7 +23363,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.24';
+    var AF_BUILD = 'v15.25';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28072,6 +28085,7 @@ function renderNotifList() {
 
   // 금요일 주간 정리 — 프로젝트별(또는 사람별): [프로젝트명] 아래 한 일 · 미완료
   A.wlWeeklyText = function(wkKey, opts) {
+    if (opts && opts.by === 'ai') return A.wlProjPartText(wkKey, opts);
     opts = opts || {}; var names = opts.names !== false, by = opts.by === 'person' ? 'person' : opts.by === 'part' ? 'part' : 'proj', bold = !!opts.bold;
     var wk;
     if (wkKey) { var m = /^(\d{4})-W(\d{2})$/.exec(wkKey); var j4 = new Date(+m[1], 0, 4); var mon = new Date(j4); mon.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (+m[2] - 1) * 7); wk = wlWeek(ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate())); }
@@ -28184,7 +28198,141 @@ function renderNotifList() {
     var miss = ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { return mm.name; });
     return { text: L.join('\n'), wk: wk, missing: miss, projects: Object.keys(projSet).length, etc: etc, total: total };
   }
-  function wlWkOpts() { var u = A.ui.wl; return { names: u.names, by: u.by, bold: u.bold, vexp: u.vexp }; }
+  // ═══ v15.25 AI 요약 · 프로젝트별: [프로젝트] → 파트별 한 줄 ═══
+  var WL_PART_SHORT = { '기획파트': '기획', '디자인파트': '디자인', '개발파트': '개발' };
+  var WL_PP_ORDER = ['CPO', '기획파트', '디자인파트', '개발파트'];
+  function wlPPShort(pn) { return WL_PART_SHORT[pn] || pn; }
+  // 이번 주 일지를 프로젝트 → 파트 → 완료·진행 중 제목으로 모은다. 회의는 빼고, 같은 일은 하나로 합친다.
+  A.wlProjPartData = function(wkKey, withDoing) {
+    var wk = (wkKey && wlWkOfKey(wkKey)) || wlWeek(wlToday());
+    var ms = wlMembers().filter(function(m) { return !WL_WK_EXCLUDE[m.name]; }), days = [0, 1, 2, 3, 4].map(function(i) { return wlAdd(wk.mon, i); });
+    var rows = {}, list = [];
+    var keyOf = function(mm, x) { if (x.r && /^(task|issue|deploy):/.test(x.r)) return x.r; if (x.r && x.r.indexOf('week:') === 0) return mm.id + '|' + x.r; return mm.id + '|t:' + x.t; };
+    function add(mm, x, k, fromWeek) {
+      if (!x || !x.t || (x.r && x.r.indexOf('meet:') === 0) || /^회의 — /.test(x.t)) return;
+      var r = rows[k] || rows[mm.id + '|t:' + x.t];
+      if (!r) { r = { p: x.p || '', ps: (x.ps || []).slice(), t: String(x.t), done: false, inDays: false, parts: {}, who: {} }; list.push(r); }
+      rows[k] = rows[mm.id + '|t:' + x.t] = r;
+      if (x.p && !r.p) r.p = x.p;
+      (x.ps || []).forEach(function(z) { if (r.ps.indexOf(z) === -1) r.ps.push(z); });
+      if (wlDone(x)) r.done = true;
+      if (!fromWeek) r.inDays = true;
+      r.parts[wlPart(mm)] = 1; r.who[mm.name] = 1;
+    }
+    ms.forEach(function(mm) {
+      days.forEach(function(d) { wlItems((wlDay(mm.id, d) || {}).plan).forEach(function(x) { add(mm, x, keyOf(mm, x), false); }); });
+      wlItems((wlWk(mm.id, wk.key) || {}).plan).forEach(function(x) { var k = x.r && /^(task|issue|deploy):/.test(x.r) ? x.r : mm.id + '|week:' + wk.key + ':' + x.id; add(mm, x, k, true); });
+    });
+    var g = {}, keys = [], total = 0;
+    list.forEach(function(r) {
+      var st = r.done ? 'done' : (withDoing && r.inDays ? 'doing' : ''); if (!st) return;
+      total++;
+      var ks = (r.p ? [r.p].concat(r.ps.filter(function(z) { return z !== r.p; })) : []).filter(function(z) { return proj(z) || z === WL_ADHOC; }); if (!ks.length) ks = ['_none'];
+      ks.forEach(function(k) {
+        if (!g[k]) { g[k] = {}; keys.push(k); }
+        Object.keys(r.parts).forEach(function(pn) {
+          var pt = g[k][pn] = g[k][pn] || { done: [], doing: [], vd: 0, vo: 0, who: {} };
+          var isV = /^검증 — /.test(r.t);
+          if (isV) { if (st === 'done') pt.vd++; else pt.vo++; }
+          else if (pt[st].indexOf(r.t) === -1) pt[st].push(r.t);
+          Object.keys(r.who).forEach(function(w) { pt.who[w] = 1; });
+        });
+      });
+    });
+    var rank = function(k) { return k === '_none' ? 2 : k === WL_ADHOC ? 1 : 0; };
+    keys.sort(function(a, b) { return rank(a) - rank(b) || String(a).localeCompare(String(b), undefined, { numeric: true }); });
+    var projects = keys.map(function(k) {
+      var pns = Object.keys(g[k]).sort(function(a, b) { var ia = WL_PP_ORDER.indexOf(a), ib = WL_PP_ORDER.indexOf(b); return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b); });
+      return { id: k, name: k === '_none' ? '기타' : (wlProjName(k) || k), parts: pns.map(function(pn) {
+        var pt = g[k][pn], done = pt.done.slice(), doing = pt.doing.slice();
+        if (pt.vd) done.push('이슈 검증 ' + pt.vd + '건 통과');
+        if (pt.vo) doing.push('이슈 검증 ' + pt.vo + '건');
+        return { part: wlPPShort(pn), done: done, doing: doing, who: Object.keys(pt.who) };
+      }) };
+    });
+    return { wk: wk, projects: projects, total: total, ms: ms, days: days };
+  };
+  // AI 없이 만드는 기본 한 줄: 제목을 앞에서 몇 개만, 나머지는 「외 N건」
+  function wlPPLine(pt) {
+    var cut = function(t) { t = String(t).replace(/\s+/g, ' ').trim(); return t.length > 34 ? t.slice(0, 33) + '…' : t; };
+    var pick = function(a, n) { return a.slice(0, n).map(cut).join(', ') + (a.length > n ? ' 외 ' + (a.length - n) + '건' : ''); };
+    var s1 = pt.done.length ? pick(pt.done, 3) : '';
+    if (pt.doing.length) s1 += (s1 ? ' / ' : '') + pick(pt.doing, s1 ? 1 : 2) + ' (진행 중)';
+    return s1;
+  }
+  function wlPPHash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function wlPPInput(d) { return d.projects.map(function(p) { return { id: p.id, name: p.name, parts: p.parts.map(function(pt) { return { part: pt.part, done: pt.done.slice(0, 30).map(function(t) { return String(t).slice(0, 120); }), doing: pt.doing.slice(0, 15).map(function(t) { return String(t).slice(0, 120); }) }; }) }; }); }
+  function wlPPKey(d, withDoing) { return d.wk.key + '|' + (withDoing ? 1 : 0) + '|' + wlPPHash(JSON.stringify(wlPPInput(d))); }
+  A.wlAiSum = A.wlAiSum || {};
+  function wlPPGet(key) {
+    if (A.wlAiSum[key]) return A.wlAiSum[key];
+    try { var v = localStorage.getItem('a13_wlai_' + key); if (v) return (A.wlAiSum[key] = JSON.parse(v)); } catch (e) {}
+    return null;
+  }
+  function wlPPPut(key, v) {
+    A.wlAiSum[key] = v;
+    try {
+      localStorage.setItem('a13_wlai_' + key, JSON.stringify(v));
+      var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('a13_wlai_') === 0) ks.push(k); }
+      ks.sort(); if (ks.length > 12) ks.slice(0, ks.length - 12).forEach(function(k) { if (k !== 'a13_wlai_' + key) localStorage.removeItem(k); });
+    } catch (e) {}
+  }
+  A.wlProjPartText = function(wkKey, opts) {
+    opts = opts || {};
+    var d = A.wlProjPartData(wkKey, !!opts.aiDoing), names = opts.names !== false && !!opts.names, bold = !!opts.bold;
+    var key = wlPPKey(d, !!opts.aiDoing), ai = wlPPGet(key), map = (ai && ai.map) || {};
+    var yy = String(d.wk.y).slice(2), hd = function(x) { return bold ? '*[' + x + ']*' : '[' + x + ']'; };
+    var L = [(bold ? '*' : '') + '[플랫폼개발팀 ' + yy + '년 W' + d.wk.w + ' 프로젝트별 주간 요약]' + (bold ? '*' : ''), ''];
+    var projCount = 0, etc = 0, aiLines = 0, lines = 0;
+    if (!d.projects.length) L.push(opts.aiDoing ? '(이번 주 작성된 일지가 없습니다)' : '(이번 주 완료로 체크한 일이 없습니다. 「진행 중인 일 포함」을 켜면 진행 중인 일도 모읍니다)', '');
+    d.projects.forEach(function(p) {
+      if (p.id === '_none') etc = p.parts.reduce(function(n, pt) { return n + pt.done.length + pt.doing.length; }, 0); else if (p.id !== WL_ADHOC) projCount++;
+      L.push(hd(p.name));
+      p.parts.forEach(function(pt) {
+        var a = map[p.id] && map[p.id][pt.part]; lines++; if (a) aiLines++;
+        L.push('- ' + pt.part + ': ' + (a || wlPPLine(pt)) + (names && pt.who.length ? ' · ' + pt.who.join(', ') : ''));
+      });
+      L.push('');
+    });
+    L.push('이상입니다.');
+    var miss = d.ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !d.days.some(function(x) { return wlItems((wlDay(mm.id, x) || {}).plan).length; }) && !d.days.every(function(x) { var l = A.leaveOf(mm.id, x); return l && l.k === '종일'; }); }).map(function(mm) { return mm.name; });
+    return { text: L.join('\n'), wk: d.wk, missing: miss, projects: projCount, etc: etc, total: d.total, ai: ai, aiLines: aiLines, lines: lines, key: key };
+  };
+  A.wlAiBusy = false;
+  A.wlAiSummarize = function() {
+    if (A.wlAiBusy) return;
+    var u = A.ui.wl, wkKey = wlCurWk(), d = A.wlProjPartData(wkKey, !!u.aiDoing);
+    if (!d.projects.length) { toast('요약할 일이 없습니다', 'error'); return; }
+    var key = wlPPKey(d, !!u.aiDoing), input = wlPPInput(d), batches = [];
+    for (var i = 0; i < input.length; i += 8) batches.push(input.slice(i, i + 8));
+    A.wlAiBusy = true; A.render(true);
+    var label = d.wk.y + '년 W' + d.wk.w + ' (' + wlMD(d.wk.mon) + '~' + wlMD(d.wk.fri) + ')';
+    var map = {}, models = {}, fails = 0;
+    Promise.all(batches.map(function(b) {
+      return A.aiCall('wlprojpart', '', { week: label, projects: b }).then(function(r) {
+        models[aiModel(r)] = 1;
+        var ok = {}; b.forEach(function(p) { ok[p.id] = {}; p.parts.forEach(function(pt) { ok[p.id][pt.part] = 1; }); });
+        ((r.result && r.result.projects) || []).forEach(function(p) {
+          if (!p || !ok[p.id]) return;
+          (p.parts || []).forEach(function(pt) {
+            if (!pt || !ok[p.id][pt.part]) return;
+            var line = String(pt.line || '').replace(/\s*\n+\s*/g, ' ').replace(/\*\*/g, '').trim().slice(0, 140);
+            if (line) { map[p.id] = map[p.id] || {}; map[p.id][pt.part] = line; }
+          });
+        });
+      }, function(e) { fails++; A._wlAiErr = (e && e.msg) || 'AI 응답 없음'; });
+    })).then(function() {
+      A.wlAiBusy = false;
+      if (!Object.keys(map).length) { toast(A._wlAiErr || 'AI 요약을 받지 못했습니다', 'error'); A.render(true); return; }
+      wlPPPut(key, { map: map, model: Object.keys(models).join(', '), at: Date.now(), fails: fails, n: batches.length });
+      delete u.draft[wkKey];
+      toast(fails ? 'AI 요약을 일부만 받았습니다. 빠진 줄은 기본 요약으로 채웠습니다' : 'AI 요약을 만들었습니다');
+      A.render(true);
+    });
+  };
+  A.wlAiDoing = function(v) { A.ui.wl.aiDoing = !!v; A.ui.wl.draft = {}; try { localStorage.setItem('a13_wlai_doing', v ? '1' : ''); } catch (e) {} A.render(true); };
+  try { if (localStorage.getItem('a13_wlai_doing') === '1') A.ui.wl.aiDoing = true; } catch (e) {}
+  function wlWkOpts() { var u = A.ui.wl; return { names: u.names, by: u.by, bold: u.bold, vexp: u.vexp, aiDoing: u.aiDoing }; }
   function wlCurWk() { var u = A.ui.wl; return u.wk || wlWeek(u.date || wlToday()).key; }
   A.wlCopyWeekly = function() {
     var ta = document.getElementById('wlWkTa'); var text = ta ? ta.value : A.wlWeeklyText(wlCurWk(), wlWkOpts()).text;
@@ -28199,13 +28347,13 @@ function renderNotifList() {
   function wlWeekly(u) {
     var key = wlCurWk(), r = A.wlWeeklyText(key, wlWkOpts()), draft = u.draft[key];
     return '<div class="a13-card wl-card"><div class="a13-card-h"><h3>주간 업무 공유 초안 <span class="wl-sub">' + wlMD(r.wk.mon) + '~' + wlMD(r.wk.fri) + ' · 프로젝트 ' + r.projects + '개' + (r.etc ? ' · 기타 ' + r.etc + '건' : '') + '</span></h3>' +
-      '<div class="wl-wkbar"><button class="a13-btn" onclick="AF13.wlWeekNav(-1)" aria-label="지난주">‹</button><button class="a13-btn" onclick="AF13.wlWeekNav(1)" aria-label="다음주">›</button><button class="a13-btn pri" onclick="AF13.wlCopyWeekly()">복사</button></div></div>' +
-      '<div class="wl-wkopts"><div class="a13-seg"><button class="' + (u.by === 'part' ? 'on' : '') + '" onclick="AF13.wlBy(\'part\')">파트별 · 한 일만</button><button class="' + (u.by === 'proj' ? 'on' : '') + '" onclick="AF13.wlBy(\'proj\')">프로젝트별</button><button class="' + (u.by === 'person' ? 'on' : '') + '" onclick="AF13.wlBy(\'person\')">사람별</button></div>' +
+      '<div class="wl-wkbar"><button class="a13-btn" onclick="AF13.wlWeekNav(-1)" aria-label="지난주">‹</button><button class="a13-btn" onclick="AF13.wlWeekNav(1)" aria-label="다음주">›</button>' + (u.by === 'ai' ? '<button class="a13-btn wl-aibtn" onclick="AF13.wlAiSummarize()"' + (A.wlAiBusy ? ' disabled aria-busy="true"' : '') + '>' + (A.wlAiBusy ? '요약하는 중…' : r.ai ? '다시 요약' : 'AI로 요약하기') + '</button>' : '') + '<button class="a13-btn pri" onclick="AF13.wlCopyWeekly()">복사</button></div></div>' +
+      '<div class="wl-wkopts"><div class="a13-seg"><button class="' + (u.by === 'part' ? 'on' : '') + '" onclick="AF13.wlBy(\'part\')">파트별 · 한 일만</button><button class="' + (u.by === 'proj' ? 'on' : '') + '" onclick="AF13.wlBy(\'proj\')">프로젝트별</button><button class="' + (u.by === 'person' ? 'on' : '') + '" onclick="AF13.wlBy(\'person\')">사람별</button><button class="' + (u.by === 'ai' ? 'on' : '') + '" onclick="AF13.wlBy(\'ai\')">AI 요약 · 프로젝트별</button></div>' +
       '<label class="wl-tg"><input type="checkbox"' + (u.names ? ' checked' : '') + ' onchange="AF13.wlNames(this.checked)"> 작성자 이름 붙이기</label>' +
       '<label class="wl-tg"><input type="checkbox"' + (u.bold ? ' checked' : '') + ' onchange="AF13.wlBold(this.checked)"> 구글챗 굵게</label>' +
-      '<label class="wl-tg"><input type="checkbox"' + (u.vexp ? ' checked' : '') + ' onchange="AF13.wlVexp(this.checked)"> 검증 항목 펼치기</label></div>' +
+      (u.by === 'ai' ? '<label class="wl-tg"><input type="checkbox"' + (u.aiDoing ? ' checked' : '') + ' onchange="AF13.wlAiDoing(this.checked)"> 진행 중인 일 포함</label>' : '<label class="wl-tg"><input type="checkbox"' + (u.vexp ? ' checked' : '') + ' onchange="AF13.wlVexp(this.checked)"> 검증 항목 펼치기</label>') + '</div>' +
       (r.missing.length ? '<div class="wl-nudge">이번주 일지를 한 번도 안 쓴 사람(주 전체 휴가는 제외): ' + r.missing.map(esc).join(', ') + '</div>' : '') +
-      '<div class="wl-wkhint">' + (u.by === 'part' ? '기획·디자인·개발 파트별로, 이번 주 완료로 체크한 일만 프로젝트 아래 모았습니다. 갑자기 들어온 일은 [돌발·지원], 프로젝트가 없는 일은 [기타]로 갑니다. 회의는 넣지 않습니다. 아래에서 바로 고친 뒤 복사하세요.' : '월~금 일지와 이번주 계획을 모았습니다. 같은 일은 하나로 합치고 완료한 일이 먼저 옵니다. 끝나지 않은 일은 기한 전이면 "(진행 중)", 지났으면 "(미완료)". 검증은 프로젝트별 한 줄로 묶고, 맨 아래 「다음 주 계획」을 붙입니다. 아래에서 바로 고친 뒤 복사하세요.') + (draft != null ? ' <button class="wl-link" onclick="AF13.wlRedraft()">고친 내용 버리고 다시 만들기</button>' : '') + '</div>' +
+      '<div class="wl-wkhint">' + (u.by === 'ai' ? '프로젝트마다 파트(CPO·기획·디자인·개발)별로 이번 주에 처리한 일을 한 줄로 묶었습니다. 기본은 완료로 체크한 일만, 회의는 뺍니다. 「AI로 요약하기」를 누르면 Claude가 세부 항목을 큰 덩어리로 다시 씁니다' + (r.ai ? ' <span class="wl-aist">AI 요약 ' + r.aiLines + '/' + r.lines + '줄 · ' + esc(r.ai.model || '') + ' · ' + esc(new Date(r.ai.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + (r.aiLines < r.lines ? ' · 일지가 바뀐 줄은 기본 요약' : '') + '</span>' : ' <span class="wl-aist">지금은 기본 요약(제목 묶음)입니다</span>') + '. 아래에서 바로 고친 뒤 복사하세요.' : u.by === 'part' ? '기획·디자인·개발 파트별로, 이번 주 완료로 체크한 일만 프로젝트 아래 모았습니다. 갑자기 들어온 일은 [돌발·지원], 프로젝트가 없는 일은 [기타]로 갑니다. 회의는 넣지 않습니다. 아래에서 바로 고친 뒤 복사하세요.' : '월~금 일지와 이번주 계획을 모았습니다. 같은 일은 하나로 합치고 완료한 일이 먼저 옵니다. 끝나지 않은 일은 기한 전이면 "(진행 중)", 지났으면 "(미완료)". 검증은 프로젝트별 한 줄로 묶고, 맨 아래 「다음 주 계획」을 붙입니다. 아래에서 바로 고친 뒤 복사하세요.') + (draft != null ? ' <button class="wl-link" onclick="AF13.wlRedraft()">고친 내용 버리고 다시 만들기</button>' : '') + '</div>' +
       '<textarea class="wl-pre" id="wlWkTa" rows="' + Math.min(90, String(draft != null ? draft : r.text).split('\n').length + 2) + '" oninput="AF13.wlDraft(this)" aria-label="주간 정리 초안">' + esc(draft != null ? draft : r.text) + '</textarea></div>';
   }
 

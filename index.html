@@ -6653,6 +6653,16 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.26</span>
+              <span class="rn-version-title">AI 요약 보기 정리</span>
+              <span class="rn-version-date">2026-12-04</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">개선</span>「AI 요약 · 프로젝트별」 보기에서는 같은 줄의 예전 「AI 요약」 버튼을 숨겨 버튼이 하나만 보입니다. 질문하기·일정 점검 등 Claude Sonnet을 쓰는 AI 기능이 그동안 Gemini로 넘어가던 문제도 서버에서 고쳤습니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.25</span>
               <span class="rn-version-title">주간 정리 AI 요약</span>
               <span class="rn-version-date">2026-12-04</span>
@@ -23363,7 +23373,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.25';
+    var AF_BUILD = 'v15.26';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28353,7 +28363,7 @@ function renderNotifList() {
       '<label class="wl-tg"><input type="checkbox"' + (u.bold ? ' checked' : '') + ' onchange="AF13.wlBold(this.checked)"> 구글챗 굵게</label>' +
       (u.by === 'ai' ? '<label class="wl-tg"><input type="checkbox"' + (u.aiDoing ? ' checked' : '') + ' onchange="AF13.wlAiDoing(this.checked)"> 진행 중인 일 포함</label>' : '<label class="wl-tg"><input type="checkbox"' + (u.vexp ? ' checked' : '') + ' onchange="AF13.wlVexp(this.checked)"> 검증 항목 펼치기</label>') + '</div>' +
       (r.missing.length ? '<div class="wl-nudge">이번주 일지를 한 번도 안 쓴 사람(주 전체 휴가는 제외): ' + r.missing.map(esc).join(', ') + '</div>' : '') +
-      '<div class="wl-wkhint">' + (u.by === 'ai' ? '프로젝트마다 파트(CPO·기획·디자인·개발)별로 이번 주에 처리한 일을 한 줄로 묶었습니다. 기본은 완료로 체크한 일만, 회의는 뺍니다. 「AI로 요약하기」를 누르면 Claude가 세부 항목을 큰 덩어리로 다시 씁니다' + (r.ai ? ' <span class="wl-aist">AI 요약 ' + r.aiLines + '/' + r.lines + '줄 · ' + esc(r.ai.model || '') + ' · ' + esc(new Date(r.ai.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + (r.aiLines < r.lines ? ' · 일지가 바뀐 줄은 기본 요약' : '') + '</span>' : ' <span class="wl-aist">지금은 기본 요약(제목 묶음)입니다</span>') + '. 아래에서 바로 고친 뒤 복사하세요.' : u.by === 'part' ? '기획·디자인·개발 파트별로, 이번 주 완료로 체크한 일만 프로젝트 아래 모았습니다. 갑자기 들어온 일은 [돌발·지원], 프로젝트가 없는 일은 [기타]로 갑니다. 회의는 넣지 않습니다. 아래에서 바로 고친 뒤 복사하세요.' : '월~금 일지와 이번주 계획을 모았습니다. 같은 일은 하나로 합치고 완료한 일이 먼저 옵니다. 끝나지 않은 일은 기한 전이면 "(진행 중)", 지났으면 "(미완료)". 검증은 프로젝트별 한 줄로 묶고, 맨 아래 「다음 주 계획」을 붙입니다. 아래에서 바로 고친 뒤 복사하세요.') + (draft != null ? ' <button class="wl-link" onclick="AF13.wlRedraft()">고친 내용 버리고 다시 만들기</button>' : '') + '</div>' +
+      '<div class="wl-wkhint">' + (u.by === 'ai' ? '프로젝트마다 파트(CPO·기획·디자인·개발)별로 이번 주에 처리한 일을 한 줄로 묶었습니다. 기본은 완료로 체크한 일만, 회의는 뺍니다. 「AI로 요약하기」를 누르면 Claude가 세부 항목을 큰 덩어리로 다시 씁니다' + (r.ai ? ' <span class="wl-aist">AI 요약 ' + r.aiLines + '/' + r.lines + '줄 · ' + esc(r.ai.model || '') + ' · ' + esc(new Date(r.ai.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + (r.aiLines < r.lines ? ' · AI가 답하지 않은 ' + (r.lines - r.aiLines) + '줄은 기본 요약' : '') + '</span>' : ' <span class="wl-aist">지금은 기본 요약(제목 묶음)입니다</span>') + '. 아래에서 바로 고친 뒤 복사하세요.' : u.by === 'part' ? '기획·디자인·개발 파트별로, 이번 주 완료로 체크한 일만 프로젝트 아래 모았습니다. 갑자기 들어온 일은 [돌발·지원], 프로젝트가 없는 일은 [기타]로 갑니다. 회의는 넣지 않습니다. 아래에서 바로 고친 뒤 복사하세요.' : '월~금 일지와 이번주 계획을 모았습니다. 같은 일은 하나로 합치고 완료한 일이 먼저 옵니다. 끝나지 않은 일은 기한 전이면 "(진행 중)", 지났으면 "(미완료)". 검증은 프로젝트별 한 줄로 묶고, 맨 아래 「다음 주 계획」을 붙입니다. 아래에서 바로 고친 뒤 복사하세요.') + (draft != null ? ' <button class="wl-link" onclick="AF13.wlRedraft()">고친 내용 버리고 다시 만들기</button>' : '') + '</div>' +
       '<textarea class="wl-pre" id="wlWkTa" rows="' + Math.min(90, String(draft != null ? draft : r.text).split('\n').length + 2) + '" oninput="AF13.wlDraft(this)" aria-label="주간 정리 초안">' + esc(draft != null ? draft : r.text) + '</textarea></div>';
   }
 
@@ -28648,7 +28658,7 @@ function renderNotifList() {
       var wh = document.querySelector('#a13log .wl-main .a13-card-h');
       if (wh && document.querySelector('#a13log .wl-add[data-k="d"]') && (!A.ui.wl.who || A.ui.wl.who === me()) && !wh.querySelector('.ai-plan')) wh.appendChild(aiBtn('ai-plan sm', 'AI 계획 초안', function() { A.aiPlan(); }));
       var wb = document.querySelector('#a13log .wl-wkbar');
-      if (wb && !wb.querySelector('.ai-wk')) wb.insertBefore(aiBtn('ai-wk', 'AI 요약', function() { A.aiWeekly(); }), wb.lastChild);
+      if (wb && !wb.querySelector('.ai-wk') && A.ui.wl.by !== 'ai') wb.insertBefore(aiBtn('ai-wk', 'AI 요약', function() { A.aiWeekly(); }), wb.lastChild);
       var ih = document.querySelector('#a13issues .a13-ph');
       if (ih && !ih.querySelector('.ai-iss-b')) { var row = ih.querySelector('.a13-row') || ih; row.appendChild(aiBtn('ai-iss-b', 'AI로 이슈 정리', function() { A.aiIssue(); })); }
     } catch (e) { console.warn('[aiDecorate]', e); }

@@ -6017,6 +6017,10 @@
     .a13-np .np-lk-add .np-lk-etc[hidden] { display: none; }
     @media (max-width: 640px) { .a13-np .np-lk-add.etc .np-lk-etc { flex: 1 1 calc(100% - 98px); } .a13-np .np-lk-add.etc .np-lk-url { flex: 1 1 calc(100% - 72px); } }
 
+    /* v15.29 개선 의견 #12 #14 */
+    .comment-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .a13-ipsel { width: auto !important; field-sizing: content; min-width: 200px; max-width: min(440px, 100%) !important; }
+    .mc-chip { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
     /* v15.27 스케줄 모바일: 스크롤하면 도구 모음을 한 줄(보기 전환·필터·오늘)로 */
     .a13-gtb-more { display: none; }
     @media (max-width: 768px) {
@@ -6664,6 +6668,19 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.29</span>
+              <span class="rn-version-title">개선 의견 #12~#14</span>
+              <span class="rn-version-date">2026-12-07</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈 코멘트를 여러 줄로 쓰면 저장 뒤에도 줄이 그대로 보입니다. 코멘트를 고쳐 저장할 때도 줄바꿈이 유지됩니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>코멘트를 고치는 중이거나 이슈 상세가 열려 있을 때는 N 키가 새 이슈 창을 열지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">NEW</span>메뉴를 옮기면 주소가 함께 바뀝니다(예: …/#view=issues). 주소를 복사해 보내면 받는 사람도 같은 메뉴로 바로 들어갑니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈 화면의 안건 선택 칸이 이름 길이에 맞게 넓어집니다. 이슈 상세의 긴 프로젝트 이름은 잘리지 않고 줄바꿈됩니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.28</span>
               <span class="rn-version-title">주간 정리 주차 맞춤</span>
@@ -14691,7 +14708,7 @@ function _persistIssueFilters() {
                   // 저장
                   textDiv.contentEditable = false;
                   textDiv.style.background = '';
-                  c.text = textDiv.textContent;
+                  c.text = String(textDiv.innerText != null ? textDiv.innerText : textDiv.textContent).replace(/\n+$/, '');
                   c.edited = true;
                   c.editedAt = new Date().toISOString();
                   editComBtn.textContent = '수정';
@@ -22532,8 +22549,8 @@ function renderNotifList() {
         if ((e.ctrlKey || e.metaKey) && e.key === 'e') { e.preventDefault(); exportCSV(); return; }
         // N: 새 이슈 (issues 탭, 입력 중 아닐 때)
         if (e.key === 'n' && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-          var _t = document.activeElement.tagName.toUpperCase();
-          if (_t !== 'INPUT' && _t !== 'TEXTAREA' && _t !== 'SELECT') {
+          var _edN = function(el) { return !!(el && el.tagName && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable || !!(el.closest && el.closest('[contenteditable]:not([contenteditable="false"])')))); };
+          if (!_edN(document.activeElement) && !_edN(e.target) && !e.isComposing && !document.querySelector('#issueDetailPanel.open, .modal-overlay.show, .modal.open, .a13-np-bg')) {
             if (state.currentTab === 'issues') { e.preventDefault(); createIssue(); return; }
           }
         }
@@ -23407,7 +23424,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.28';
+    var AF_BUILD = 'v15.29';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28255,13 +28272,40 @@ function renderNotifList() {
   }
   // ═══ v15.25 AI 요약 · 프로젝트별: [프로젝트] → 파트별 한 줄 ═══
   A.SCHED_URL = 'https://afhiseo.github.io/productscheduling/#view=schedule';
-  A.openScheduleFromHash = function() {
-    if (!/#view=schedule/.test(location.hash || '')) return false;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    var t = document.querySelector('.a13-navs .tab[data-tab="schedule"]'); if (t) { t.click(); return true; }
+  // v15.29 메뉴별 주소: 메뉴를 옮기면 #view=… 로 주소를 바꾸고(기록은 쌓지 않음), 그 주소로 들어오면 그 메뉴를 연다
+  var VIEW_SLUG = { a13work: 'my', a13log: 'worklog', a13status: 'status', a13projects: 'projects', a13project: 'project', a13issues: 'issues', a13deploy: 'deploy', a13fb: 'feedback', schedule: 'schedule', team: 'team', history: 'history', releasenotes: 'release', overview: 'overview' };
+  A._bootAt = Date.now();
+  A.viewHash = function(page, arg) {
+    var sl = VIEW_SLUG[page]; if (!sl) return '';
+    if (page === 'a13project') return arg ? '#view=project&id=' + encodeURIComponent(arg) : '';
+    return '#view=' + sl;
+  };
+  A.setViewHash = function(page, arg) {
+    var h = A.viewHash(page, arg); if (!h) return;
+    // 처음 열 때 들어온 공유 링크(#issue= 등)를 처리하는 동안은 주소를 덮지 않는다
+    if (Date.now() - A._bootAt < 6000 && /#(project|issue|bundle|deploy|folder|issues|worklog)=/.test(location.hash || '')) return;
+    if (location.hash === h) return;
+    try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (e) {}
+  };
+  A.openViewFromHash = function() {
+    var m = /#view=([a-z]+)(?:&id=([^&]+))?/.exec(location.hash || ''); if (!m) return false;
+    var page = null; Object.keys(VIEW_SLUG).some(function(k) { if (VIEW_SLUG[k] === m[1]) { page = k; return true; } return false; });
+    if (!page) return false;
+    if (page.indexOf('a13') === 0) {
+      if (page === 'a13project') { var pid = decodeURIComponent(m[2] || ''); if (!proj(pid)) return false; A.go(page, pid); } else A.go(page);
+      return true;
+    }
+    var t = document.querySelector('.a13-navs .tab[data-tab="' + page + '"]') || document.querySelector('.tab[data-tab="' + page + '"]');
+    if (t) { t.click(); return true; }
     return false;
   };
-  window.addEventListener('hashchange', function() { if (/#view=schedule/.test(location.hash)) A.openScheduleFromHash(); });
+  A.openScheduleFromHash = A.openViewFromHash;
+  window.addEventListener('hashchange', function() { if (/#view=/.test(location.hash)) A.openViewFromHash(); });
+  (function() { var og = A.go; A.go = function(page, arg) { var r = og.apply(this, arguments); try { if (A.cur && A.cur.page === page) A.setViewHash(page, A.cur.arg); } catch (e) {} return r; }; })();
+  document.addEventListener('click', function(e) {
+    var t = e.target && e.target.closest && e.target.closest('.tab[data-tab]'); if (!t) return;
+    var k = t.getAttribute('data-tab'); setTimeout(function() { if (state.currentTab === k) A.setViewHash(k); }, 0);
+  }, true);
   var WL_PART_SHORT = { '기획파트': '기획', '디자인파트': '디자인', '개발파트': '개발' };
   var WL_PP_ORDER = ['CPO', '기획파트', '디자인파트', '개발파트'];
   function wlPPShort(pn) { return WL_PART_SHORT[pn] || pn; }
@@ -28463,7 +28507,7 @@ function renderNotifList() {
         A._listenMeta();
         try { A._wlListen(); } catch (e) {}
         if (/#folder=/.test(location.hash)) { A.openFolderFromHash(); return; }
-        if (/#view=schedule/.test(location.hash) && A.openScheduleFromHash()) { if (!canW()) { var c2 = document.querySelector('.a13-create'); if (c2) c2.style.display = 'none'; } return; }
+        if (/#view=/.test(location.hash) && A.openViewFromHash()) { if (!canW()) { var c2 = document.querySelector('.a13-create'); if (c2) c2.style.display = 'none'; } return; }
         if (/#issues=/.test(location.hash) && A.ifOpenFromHash()) { if (!canW()) { var c1 = document.querySelector('.a13-create'); if (c1) c1.style.display = 'none'; } return; }
         if (/[?&]project=/.test(location.search) && A.openProjectFromQuery()) { if (!canW()) { var c0 = document.querySelector('.a13-create'); if (c0) c0.style.display = 'none'; } return; }
         var deep = /#(project|issue|bundle|deploy)=/.test(location.hash) || /[?&](install|deploy|issue)=/.test(location.search);

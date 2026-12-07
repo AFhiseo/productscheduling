@@ -4582,7 +4582,7 @@
     .a13-psel-pop { position: fixed; z-index: 10080; background: var(--af-white); border: 1px solid var(--af-line); border-radius: 14px; box-shadow: 0 16px 40px var(--c-rgba-26-26-26-p18); padding: 8px; animation: afRiseInSm var(--m-feedback) var(--e-enter); }
     .a13-psel-pop > input { width: 100%; height: 36px; font-size: 14px; margin-bottom: 6px; }
     .a13-psel-pop .ls { max-height: 300px; overflow: auto; display: flex; flex-direction: column; gap: 1px; }
-    .a13-psel-pop .ls button { border: none; background: none; text-align: left; padding: 9px 10px; border-radius: 8px; font-size: 13px; color: var(--af-head); cursor: pointer; font-family: var(--f-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .a13-psel-pop .ls button { border: none; background: none; text-align: left; padding: 9px 10px; border-radius: 8px; font-size: 13px; color: var(--af-head); cursor: pointer; font-family: var(--f-2); white-space: normal; overflow-wrap: anywhere; overflow: hidden; text-overflow: ellipsis; }
     .a13-psel-pop .ls button.hi { background: var(--af-accent-soft); color: var(--af-cta); }
     .a13-psel-pop .ls button.cur { font-weight: 800; }
     .a13-psel-pop .ls button.cur::before { content: '✓ '; color: var(--af-accent); }
@@ -6669,6 +6669,19 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.30</span>
+              <span class="rn-version-title">개선 의견 보완 · 보안 점검</span>
+              <span class="rn-version-date">2026-12-07</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈 화면 안건 선택 목록이 넓어지고 긴 안건 이름이 잘리지 않고 줄바꿈됩니다. 이슈 상세의 프로젝트 칩도 줄바꿈됩니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>공유 링크(업무일지 날짜·자동 기록 연결 등)로 들어오면 그 화면이 먼저 열립니다. 기존 화면 탭과 프로젝트 패널을 닫은 뒤에도 주소가 남습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>코멘트를 고치는 중에는 「/」 키가 검색창으로 옮겨 가지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">보안</span>팀원이 입력한 이름·제목·링크가 화면에 그대로 HTML로 들어가던 곳을 막았습니다. 링크는 http·https 주소만 열립니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.29</span>
               <span class="rn-version-title">개선 의견 #12~#14</span>
               <span class="rn-version-date">2026-12-07</span>
@@ -8271,7 +8284,7 @@
     function serviceTagHTML(name, fontSize) {
       var c = getServiceColor(name);
       var fs = fontSize || '9px';
-      return '<span class="service-tag" style="background:' + c.bg + ';color:' + c.color + ';font-size:' + fs + ';">' + name + '</span>';
+      return '<span class="service-tag" style="background:' + c.bg + ';color:' + c.color + ';font-size:' + fs + ';">' + _escHtml(name) + '</span>';
     }
 
     const STATUS_COLORS = {
@@ -9276,7 +9289,7 @@
           '</div>' +
           '<div style="display:flex;gap:8px;margin-top:3px;padding-left:14px;">' +
             '<span style="font-size:10px;color:var(--af-sub);">' + (iss.status || '') + '</span>' +
-            (assigneeMember ? '<span style="font-size:10px;color:var(--af-sub);">· ' + assigneeMember.name + '</span>' : '') +
+            (assigneeMember ? '<span style="font-size:10px;color:var(--af-sub);">· ' + _escHtml(assigneeMember.name) + '</span>' : '') +
           '</div>';
         item.onclick = function() { enterIssueRoom(iss.id); };
         list.appendChild(item);
@@ -9538,7 +9551,7 @@
       const memberMatch = TEAM.find(function(t) { return msg.displayName && msg.displayName.includes(t.name); });
       avatar.style.background = memberMatch ? memberMatch.color : '#6433DF';
       if (msg.photoURL) {
-        avatar.innerHTML = '<img src="' + msg.photoURL + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
+        avatar.innerHTML = '<img src="' + _escHtml(/^https:\/\//i.test(msg.photoURL) ? msg.photoURL : '') + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
       } else {
         avatar.textContent = (msg.displayName || '?').charAt(0);
       }
@@ -9575,7 +9588,7 @@
       const memberMatch = TEAM.find(function(t) { return msg.displayName && msg.displayName.includes(t.name); });
       avatar.style.background = memberMatch ? memberMatch.color : '#6433DF';
       if (msg.photoURL) {
-        avatar.innerHTML = '<img src="' + msg.photoURL + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
+        avatar.innerHTML = '<img src="' + _escHtml(/^https:\/\//i.test(msg.photoURL) ? msg.photoURL : '') + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
       } else {
         avatar.textContent = (msg.displayName || '?').charAt(0);
       }
@@ -10637,9 +10650,9 @@
         html += '<div style="background:var(--af-white);border:1px solid var(--af-line);border-radius:10px;padding:16px;margin-bottom:12px;">' +
           '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
             '<span style="font-size:20px;">🚀</span>' +
-            '<span style="font-size:15px;font-weight:800;color:var(--af-title);">' + (log.version || '') + '</span>' +
+            '<span style="font-size:15px;font-weight:800;color:var(--af-title);">' + _escHtml(log.version || '') + '</span>' +
             '<span style="font-size:12px;color:var(--af-sub);">' + dateStr + ' ' + timeStr + '</span>' +
-            '<span style="font-size:11px;color:var(--af-accent);background:var(--af-accent-soft);padding:2px 8px;border-radius:8px;font-weight:500;margin-left:auto;">' + (log.user || '') + '</span>' +
+            '<span style="font-size:11px;color:var(--af-accent);background:var(--af-accent-soft);padding:2px 8px;border-radius:8px;font-weight:500;margin-left:auto;">' + _escHtml(log.user || '') + '</span>' +
           '</div>' +
           (changes.length > 0 ? '<ul style="margin:0;padding-left:20px;">' + changes.map(function(c) {
             return '<li style="font-size:13px;color:var(--af-head);line-height:1.8;">' + _escapeHtml(c) + '</li>';
@@ -12954,7 +12967,7 @@ function _persistIssueFilters() {
         orderedKeys.forEach(function(key) {
           var header = document.createElement('div');
           header.className = 'issue-group-header';
-          header.innerHTML = serviceTagHTML(key, '11px') + ' ' + key;
+          header.innerHTML = serviceTagHTML(key, '11px') + ' ' + _escHtml(key);
           container.appendChild(header);
           grouped[key].forEach(function(iss) {
             _renderIssueCard(container, iss);
@@ -13753,7 +13766,7 @@ function _persistIssueFilters() {
         avatar.style.cssText = 'width:32px;height:32px;border-radius:50%;background:' + member.color + ';display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;';
         avatar.textContent = member.name.charAt(0);
         var info = document.createElement('div');
-        info.innerHTML = '<div style="font-weight:600;color:var(--af-title);">' + member.name + '</div><div style="font-size:11px;color:var(--af-sub);">' + member.role + '</div>';
+        info.innerHTML = '<div style="font-weight:600;color:var(--af-title);">' + _escHtml(member.name) + '</div><div style="font-size:11px;color:var(--af-sub);">' + _escHtml(member.role) + '</div>';
         btn.appendChild(avatar); btn.appendChild(info);
         btn.onclick = function() {
           Object.keys(_selectedIssues).forEach(function(id) {
@@ -13906,7 +13919,7 @@ function _persistIssueFilters() {
       var headerCard = document.createElement('div');
       headerCard.style.cssText = 'padding:12px;margin-bottom:12px;background:#FBFBFB;border-radius:8px;border:1px solid #E7E7E7;'; headerCard.className = 'idp-meta';
       var sevColors = { 'Block':'#ef4444','Major':'#f97316','Minor':'#3b82f6','Trivial':'#919191' };
-      var headerContent = '<div style="font-size:14px;font-weight:700;color:var(--af-title);margin-bottom:8px;line-height:1.4;word-break:break-word;display:flex;align-items:center;justify-content:space-between;gap:8px;">' + (iss.title || '제목 없음') + '<button id="detailBookmarkBtn" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;color:' + (_bookmarkedIssues.indexOf(iss.id) >= 0 ? 'var(--c-f59e0b)' : 'var(--af-sub)') + ';" title="즐겨찾기">' + (_bookmarkedIssues.indexOf(iss.id) >= 0 ? '★' : '☆') + '</button></div>';
+      var headerContent = '<div style="font-size:14px;font-weight:700;color:var(--af-title);margin-bottom:8px;line-height:1.4;word-break:break-word;display:flex;align-items:center;justify-content:space-between;gap:8px;">' + _escHtml(iss.title || '제목 없음') + '<button id="detailBookmarkBtn" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;color:' + (_bookmarkedIssues.indexOf(iss.id) >= 0 ? 'var(--c-f59e0b)' : 'var(--af-sub)') + ';" title="즐겨찾기">' + (_bookmarkedIssues.indexOf(iss.id) >= 0 ? '★' : '☆') + '</button></div>';
       headerContent += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">';
       headerContent += '<span style="font-size:11px;font-weight:700;color:var(--af-title);background:var(--af-surface);padding:4px 8px;border-radius:4px;border:1px solid var(--af-line);display:flex;align-items:center;gap:4px;">' + iss.id + '<button onclick="_copyToClipboard(\'' + iss.id + '\')" title="ID 복사" style="background:none;border:1px solid var(--af-line);border-radius:4px;padding:2px 6px;font-size:10px;color:var(--af-body);cursor:pointer;">복사</button></span>';
       if (iss.severity) headerContent += '<span style="font-size:11px;font-weight:700;color:var(--af-white);background:' + (sevColors[iss.severity]||'var(--af-sub)') + ';padding:2px 8px;border-radius:4px;">' + iss.severity + '</span>';
@@ -14708,7 +14721,7 @@ function _persistIssueFilters() {
                   // 저장
                   textDiv.contentEditable = false;
                   textDiv.style.background = '';
-                  c.text = String(textDiv.innerText != null ? textDiv.innerText : textDiv.textContent).replace(/\n+$/, '');
+                  c.text = String(textDiv.innerText).replace(/\n+$/, '');
                   c.edited = true;
                   c.editedAt = new Date().toISOString();
                   editComBtn.textContent = '수정';
@@ -15721,7 +15734,7 @@ function _persistIssueFilters() {
             var chip = document.createElement('div');
             chip.className = 'chip';
             chip.setAttribute('data-id', iss.id);
-            chip.innerHTML = '<span style="font-weight:600;color:var(--af-body);">' + iss.id + '</span> ' + iss.title.substring(0,20) + (iss.title.length>20?'...':'') + ' <button class="chip-remove" onclick="this.parentElement.remove()">×</button>';
+            chip.innerHTML = '<span style="font-weight:600;color:var(--af-body);">' + iss.id + '</span> ' + _escHtml(iss.title.substring(0,20)) + (iss.title.length>20?'...':'') + ' <button class="chip-remove" onclick="this.parentElement.remove()">×</button>';
             chipList.appendChild(chip);
           }
           dropdown.style.display = 'none';
@@ -15755,7 +15768,7 @@ function _persistIssueFilters() {
             var chip = document.createElement('div');
             chip.className = 'chip';
             chip.setAttribute('data-id', p.id);
-            chip.innerHTML = p.name.substring(0,25) + (p.name.length>25?'...':'') + ' <button class="chip-remove" onclick="this.parentElement.remove()">×</button>';
+            chip.innerHTML = _escHtml(p.name.substring(0,25)) + (p.name.length>25?'...':'') + ' <button class="chip-remove" onclick="this.parentElement.remove()">×</button>';
             chipList.appendChild(chip);
           }
           dropdown.style.display = 'none';
@@ -17961,7 +17974,7 @@ function renderDeployBundles() {
           // 1행: 프로젝트 ID + 이름 + GMV
           const topLine = document.createElement('div');
           topLine.style.cssText = 'display:flex;align-items:center;gap:4px;width:100%;';
-          topLine.innerHTML = '<span class="af-pid">' + project.id + '</span><span class="af-pname" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + shortName + '</span>' + (project.gmvImpact ? '<span class="gmv-badge" style="font-size:10px;">' + project.gmvImpact + '</span>' : '');
+          topLine.innerHTML = '<span class="af-pid">' + project.id + '</span><span class="af-pname" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(shortName) + '</span>' + (project.gmvImpact ? '<span class="gmv-badge" style="font-size:10px;">' + project.gmvImpact + '</span>' : '');
 
           // 2행: 서비스 태그 (태그 많으면 줄바꿈)
           var hasSvcTags = project.serviceTypes && project.serviceTypes.length > 0;
@@ -18406,7 +18419,7 @@ function renderDeployBundles() {
         nameRow.style.minHeight = (rowCount * 30 + 6) + 'px';
         var _lvNext = '';
         try { if (window.AF13 && AF13.leaveDays) { var _t0 = new Date(); var _ts = _t0.getFullYear() + '-' + String(_t0.getMonth() + 1).padStart(2, '0') + '-' + String(_t0.getDate()).padStart(2, '0'); var _ld = AF13.leaveDays(member.id, _ts); if (_ld.length) _lvNext = '<span class="af-leave-name" title="' + _ld.slice(0, 6).map(function(x) { return x.d.slice(5).replace('-', '/') + ' ' + x.label; }).join(', ') + '">🌴 ' + _ld[0].d.slice(5).replace('-', '/') + (_ld[0].k === '종일' ? '' : ' ' + _ld[0].k) + (_ld.length > 1 ? ' 외 ' + (_ld.length - 1) : '') + '</span>'; } } catch (e) {}
-        nameRow.innerHTML = '<div><strong>' + member.name + '</strong><div style="font-size:10px;color:var(--af-sub);">' + member.role + '</div>' + _lvNext + '</div>';
+        nameRow.innerHTML = '<div><strong>' + _escHtml(member.name) + '</strong><div style="font-size:10px;color:var(--af-sub);">' + _escHtml(member.role) + '</div>' + _lvNext + '</div>';
         namesScroll.appendChild(nameRow);
 
         const row = document.createElement('div');
@@ -18732,7 +18745,11 @@ function renderDeployBundles() {
       if (projectId) {
         history.replaceState(history.state, '', '#project=' + projectId);
       } else {
-        history.replaceState(history.state, '', window.location.pathname + window.location.search);
+        // 메뉴 주소(#view=)는 그대로 두고, 프로젝트 주소(#project=)를 지울 때만 지금 화면 주소로 바꾼다
+        var _h0 = window.location.hash || '';
+        if (/^#view=/.test(_h0)) return;
+        var _vh = ''; if (/^#project=/.test(_h0)) { try { if (window.AF13 && AF13.viewHash) _vh = AF13.viewHash(state.currentTab, AF13.cur && AF13.cur.arg) || ''; } catch (e) {} }
+        history.replaceState(history.state, '', window.location.pathname + window.location.search + _vh);
       }
     }
     function _getHashProjectId() {
@@ -19209,7 +19226,7 @@ function renderDeployBundles() {
         _deployBtn = ' <button onclick="goToDeployTab()" style="border:none;background:var(--c-ecfdf5);color:var(--c-065f46);cursor:pointer;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;vertical-align:middle;margin-left:4px;" title="연관 배포: ' + _escHtml(_bundleTitles) + '">🚀 배포 ' + _relBundles.length + '건</button>';
       }
 
-      title.innerHTML = p.name + ' <button onclick="copyProjectLink(\'' + p.id + '\')" style="border:none;background:var(--af-accent-soft);color:var(--af-accent);cursor:pointer;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;vertical-align:middle;margin-left:8px;" title="이 프로젝트 링크 복사">🔗 링크 복사</button>' + _schedBtn + _issueBtn + _deployBtn;
+      title.innerHTML = _escHtml(p.name) + ' <button onclick="copyProjectLink(\'' + p.id + '\')" style="border:none;background:var(--af-accent-soft);color:var(--af-accent);cursor:pointer;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600;vertical-align:middle;margin-left:8px;" title="이 프로젝트 링크 복사">🔗 링크 복사</button>' + _schedBtn + _issueBtn + _deployBtn;
       body.innerHTML = `
         <!-- 요약 카드 -->
         <div style="background: ${tierColor}0D; border: 1px solid ${tierColor}30; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;">
@@ -19267,7 +19284,7 @@ function renderDeployBundles() {
           <div style="font-size: 12px; font-weight: 600; color: var(--c-0369a1); margin-bottom: 6px;">선행 의존</div>
           <div style="font-size: 12px; color: var(--c-0c4a6e); line-height: 1.5;">${p.deps.map(depId => {
             const dep = state.projects.find(x => x.id === depId);
-            return dep ? depId + ' ' + dep.name : depId;
+            return _escHtml(dep ? depId + ' ' + dep.name : depId);
           }).join(' → ')}</div>
         </div>` : ''}
 
@@ -19323,8 +19340,8 @@ function renderDeployBundles() {
             const color = typeColors[link.type] || '#767676';
             return hasUrl ? `
             <div class="link-row" data-link-row="${i}" style="display: flex; gap: 8px; margin-bottom: 6px; align-items: center; padding: 6px 10px; background: var(--af-surface-3); border-radius: 6px; border: 1px solid var(--af-line);">
-              <span style="font-size: 11px; font-weight: 600; color: ${color}; background: ${color}15; padding: 2px 8px; border-radius: 4px; flex-shrink: 0;">${link.type}</span>
-              <a href="${link.url}" target="_blank" rel="noopener" style="flex: 1; font-size: 12px; color: var(--c-2563eb); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${link.url}">${link.url.replace(/^https?:[/][/]/, '').substring(0, 50)}${link.url.length > 60 ? '...' : ''}</a>
+              <span style="font-size: 11px; font-weight: 600; color: ${color}; background: ${color}15; padding: 2px 8px; border-radius: 4px; flex-shrink: 0;">${_escHtml(link.type)}</span>
+              <a href="${_escHtml(/^https?:\/\//i.test(link.url) ? link.url : '#')}" target="_blank" rel="noopener" style="flex: 1; font-size: 12px; color: var(--c-2563eb); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${_escHtml(link.url)}">${_escHtml(link.url.replace(/^https?:[/][/]/, '').substring(0, 50))}${link.url.length > 60 ? '...' : ''}</a>
               <button onclick="editLinkInline(${i})" style="border: none; background: none; color: var(--af-body); cursor: pointer; font-size: 12px; padding: 2px 4px; flex-shrink: 0;" title="수정">✎</button>
               <button onclick="removeLink(${i})" style="border: none; background: none; color: var(--c-ef4444); cursor: pointer; font-size: 14px; padding: 2px 4px; flex-shrink: 0;" title="삭제">×</button>
             </div>` : `
@@ -19338,7 +19355,7 @@ function renderDeployBundles() {
                 <option value="기타" ${link.type === '기타' ? 'selected' : ''}>기타</option>
                 <option value="__custom__" ${!['기획서','Figma','PRD','API','TC','기타'].includes(link.type) && link.type ? 'selected' : ''}>직접입력</option>
               </select>
-              <input type="text" class="detail-input link-custom-type" data-link-idx="${i}" value="${!['기획서','Figma','PRD','API','TC','기타','__custom__',''].includes(link.type) ? link.type : ''}" placeholder="타입명" style="width:70px;flex-shrink:0;font-size:12px;padding:4px 6px;display:${!['기획서','Figma','PRD','API','TC','기타',''].includes(link.type) && link.type ? 'block' : 'none'};">
+              <input type="text" class="detail-input link-custom-type" data-link-idx="${i}" value="${!['기획서','Figma','PRD','API','TC','기타','__custom__',''].includes(link.type) ? _escHtml(link.type) : ''}" placeholder="타입명" style="width:70px;flex-shrink:0;font-size:12px;padding:4px 6px;display:${!['기획서','Figma','PRD','API','TC','기타',''].includes(link.type) && link.type ? 'block' : 'none'};">
               <input type="text" class="detail-input link-url-input" data-link-idx="${i}" value="${_escHtml(link.url || '')}" placeholder="URL 입력" style="flex: 1; font-size: 12px; padding: 4px 8px;">
               <button onclick="removeLink(${i})" style="border: none; background: none; color: var(--c-ef4444); cursor: pointer; font-size: 16px; padding: 2px 4px; flex-shrink: 0;" title="삭제">×</button>
             </div>`;
@@ -20047,7 +20064,7 @@ function renderDeployBundles() {
         var label = opt ? opt.l : val;
         var chip = document.createElement('span');
         chip.className = 'mc-chip';
-        chip.style.cssText = 'display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;';
+        chip.style.cssText = 'display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;border-radius:10px;font-size:11px;font-weight:600;white-space:normal;max-width:100%;overflow-wrap:anywhere;';
         if (opt && opt.color) {
           chip.style.background = opt.color + '20';
           chip.style.color = opt.color;
@@ -20569,7 +20586,7 @@ function renderDeployBundles() {
           <tr>
             <td>${idx + 1}</td>
             <td><span class="tier-badge tier-${p.tier}">${p.tier === 'CONTINUOUS' ? '지속' : p.tier}</span></td>
-            <td><span class="project-name-link" onclick="openDetailPanel('${p.id}')">${p.name}</span>${_taskBadgeHTML(p)}${(p.serviceTypes||[]).map(function(st){return ' '+serviceTagHTML(st);}).join('')}</td>
+            <td><span class="project-name-link" onclick="openDetailPanel('${p.id}')">${_escHtml(p.name)}</span>${_taskBadgeHTML(p)}${(p.serviceTypes||[]).map(function(st){return ' '+serviceTagHTML(st);}).join('')}</td>
             <td class="phase-cell" onclick="openEditModal('${p.id}','plan')">${renderPhaseCell(p, 'plan')}</td>
             <td class="phase-cell" onclick="openEditModal('${p.id}','design')">${renderPhaseCell(p, 'design')}</td>
             <td class="phase-cell" onclick="openEditModal('${p.id}','front')">${renderPhaseCell(p, 'front')}</td>
@@ -20658,7 +20675,7 @@ function renderDeployBundles() {
           const phaseChips = val.phases.map(ph => '<span style="font-size:9px;padding:1px 4px;border-radius:2px;background:' + PHASE_COLORS[ph] + ';color:var(--af-white);">' + PHASE_SHORT[ph] + '</span>').join(' ');
           projectListHTML += '<div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--af-surface);cursor:pointer;" onclick="openDetailPanel(\'' + pid + '\')">' +
             '<span style="font-size:9px;font-weight:700;color:' + tierColor + ';">' + pid + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + val.project.name + '</span>' +
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(val.project.name) + '</span>' +
             phaseChips + '</div>';
         });
 
@@ -20706,8 +20723,8 @@ function renderDeployBundles() {
               ${isOnline ? '<div style="position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--c-10b981);border:2px solid var(--af-white);"></div>' : ''}
             </div>
             <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;font-size:14px;color:var(--af-title);">${member.name}</div>
-              <div style="font-size:11px;color:var(--af-sub);">${member.role}</div>
+              <div style="font-weight:700;font-size:14px;color:var(--af-title);">${_escHtml(member.name)}</div>
+              <div style="font-size:11px;color:var(--af-sub);">${_escHtml(member.role)}</div>
               ${emailHTML}
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;">
@@ -20822,21 +20839,21 @@ function renderDeployBundles() {
         var timeStr = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0') + ' ' + String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
         var userName = h.user || '';
         var detail = '';
-        if (h.field) detail += '<span style="color:var(--af-accent);font-weight:600;">' + h.field + '</span> ';
-        if (h.oldValue !== undefined && h.oldValue !== null && h.oldValue !== '') detail += '<span style="color:var(--c-ef4444);text-decoration:line-through;">' + String(h.oldValue).substring(0,50) + '</span> → ';
-        if (h.newValue !== undefined && h.newValue !== null && h.newValue !== '') detail += '<span style="color:var(--c-10b981);">' + String(h.newValue).substring(0,50) + '</span>';
+        if (h.field) detail += '<span style="color:var(--af-accent);font-weight:600;">' + _escHtml(h.field) + '</span> ';
+        if (h.oldValue !== undefined && h.oldValue !== null && h.oldValue !== '') detail += '<span style="color:var(--c-ef4444);text-decoration:line-through;">' + _escHtml(String(h.oldValue).substring(0,50)) + '</span> → ';
+        if (h.newValue !== undefined && h.newValue !== null && h.newValue !== '') detail += '<span style="color:var(--c-10b981);">' + _escHtml(String(h.newValue).substring(0,50)) + '</span>';
         if (!detail && h.oldVal !== undefined) {
-          if (h.field) detail += '<span style="color:var(--af-accent);font-weight:600;">' + h.field + '</span> ';
-          if (h.oldVal) detail += '<span style="color:var(--c-ef4444);text-decoration:line-through;">' + String(h.oldVal).substring(0,50) + '</span> → ';
-          if (h.newVal) detail += '<span style="color:var(--c-10b981);">' + String(h.newVal).substring(0,50) + '</span>';
+          if (h.field) detail += '<span style="color:var(--af-accent);font-weight:600;">' + _escHtml(h.field) + '</span> ';
+          if (h.oldVal) detail += '<span style="color:var(--c-ef4444);text-decoration:line-through;">' + _escHtml(String(h.oldVal).substring(0,50)) + '</span> → ';
+          if (h.newVal) detail += '<span style="color:var(--c-10b981);">' + _escHtml(String(h.newVal).substring(0,50)) + '</span>';
         }
         return '<div style="display:flex;gap:12px;padding:12px 16px;background:var(--af-white);border-radius:8px;border:1px solid var(--af-line);align-items:flex-start;margin-bottom:6px;">' +
           '<div style="font-size:20px;flex-shrink:0;">' + icon + '</div>' +
           '<div style="flex:1;min-width:0;">' +
             '<div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">' +
               '<span style="font-weight:600;font-size:13px;">[' + label + ']</span>' +
-              '<span style="font-weight:600;font-size:13px;">' + (h.projectId || '') + ' ' + (h.projectName || '') + '</span>' +
-              (userName ? '<span style="font-size:11px;color:var(--af-accent);background:var(--af-accent-soft);padding:1px 6px;border-radius:8px;font-weight:500;">' + userName + '</span>' : '') +
+              '<span style="font-weight:600;font-size:13px;">' + _escHtml(h.projectId || '') + ' ' + _escHtml(h.projectName || '') + '</span>' +
+              (userName ? '<span style="font-size:11px;color:var(--af-accent);background:var(--af-accent-soft);padding:1px 6px;border-radius:8px;font-weight:500;">' + _escHtml(userName) + '</span>' : '') +
             '</div>' +
             (detail ? '<div style="font-size:12px;color:var(--af-body);">' + detail + '</div>' : '') +
           '</div>' +
@@ -21563,7 +21580,7 @@ function renderDeployBundles() {
           html += '<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid var(--af-surface-3);cursor:pointer;" onclick="openDetailPanel(\'' + x.p.id + '\')">' +
             '<span style="font-size:9px;font-weight:700;color:' + (TIER_COLORS[x.p.tier] || 'var(--af-body)') + ';">' + x.p.id + '</span>' +
             '<span style="font-size:9px;padding:1px 4px;border-radius:2px;background:' + PHASE_COLORS[x.ph] + ';color:var(--af-white);">' + PHASE_SHORT[x.ph] + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + x.p.name + '</span>' +
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(x.p.name) + '</span>' +
             '<span style="font-size:9px;color:var(--af-sub);">' + x.assignees.join(',') + '</span></div>';
         });
       }
@@ -21580,7 +21597,7 @@ function renderDeployBundles() {
           html += '<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid var(--af-surface-3);cursor:pointer;" onclick="openDetailPanel(\'' + x.p.id + '\')">' +
             '<span style="font-size:9px;font-weight:700;color:' + (TIER_COLORS[x.p.tier] || 'var(--af-body)') + ';">' + x.p.id + '</span>' +
             '<span style="font-size:9px;padding:1px 4px;border-radius:2px;background:' + PHASE_COLORS[x.ph] + ';color:var(--af-white);">' + PHASE_SHORT[x.ph] + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + x.p.name + '</span>' +
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(x.p.name) + '</span>' +
             '<span style="font-size:10px;font-weight:700;color:' + dColor + ';">D-' + x.daysLeft + '</span></div>';
         });
       }
@@ -21595,7 +21612,7 @@ function renderDeployBundles() {
         var barColor = info.active >= 3 ? '#dc2626' : info.active >= 2 ? '#f59e0b' : '#10b981';
         html += '<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">' +
           '<span style="width:8px;height:8px;border-radius:50%;background:' + m.color + ';flex-shrink:0;"></span>' +
-          '<span style="width:42px;font-size:10px;color:var(--af-body);">' + m.name + '</span>' +
+          '<span style="width:42px;font-size:10px;color:var(--af-body);">' + _escHtml(m.name) + '</span>' +
           '<div style="flex:1;height:12px;background:var(--af-surface);border-radius:2px;overflow:hidden;">' +
           '<div style="width:' + barPct + '%;height:100%;background:' + barColor + ';border-radius:2px;"></div></div>' +
           '<span style="font-size:10px;font-weight:700;color:' + barColor + ';width:30px;text-align:right;">' + info.active + '/' + info.total + '</span></div>';
@@ -21616,7 +21633,7 @@ function renderDeployBundles() {
           html += '<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid var(--af-surface-3);">' +
             '<span style="font-size:9px;font-weight:700;color:' + (TIER_COLORS[x.p.tier] || 'var(--af-body)') + ';">' + x.p.id + '</span>' +
             '<span style="font-size:9px;padding:1px 4px;border-radius:2px;background:' + PHASE_COLORS[x.ph] + ';color:var(--af-white);">' + PHASE_SHORT[x.ph] + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + x.p.name + '</span>' +
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(x.p.name) + '</span>' +
             '<span style="font-size:9px;color:var(--af-sub);">' + x.start + '</span></div>';
         });
       }
@@ -21626,7 +21643,7 @@ function renderDeployBundles() {
           html += '<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid var(--af-surface-3);">' +
             '<span style="font-size:9px;font-weight:700;color:' + (TIER_COLORS[x.p.tier] || 'var(--af-body)') + ';">' + x.p.id + '</span>' +
             '<span style="font-size:9px;padding:1px 4px;border-radius:2px;background:' + PHASE_COLORS[x.ph] + ';color:var(--af-white);">' + PHASE_SHORT[x.ph] + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + x.p.name + '</span></div>';
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(x.p.name) + '</span></div>';
         });
       }
       html += '</div>';
@@ -21640,7 +21657,7 @@ function renderDeployBundles() {
         riskProjects.forEach(function(p) {
           html += '<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid var(--af-surface-3);cursor:pointer;" onclick="openDetailPanel(\'' + p.id + '\')">' +
             '<span style="font-size:9px;font-weight:700;color:' + (TIER_COLORS[p.tier] || 'var(--af-body)') + ';">' + p.id + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + p.name + '</span>' +
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(p.name) + '</span>' +
             '<span style="font-size:11px;font-weight:700;color:var(--c-dc2626);">' + p.score + '</span></div>';
         });
       }
@@ -21655,7 +21672,7 @@ function renderDeployBundles() {
         topGmv.forEach(function(p) {
           html += '<div style="display:flex;align-items:center;gap:5px;padding:3px 0;border-bottom:1px solid var(--af-surface-3);cursor:pointer;" onclick="openDetailPanel(\'' + p.id + '\')">' +
             '<span style="font-size:9px;font-weight:700;color:' + (TIER_COLORS[p.tier] || 'var(--af-body)') + ';">' + p.id + '</span>' +
-            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + p.name + '</span>' +
+            '<span style="font-size:11px;color:var(--af-head);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(p.name) + '</span>' +
             '<span class="gmv-badge" style="font-size:9px;">' + (p.gmvImpact || '-') + '</span></div>';
         });
       }
@@ -21827,7 +21844,7 @@ function renderDeployBundles() {
           var hrsOld = Math.floor((now.getTime() - new Date(i.created).getTime()) / 3600000);
           html += '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--af-white);border-radius:6px;border:1px solid var(--c-fecaca);">' +
             '<span style="font-size:10px;font-weight:700;color:var(--c-dc2626);">' + i.id + '</span>' +
-            '<span style="flex:1;font-size:12px;color:var(--af-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + i.title + '</span>' +
+            '<span style="flex:1;font-size:12px;color:var(--af-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + _escHtml(i.title) + '</span>' +
             '<span style="font-size:10px;background:var(--c-dc2626);color:var(--af-white);border-radius:4px;padding:1px 6px;font-weight:700;">' + i.severity + '</span>' +
             '<span style="font-size:10px;color:var(--c-dc2626);font-weight:600;">' + (hrsOld >= 24 ? Math.floor(hrsOld/24) + '일' : hrsOld + 'h') + ' 경과</span>' +
             '</div>';
@@ -22045,7 +22062,7 @@ function renderDeployBundles() {
                 <option value="기타" ${link.type === '기타' ? 'selected' : ''}>기타</option>
                 <option value="__custom__" ${!['기획서','Figma','PRD','API','TC','기타'].includes(link.type) && link.type ? 'selected' : ''}>직접입력</option>
               </select>
-              <input type="text" class="detail-input link-custom-type" data-link-idx="${i}" value="${!['기획서','Figma','PRD','API','TC','기타','__custom__',''].includes(link.type) ? link.type : ''}" placeholder="타입명" style="width:70px;flex-shrink:0;font-size:12px;padding:4px 6px;display:${!['기획서','Figma','PRD','API','TC','기타',''].includes(link.type) && link.type ? 'block' : 'none'};">
+              <input type="text" class="detail-input link-custom-type" data-link-idx="${i}" value="${!['기획서','Figma','PRD','API','TC','기타','__custom__',''].includes(link.type) ? _escHtml(link.type) : ''}" placeholder="타입명" style="width:70px;flex-shrink:0;font-size:12px;padding:4px 6px;display:${!['기획서','Figma','PRD','API','TC','기타',''].includes(link.type) && link.type ? 'block' : 'none'};">
               <input type="text" class="detail-input link-url-input" data-link-idx="${i}" value="${_escHtml(link.url || '')}" placeholder="URL 입력" style="flex: 1; font-size: 12px; padding: 4px 8px;">
               <button onclick="removeLink(${i})" style="border: none; background: none; color: var(--c-ef4444); cursor: pointer; font-size: 16px; padding: 2px 4px; flex-shrink: 0;" title="삭제">×</button>
             </div>
@@ -22557,7 +22574,7 @@ function renderNotifList() {
         // /: 이슈 검색 포커스
         if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
           var _t2 = document.activeElement.tagName.toUpperCase();
-          if (_t2 !== 'INPUT' && _t2 !== 'TEXTAREA') {
+          if (_t2 !== 'INPUT' && _t2 !== 'TEXTAREA' && _t2 !== 'SELECT' && !document.activeElement.isContentEditable && !(e.target && e.target.closest && e.target.closest('[contenteditable]:not([contenteditable="false"])'))) {
             var _si = document.getElementById('issueSearchInput');
             if (_si) { e.preventDefault(); _si.focus(); _si.select(); return; }
           }
@@ -23424,7 +23441,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.29';
+    var AF_BUILD = 'v15.30';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -24543,7 +24560,7 @@ function renderNotifList() {
         '<h4 style="margin-top:12px">왜 중요한가</h4><textarea class="a13-input"' + dis + ' onblur="AF13.setProject(\'' + q(pid) + '\',\'rationale\',this.value,\'근거\')">' + esc(p.rationale || '') + '</textarea>' +
         '<h4 style="margin-top:12px">메모</h4><textarea class="a13-input"' + dis + ' onblur="AF13.setProject(\'' + q(pid) + '\',\'memo\',this.value,\'메모\')">' + esc(p.memo || '') + '</textarea></div>' +
         '<div><div class="a13-card"><h4>링크</h4><div class="a13-list">' + arr(p.links).map(function(l, i) { return '<div class="a13-li"><span class="a13-chip">' + esc(l.type || '링크') + '</span><div class="m"><a href="' + (/^https?:\/\//i.test(l.url || '') ? esc(l.url) : '#') + '" target="_blank" rel="noopener" class="t" style="display:block;color:var(--af-accent)">' + esc(l.url || '') + '</a></div>' + (cw ? '<button class="menu" onclick="AF13.delLink(\'' + q(pid) + '\',' + i + ')" aria-label="삭제">×</button>' : '') + '</div>'; }).join('') + '</div>' + (cw ? '<button class="a13-btn sm ghost" onclick="AF13.addLink(\'' + q(pid) + '\')">＋ 링크 추가</button>' : '') + '</div>' +
-        '<div class="a13-card"><h4>서비스</h4>' + svcChipsH(p.serviceTypes, !cw, function(s, on) { return 'AF13.toggleSvc(\'' + q(pid) + '\',\'' + q(s) + '\',' + (!on) + ')'; }) + '</div>' +
+        '<div class="a13-card"><h4>서비스</h4>' + svcChipsH(p.serviceTypes, !cw, function(s, on) { return 'AF13.toggleSvc(\'' + q(pid) + '\',this.dataset.v,' + (!on) + ')'; }) + '</div>' +
         '<div class="a13-card"><h4>우선순위 점수 <span style="color:var(--af-accent)">' + esc(p.score == null ? '-' : p.score) + '</span></h4>' + [['impact', '영향'], ['urgency', '긴급'], ['complexity', '복잡'], ['dependency', '의존']].map(function(x) { return '<label style="display:grid;grid-template-columns:40px 1fr 24px;gap:8px;align-items:center;font-size:12px;margin:6px 0">' + x[1] + '<input type="range" min="0" max="10" value="' + (p[x[0]] || 0) + '"' + dis + ' onchange="AF13.setScore(\'' + q(pid) + '\',\'' + x[0] + '\',this.value)" style="accent-color:var(--af-accent)"><b>' + (p[x[0]] || 0) + '</b></label>'; }).join('') + '</div>' +
         (cw ? '<div class="a13-card"><button class="a13-btn danger" onclick="AF13.deleteProject(\'' + q(pid) + '\')">이 안건 삭제</button></div>' : '') + '</div></div>';
     } else if (tab === 'log') {
@@ -26945,7 +26962,7 @@ function renderNotifList() {
     var box = document.createElement('div'); box.id = 'a13Psel'; box.className = 'a13-psel-pop'; box.setAttribute('role', 'listbox');
     box.innerHTML = '<input class="a13-input" placeholder="안건 번호·이름 검색" aria-label="안건 검색"><div class="ls"></div>';
     document.body.appendChild(box);
-    var w = Math.max(r.width, 320);
+    var w = Math.min(Math.max(r.width, 440), window.innerWidth - 16);
     box.style.width = w + 'px';
     box.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
     var top = r.bottom + 4; if (top + 360 > window.innerHeight && r.top > 380) top = r.top - 364; box.style.top = Math.max(8, top) + 'px';
@@ -28273,8 +28290,11 @@ function renderNotifList() {
   // ═══ v15.25 AI 요약 · 프로젝트별: [프로젝트] → 파트별 한 줄 ═══
   A.SCHED_URL = 'https://afhiseo.github.io/productscheduling/#view=schedule';
   // v15.29 메뉴별 주소: 메뉴를 옮기면 #view=… 로 주소를 바꾸고(기록은 쌓지 않음), 그 주소로 들어오면 그 메뉴를 연다
-  var VIEW_SLUG = { a13work: 'my', a13log: 'worklog', a13status: 'status', a13projects: 'projects', a13project: 'project', a13issues: 'issues', a13deploy: 'deploy', a13fb: 'feedback', schedule: 'schedule', team: 'team', history: 'history', releasenotes: 'release', overview: 'overview' };
-  A._bootAt = Date.now();
+  var VIEW_SLUG = { a13work: 'my', a13log: 'worklog', a13status: 'status', a13projects: 'projects', a13project: 'project', a13issues: 'issues', a13deploy: 'deploy', a13fb: 'feedback', schedule: 'schedule', team: 'team', history: 'history', releasenotes: 'release', overview: 'overview', home: 'home', projects: 'project-table', issues: 'issue-table', deploy: 'deploy-table' };
+  // 공유 링크(#issue=·#worklog-api 등)로 들어왔으면, 사용자가 화면을 처음 누르거나 키를 칠 때까지 주소를 덮지 않는다
+  A._userActed = false;
+  A._linkPending = /#(?:worklog=|worklog-api)/.test(location.hash || '');
+  ['pointerdown', 'keydown'].forEach(function(t) { document.addEventListener(t, function() { A._userActed = true; }, { capture: true, once: true }); });
   A.viewHash = function(page, arg) {
     var sl = VIEW_SLUG[page]; if (!sl) return '';
     if (page === 'a13project') return arg ? '#view=project&id=' + encodeURIComponent(arg) : '';
@@ -28283,16 +28303,16 @@ function renderNotifList() {
   A.setViewHash = function(page, arg) {
     var h = A.viewHash(page, arg); if (!h) return;
     // 처음 열 때 들어온 공유 링크(#issue= 등)를 처리하는 동안은 주소를 덮지 않는다
-    if (Date.now() - A._bootAt < 6000 && /#(project|issue|bundle|deploy|folder|issues|worklog)=/.test(location.hash || '')) return;
+    if ((A._linkPending || !A._userActed) && /#(?:(?:project|issue|bundle|deploy|folder|issues|worklog)=|worklog-api)/.test(location.hash || '')) return;
     if (location.hash === h) return;
     try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (e) {}
   };
   A.openViewFromHash = function() {
-    var m = /#view=([a-z]+)(?:&id=([^&]+))?/.exec(location.hash || ''); if (!m) return false;
+    var m = /#view=([a-z-]+)(?:&id=([^&]+))?/.exec(location.hash || ''); if (!m) return false;
     var page = null; Object.keys(VIEW_SLUG).some(function(k) { if (VIEW_SLUG[k] === m[1]) { page = k; return true; } return false; });
     if (!page) return false;
     if (page.indexOf('a13') === 0) {
-      if (page === 'a13project') { var pid = decodeURIComponent(m[2] || ''); if (!proj(pid)) return false; A.go(page, pid); } else A.go(page);
+      if (page === 'a13project') { var pid = ''; try { pid = decodeURIComponent(m[2] || ''); } catch (e) { return false; } if (!proj(pid)) return false; A.go(page, pid); } else A.go(page);
       return true;
     }
     var t = document.querySelector('.a13-navs .tab[data-tab="' + page + '"]') || document.querySelector('.tab[data-tab="' + page + '"]');
@@ -28303,6 +28323,7 @@ function renderNotifList() {
   window.addEventListener('hashchange', function() { if (/#view=/.test(location.hash)) A.openViewFromHash(); });
   (function() { var og = A.go; A.go = function(page, arg) { var r = og.apply(this, arguments); try { if (A.cur && A.cur.page === page) A.setViewHash(page, A.cur.arg); } catch (e) {} return r; }; })();
   document.addEventListener('click', function(e) {
+    if (!e.isTrusted && !A._userActed) return;
     var t = e.target && e.target.closest && e.target.closest('.tab[data-tab]'); if (!t) return;
     var k = t.getAttribute('data-tab'); setTimeout(function() { if (state.currentTab === k) A.setViewHash(k); }, 0);
   }, true);
@@ -29341,7 +29362,7 @@ function renderNotifList() {
     return true;
   };
   window.addEventListener('hashchange', function() { if (/#worklog=/.test(location.hash) && A.wlReady) A.wlOpenFromHash(); else if (/#issues=/.test(location.hash)) A.ifOpenFromHash(); });
-  setTimeout(function first() { if (!A.wlReady) { setTimeout(first, 1500); return; } A.wlAutoPull(true); if (/#worklog-api/.test(location.hash)) { A.go('a13log'); A.wlAutoSheet(); } else A.wlOpenFromHash(); }, 2500);
+  setTimeout(function first() { if (!A.wlReady) { setTimeout(first, 1500); return; } A.wlAutoPull(true); if (/#worklog-api/.test(location.hash)) { A.go('a13log'); A.wlAutoSheet(); } else A.wlOpenFromHash(); A._linkPending = false; if (A.cur && A.cur.page) A.setViewHash(A.cur.page, A.cur.arg); }, 2500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
 

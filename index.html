@@ -4813,6 +4813,7 @@
     .wl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
     .wl-grid > .wl-wide { grid-column: 1 / -1; }
     .wl-grid > .a13-card { margin: 0; }
+    .wl-grid > .wl-nudge { grid-column: 1 / -1; margin: 0; } /* v15.32: 휴가·반차 안내는 한 줄 전체. 없으면 「오늘 계획」이 옆 칸으로 밀림 */
     .wl-card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .wl-cnt { font-size: 12px; font-weight: 800; color: var(--af-accent); background: var(--af-accent-soft); padding: 1px 8px; border-radius: 999px; }
     .wl-sub { font-size: 12px; font-weight: 600; color: var(--af-body); }
@@ -6697,6 +6698,16 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.32</span>
+              <span class="rn-version-title">업무일지 휴가·반차 안내 위치</span>
+              <span class="rn-version-date">2026-12-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>휴가·반차인 날 업무일지에서 「오늘 계획」이 오른쪽으로 밀리던 문제를 고쳤습니다. 안내는 맨 위 한 줄로 나옵니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.31</span>
               <span class="rn-version-title">개선 의견 #15~#19</span>
@@ -23458,7 +23469,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.31';
+    var AF_BUILD = 'v15.32';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);

@@ -6143,7 +6143,7 @@
     @media (min-width: 1000px) { #a13issues .a13-li > .a13-tagbtn + .a13-avs { min-width: 70px; } }
     .a13-fmore { overflow: hidden; }
     .wl-pr .tt { min-width: 90px; }
-    .wl-card .a13-card-h h3 { flex: none; }
+    .wl-card .a13-card-h h3 { flex: 0 1 auto; max-width: 100%; }
     .wl-card .a13-card-h { flex-wrap: wrap; row-gap: 4px; }
     .a13-glg { white-space: nowrap; } .a13-glg .gi { display: inline-flex; align-items: center; gap: 6px; }
     @media (max-width: 1300px) and (min-width: 901px) {
@@ -6215,8 +6215,8 @@
       #a13log .a13-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
       #a13log .a13-seg button { padding-left: 7px; padding-right: 7px; }
       body.a13-hdr #adminControls > button > svg { display: none; }
-      body.a13-hdr #adminBadge { font-size: 0; }
-      body.a13-hdr #adminBadge::after { content: '관리'; font-size: 12px; }
+      body.a13-hdr #adminBadge { display: none !important; }
+      body.a13-hdr #adminControls > button::before { content: '관리'; }
       .a13-mt { padding: 12px; z-index: 10050; }
       .a13-mt .mt-in { padding: 18px 16px; }
       .a13-mt h2 { font-size: 20px; }
@@ -6798,6 +6798,17 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.34</span>
+              <span class="rn-version-title">안건 활동 시각, 휴대폰 관리 버튼</span>
+              <span class="rn-version-date">2026-12-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 상세 활동의 시각이 9시간 이르게 나오던 문제를 고쳤습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>휴대폰 관리자 버튼 글자가 두 번 나오던 문제와 주간 정리 제목이 카드 밖으로 나가던 문제를 고쳤습니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.33</span>
               <span class="rn-version-title">화면 깨짐 고침</span>
@@ -20904,6 +20915,7 @@ function renderDeployBundles() {
       return v.length > n ? v.slice(0, n) + '…' : v;
     }
     window._histVal = _histVal;
+    window._histTime = function(t) { var d = new Date(t || ''); if (isNaN(d)) return String(t || ''); var z = function(n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); };
     function renderHistory() {
       var container = document.getElementById('historyContent');
       if (!container) return;
@@ -23604,7 +23616,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.33';
+    var AF_BUILD = 'v15.34';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -24690,7 +24702,7 @@ function renderNotifList() {
           '<div class="track">' + bar + todayM + '</div>' +
           (cw ? '<button class="a13-avbtn' + (arr(p.assignments && p.assignments[ph]).length ? ' has' : '') + '" onclick="AF13.pickPhaseMembers(event,\'' + q(pid) + '\',\'' + ph + '\')">' + (arr(p.assignments && p.assignments[ph]).length ? avs(p.assignments[ph]) : '+ 담당') + '</button>' : avs(p.assignments && p.assignments[ph])) +
           '<div class="cnt">' + (cnt.length ? cnt.filter(function(t) { return t.status === 'done'; }).length + '/' + cnt.length : '') + '</div>' +
-          '<div class="a13-phdone">' + (p.phaseDone && p.phaseDone[ph] ? '<span class="ok" title="' + esc(String(p.phaseDone[ph]).slice(0, 16).replace('T', ' ')) + '">완료 ' + esc(fmtD(String(p.phaseDone[ph]).slice(0, 10))) + '</span>' : (cw && d.start && d.start <= wlToday() ? '<button type="button" class="a13-btn sm ghost" onclick="AF13.phaseDone(\'' + q(pid) + '\',\'' + ph + '\')" title="이 단계를 끝내고 다음 단계로 넘깁니다">완료·넘기기</button>' : '')) + '</div></div>';
+          '<div class="a13-phdone">' + (p.phaseDone && p.phaseDone[ph] ? '<span class="ok" title="' + esc(_histTime(p.phaseDone[ph])) + '">완료 ' + esc(fmtD(String(p.phaseDone[ph]).slice(0, 10))) + '</span>' : (cw && d.start && d.start <= wlToday() ? '<button type="button" class="a13-btn sm ghost" onclick="AF13.phaseDone(\'' + q(pid) + '\',\'' + ph + '\')" title="이 단계를 끝내고 다음 단계로 넘깁니다">완료·넘기기</button>' : '')) + '</div></div>';
       }).join('') + '</div></div>';
     h += A.decisionsH(p, cw);
     // 탭
@@ -24731,7 +24743,7 @@ function renderNotifList() {
         (cw ? '<div class="a13-card"><button class="a13-btn danger" onclick="AF13.deleteProject(\'' + q(pid) + '\')">이 안건 삭제</button></div>' : '') + '</div></div>';
     } else if (tab === 'log') {
       var hs = (state.history || []).filter(function(x) { return x.projectId === pid; }).slice(-60).reverse();
-      h += '<div class="a13-card"><div class="a13-list">' + (hs.length ? hs.map(function(x) { return '<div class="a13-li"><div class="m"><div class="t" style="font-weight:600">' + esc(x.field || x.action) + (x.newValue != null && x.newValue !== '' ? ' → ' + esc(_histVal(x.newValue, 60)) : '') + '</div><div class="s">' + esc(x.user || '') + ' · ' + esc(String(x.timestamp || '').replace('T', ' ').slice(0, 16)) + (x.oldValue ? ' · 이전: ' + esc(_histVal(x.oldValue, 40)) : '') + '</div></div></div>'; }).join('') : '<div class="a13-empty">기록이 없습니다</div>') + '</div></div>';
+      h += '<div class="a13-card"><div class="a13-list">' + (hs.length ? hs.map(function(x) { return '<div class="a13-li"><div class="m"><div class="t" style="font-weight:600">' + esc(x.field || x.action) + (x.newValue != null && x.newValue !== '' ? ' → ' + esc(_histVal(x.newValue, 60)) : '') + '</div><div class="s">' + esc(x.user || '') + ' · ' + esc(_histTime(x.timestamp)) + (x.oldValue ? ' · 이전: ' + esc(_histVal(x.oldValue, 40)) : '') + '</div></div></div>'; }).join('') : '<div class="a13-empty">기록이 없습니다</div>') + '</div></div>';
     }
     el.innerHTML = '<div class="a13">' + h + '</div>';
     wireSeg(el);
@@ -26758,15 +26770,15 @@ function renderNotifList() {
     var saved = b.regress && arr(b.regress.items).length, items = saved ? arr(b.regress.items) : A.regressTpl(b), cw = canW(), RG = A.regressStat(b);
     var L = { pass: '통과', fail: '실패', skip: '건너뜀' };
     return '<div class="np-f a13-rg"><span>회귀 체크 <em>' + (saved ? A.regressTxt(RG).replace('회귀 ', '') : '기본 항목 · 누르면 저장') + '</em></span><div class="rg-ver"><span class="a13-hint">확인한 빌드</span><input class="a13-input" list="a13VerList3" placeholder="예: v4.28.0" value="' + esc((b.regress && b.regress.ver) || '') + '"' + (cw ? '' : ' disabled') + ' onchange="AF13.setRegressVer(\'' + q(b.id) + '\',this.value)" style="width:140px"><datalist id="a13VerList3">' + A.recentVersions().map(function(v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist></div>' + items.map(function(x, k) {
-      return '<div class="rg-r' + (x.s ? ' ' + x.s : '') + '"><span class="t">' + esc(x.t) + (x.s && x.by ? '<small>' + esc(x.by) + ' · ' + esc(String(x.at || '').slice(5, 16).replace('T', ' ')) + '</small>' : '') + '</span>' + (cw ? ['pass', 'fail', 'skip'].map(function(s) { return '<button type="button" class="' + (x.s === s ? 'on ' + s : '') + '" onclick="AF13.setRegress(\'' + q(b.id) + '\',' + k + ',\'' + s + '\')">' + L[s] + '</button>'; }).join('') : '<span class="a13-hint">' + (L[x.s] || '-') + '</span>') + (x.s === 'fail' && cw ? '<button type="button" class="mk" onclick="AF13.regressIssue(\'' + q(b.id) + '\',' + k + ')">이슈 등록</button>' : '') + '</div>';
-    }).join('') + (cw ? '<input class="a13-input rg-add" placeholder="＋ 항목 추가 후 Enter" onkeydown="if(event.key===\'Enter\'&&!event.isComposing&&this.value.trim()){AF13.addRegress(\'' + q(b.id) + '\',this.value.trim());this.value=\'\'}">' : '') + (b.regress && b.regress.by ? '<div class="a13-hint">마지막 기록 ' + esc(b.regress.by) + ' · ' + esc(String(b.regress.at || '').slice(5, 16).replace('T', ' ')) + '</div>' : '') + '</div>';
+      return '<div class="rg-r' + (x.s ? ' ' + x.s : '') + '"><span class="t">' + esc(x.t) + (x.s && x.by ? '<small>' + esc(x.by) + ' · ' + esc(_histTime(x.at).slice(5)) + '</small>' : '') + '</span>' + (cw ? ['pass', 'fail', 'skip'].map(function(s) { return '<button type="button" class="' + (x.s === s ? 'on ' + s : '') + '" onclick="AF13.setRegress(\'' + q(b.id) + '\',' + k + ',\'' + s + '\')">' + L[s] + '</button>'; }).join('') : '<span class="a13-hint">' + (L[x.s] || '-') + '</span>') + (x.s === 'fail' && cw ? '<button type="button" class="mk" onclick="AF13.regressIssue(\'' + q(b.id) + '\',' + k + ')">이슈 등록</button>' : '') + '</div>';
+    }).join('') + (cw ? '<input class="a13-input rg-add" placeholder="＋ 항목 추가 후 Enter" onkeydown="if(event.key===\'Enter\'&&!event.isComposing&&this.value.trim()){AF13.addRegress(\'' + q(b.id) + '\',this.value.trim());this.value=\'\'}">' : '') + (b.regress && b.regress.by ? '<div class="a13-hint">마지막 기록 ' + esc(b.regress.by) + ' · ' + esc(_histTime(b.regress.at).slice(5)) + '</div>' : '') + '</div>';
   };
   A._regItems = function(b) { return (b.regress && arr(b.regress.items).length ? arr(b.regress.items) : A.regressTpl(b)).map(function(x) { var o = { t: x.t, s: x.s || '' }; if (x.by) o.by = x.by; if (x.at) o.at = x.at; return o; }); };
   A.setRegress = function(bid, k, s) { var b = bundle(bid); if (!b || !needW()) return; var it = A._regItems(b); if (!it[k]) return; var nm = (state.currentUser && state.currentUser.displayName) || ''; it[k].s = it[k].s === s ? '' : s; it[k].by = nm; it[k].at = iso(); A.setBundle(bid, { regress: { items: it, by: nm, at: iso(), ver: (b.regress && b.regress.ver) || '' } }); };
   A.setRegressVer = function(bid, v) { var b = bundle(bid); if (!b || !needW()) return; var it = A._regItems(b); A.setBundle(bid, { regress: { items: it, by: (b.regress && b.regress.by) || '', at: (b.regress && b.regress.at) || iso(), ver: String(v || '').trim() } }); };
   A.addRegress = function(bid, t) { var b = bundle(bid); if (!b || !needW()) return; var it = A._regItems(b); it.push({ t: t, s: '' }); A.setBundle(bid, { regress: { items: it, by: (state.currentUser && state.currentUser.displayName) || '', at: iso() } }); };
   A.regressIssue = function(bid, k) { var b = bundle(bid); if (!b) return; var it = A._regItems(b)[k]; if (!it) return; A.issueSheet({ severity: 'Major' }); setTimeout(function() { var t = document.querySelector('#a13IS .is-title'); if (t) { t.value = '[회귀] ' + it.t + ' — ' + (b.title || b.id); t.dispatchEvent(new Event('input', { bubbles: true })); } }, 80); };
-  A.incidentH = function(b) { var L = arr(b.incidents); if (!L.length) return ''; return '<div class="np-f a13-inc"><span>장애 기록 <em>' + L.length + '건</em></span>' + L.slice().reverse().map(function(x) { return '<div class="inc"><b>' + (x.kind === 'failed' ? '실패' : '롤백') + '</b> ' + esc(String(x.at || '').slice(5, 16).replace('T', ' ')) + ' · ' + esc(x.by || '') + (x.cause ? '<div><b class="k">원인</b>' + esc(x.cause) + '</div><div><b class="k">조치</b>' + esc(x.action || '-') + '</div>' + (x.ver ? '<div><b class="k">되돌린 버전</b>' + esc(x.ver) + '</div>' : '') : '<div>' + esc(x.reason || '(원인 미기록)') + '</div>') + '</div>'; }).join('') + '</div>'; };
+  A.incidentH = function(b) { var L = arr(b.incidents); if (!L.length) return ''; return '<div class="np-f a13-inc"><span>장애 기록 <em>' + L.length + '건</em></span>' + L.slice().reverse().map(function(x) { return '<div class="inc"><b>' + (x.kind === 'failed' ? '실패' : '롤백') + '</b> ' + esc(_histTime(x.at).slice(5)) + ' · ' + esc(x.by || '') + (x.cause ? '<div><b class="k">원인</b>' + esc(x.cause) + '</div><div><b class="k">조치</b>' + esc(x.action || '-') + '</div>' + (x.ver ? '<div><b class="k">되돌린 버전</b>' + esc(x.ver) + '</div>' : '') : '<div>' + esc(x.reason || '(원인 미기록)') + '</div>') + '</div>'; }).join('') + '</div>'; };
   A.bundleSheet = function(bid) {
     var b = bundle(bid); if (!b) return;
     var old = document.getElementById('a13BS'); if (old) old.remove();
@@ -29632,7 +29644,7 @@ function renderNotifList() {
     var loadKeys = function() {
       wlApi('/v1/keys').then(function(j) {
         var ks = arr(j.keys);
-        keysBox.innerHTML = ks.length ? '<ul class="wla-kl">' + ks.map(function(k) { return '<li><b>' + esc(k.label || '이름 없는 키') + '</b><span class="a13-hint">' + esc(String(k.created_at || '').slice(0, 10)) + ' 만듦 · ' + (k.last_used_at ? '마지막 사용 ' + esc(String(k.last_used_at).slice(0, 16).replace('T', ' ')) : '아직 안 씀') + '</span><button class="wl-link wla-rv" data-id="' + esc(k.id) + '">지우기</button></li>'; }).join('') + '</ul>' : '<p class="a13-hint">아직 만든 키가 없습니다.</p>';
+        keysBox.innerHTML = ks.length ? '<ul class="wla-kl">' + ks.map(function(k) { return '<li><b>' + esc(k.label || '이름 없는 키') + '</b><span class="a13-hint">' + esc(String(k.created_at || '').slice(0, 10)) + ' 만듦 · ' + (k.last_used_at ? '마지막 사용 ' + esc(_histTime(k.last_used_at)) : '아직 안 씀') + '</span><button class="wl-link wla-rv" data-id="' + esc(k.id) + '">지우기</button></li>'; }).join('') + '</ul>' : '<p class="a13-hint">아직 만든 키가 없습니다.</p>';
         keysBox.querySelectorAll('.wla-rv').forEach(function(b) { b.onclick = function() { if (!confirm('이 키를 지울까요? 이 키로 연결한 곳에서는 더 이상 보낼 수 없습니다.')) return; wlApi('/v1/keys/revoke', { id: b.dataset.id }).then(loadKeys, function(e) { toast(e.msg || '지우지 못했습니다', 'error'); }); }; });
       }, function(e) { keysBox.innerHTML = '<p class="ai-err">' + esc(e.msg || '불러오지 못했습니다') + '</p>'; });
     };

@@ -4314,7 +4314,8 @@
       .a13-prow, .a13-phead { grid-template-columns: 1fr 80px; }
       .a13-prow > :nth-child(n+3), .a13-phead > :nth-child(n+3) { display: none; }
       .a13-phr { grid-template-columns: 56px 1fr 1fr; }
-      .a13-phr > :nth-child(n+4) { display: none; }
+      .a13-phr > :nth-child(n+4):not(.a13-phdone) { display: none; }
+      .a13-phr > .a13-phdone { grid-column: 2 / -1; } .a13-phr > .a13-phdone:empty { display: none; }
       .a13-info { grid-template-columns: 1fr; }
       .a13-board { grid-template-columns: repeat(6, 78vw); scroll-snap-type: x mandatory; }
       .a13-col { scroll-snap-align: start; }
@@ -4957,6 +4958,7 @@
     .wl-start-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
     .wl-start-h b { font-size: 14px; color: var(--af-cta); }
     .wl-start label { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .wl-start label[hidden] { display: none; }
     .wl-start label:hover { background: var(--af-white); }
     .wl-start label input { width: 16px; height: 16px; accent-color: var(--af-accent); flex: none; }
     .wl-start .tt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -6860,6 +6862,31 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.40</span>
+              <span class="rn-version-title">두 번 등록·화면 오류 수정</span>
+              <span class="rn-version-date">2026-12-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>등록 버튼을 두 번 눌러도 이슈·안건·배포가 한 건만 만들어집니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>새 안건에서 직접 고친 단계 날짜가 배포일을 다시 바꿀 때 자동 날짜로 덮이지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 화면에서 바꾼 단계 날짜도 되돌릴 수 있고, 되돌리기가 그 뒤에 고친 날짜를 지우지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈 상세에서 댓글을 등록하고 바로 저장해도 고른 상태가 저장됩니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>팀원 관리에서 저장하지 않고 닫으면 추가하던 팀원이 명단에 남지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>오늘 시작하기에 추천이 12건보다 많으면 「더 보기」로 나머지를 볼 수 있습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>주간 정리의 다음 주 계획에 연결한 프로젝트가 모두 나옵니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>간트 막대의 왼쪽·오른쪽 끝을 끌면 시작일·종료일만 바뀝니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>막대를 옮긴 뒤 아래에 뜨는 되돌리기는 그 막대만 되돌립니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>스케줄에서 일정을 등록할 때 이미 정해 둔 담당자가 지워지지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈 상세: 쓰던 댓글의 첨부가 남고, 직군을 바꾸면 앞 직군의 자동 담당자가 빠집니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>예전 서비스 이름이 기능 태그로 저장되던 것을 고쳤습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이전 배포 화면에서 배포 완료를 눌러도 배포일이 저장되고, 오전 9시 전 배포가 전날로 보이지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>지난주 업무를 가져올 때 프로젝트 여러 개가 남고, 「프로젝트 없음」을 고르면 그대로 저장됩니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>휴대폰에서도 단계 「완료·넘기기」를 쓸 수 있습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈·알림 필터의 숫자와 분류가 맞게 표시됩니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.39</span>
               <span class="rn-version-title">되돌리기·입력 유지·배포 날짜 오류 수정</span>
@@ -10337,7 +10364,7 @@
       const overlay = document.createElement('div');
       overlay.className = 'modal-overlay show';
       overlay.id = 'memberMgmtOverlay';
-      overlay.onclick = function(e) { if (e.target === overlay) { overlay.remove(); _unlockBodyScroll(); } };
+      overlay.onclick = function(e) { if (e.target === overlay) _afMemberClose(); };
       _lockBodyScroll();
       const modal = document.createElement('div');
       modal.className = 'modal';
@@ -10402,7 +10429,7 @@
           '<div style="margin-top:16px;display:flex;gap:8px;">' +
             '<button onclick="addNewMember()" class="btn" style="font-size:13px;">+ 팀원 추가</button>' +
             '<button onclick="saveMemberChanges()" class="btn" style="font-size:13px;background:var(--c-10b981);">저장</button>' +
-            '<button onclick="document.getElementById(\'memberMgmtOverlay\').remove(); _unlockBodyScroll();" class="btn btn-secondary" style="font-size:13px;">닫기</button>' +
+            '<button onclick="_afMemberClose()" class="btn btn-secondary" style="font-size:13px;">닫기</button>' +
           '</div>';
       }
       renderMemberList();
@@ -10415,6 +10442,15 @@
       overlay.appendChild(modal);
       document.body.appendChild(overlay);
     }
+    var _afNewM = {};
+    function _afMemberClose() {
+      var o = document.getElementById('memberMgmtOverlay'); if (o) { o.remove(); _unlockBodyScroll(); }
+      window._afMemberKept = null;
+      if (!Object.keys(_afNewM).length) return;
+      for (var i = TEAM.length - 1; i >= 0; i--) if (_afNewM[TEAM[i].id]) TEAM.splice(i, 1);
+      _afNewM = {}; localStorage.setItem('af_team', JSON.stringify(TEAM)); renderAll();
+    }
+    window._afMemberClose = _afMemberClose;
     function _afMemberKeep() {
       var o = {};
       document.querySelectorAll('#memberMgmtOverlay [data-member-field]').forEach(function(inp) {
@@ -10578,7 +10614,7 @@
     }
 
     function addNewMember() {
-      const newId = 'member_' + Date.now();
+      const newId = 'member_' + Date.now(); _afNewM[newId] = 1;
       TEAM.push({ id: newId, name: '새 팀원', role: '역할', color: '#767676', email: '', permission: 'read' });
       openMemberManagement();
     }
@@ -10626,6 +10662,7 @@
           _afAllowedEmailTx('add', m.email.toLowerCase());
         }
       });
+      _afNewM = {};
       localStorage.setItem('af_team', JSON.stringify(TEAM));
       if (_fb.db) {
         // 팀원 노드별로만 갱신 (전체 덮어쓰기 금지 — 그 사이 다른 관리자가 지운 팀원을 되살리지 않음)
@@ -11430,7 +11467,7 @@
         _afProjectPatch(target, from, patch, '', p.id);
         Object.keys(patch).forEach(function(path) {
           var mine = _afMyWrites['projects/' + p.id + '/' + path];
-          if (mine !== undefined && mine === _afJ(_afGetPath(p, path))) { _afSetPath(p, path, patch[path]); applied++; }
+          if (mine !== undefined && mine === _afJ(_afGetPath(p, path)) && _afJ(_afGetPath(p, path)) === _afJ(_afGetPath(from, path))) { _afSetPath(p, path, patch[path]); applied++; }
           else skipped++;
         });
       });
@@ -13062,6 +13099,7 @@ function _persistIssueFilters() {
       var bundleFilter = document.getElementById('issueBundleFilter') ? document.getElementById('issueBundleFilter').value : '';
       var projectFilter = document.getElementById('issueProjectFilter') ? document.getElementById('issueProjectFilter').value : '';
 
+      _updateFilterBadge();
       // 활성 필터 칩 표시
       var activeFiltersBar = document.getElementById('activeFiltersBar');
       if (activeFiltersBar) {
@@ -13076,7 +13114,7 @@ function _persistIssueFilters() {
         }
         if (severityFilter) activeFilters.push({ label: '심각도: ' + severityFilter, key: 'issueSeverityFilter' });
         if (defectTypeFilter) activeFilters.push({ label: '결함: ' + defectTypeFilter, key: 'issueDefectTypeFilter' });
-        if (priorityFilter) activeFilters.push({ label: 'P' + priorityFilter, key: 'issuePriorityFilter' });
+        if (priorityFilter) activeFilters.push({ label: '우선순위: ' + ((document.getElementById('issuePriorityFilter').selectedOptions[0] || {}).textContent || priorityFilter), key: 'issuePriorityFilter' });
         if (searchText) activeFilters.push({ label: '검색: ' + searchText, key: 'issueSearchInput', isSearch: true });
         if (bundleFilter) activeFilters.push({ label: bundleFilter === 'in-bundle' ? '배포 포함' : '배포 미포함', key: 'issueBundleFilter' });
         if (_issueViewMode === 'my-issues') activeFilters.push({ label: '👤 내 이슈', key: null });
@@ -14300,14 +14338,15 @@ function _persistIssueFilters() {
           window._issueDirty = false;
         }
       } catch(e) {}
+      if (window._afRest) { if (_currentIssueId === issueId) try { window._afRest(); } catch (e) {} window._afRest = null; }
       var _keep = null;
       try {
         if (_currentIssueId === issueId && window._issueDirty && document.getElementById('issueDetailPanel').classList.contains('open')) {
           _keep = { v: {}, mc: {} };
           document.querySelectorAll('#issueDetailBody [id^="issueDetail_"]').forEach(function(el) { if (el.id !== 'issueDetail_status' && 'value' in el) _keep.v[el.id] = el.value; });
           ['detail_serviceTypes', 'detail_projectIds', 'detail_assignees', 'detail_platforms', 'detail_relatedIssues'].forEach(function(f) { _keep.mc[f] = _getMcValues(f); });
-          var _stE = document.getElementById('issueDetail_status'), _stO = window._afIssueOrig && window._afIssueOrig.id === issueId ? window._afIssueOrig.status || '' : null;
-          if (_stE && _stO !== null && (iss.status || '') === _stO && _stE.value !== _stO) _keep.v.issueDetail_status = _stE.value; // 상태 버튼으로 이미 바뀐 때는 새 상태를 따름
+          var _stE = document.getElementById('issueDetail_status'); // 화면을 그린 뒤 직접 고른 상태만 유지. 상태 버튼으로 바뀐 때는 새 상태를 따름
+          if (_stE && _stE.value !== _stE.dataset.base && (iss.status || '') === _stE.dataset.base) _keep.v.issueDetail_status = _stE.value;
         }
       } catch(e) { _keep = null; }
       if (!_keep || !window._afIssueOrig || window._afIssueOrig.id !== issueId) window._afIssueOrig = JSON.parse(JSON.stringify(iss));
@@ -14514,7 +14553,7 @@ function _persistIssueFilters() {
         opt.textContent = o.l;
         statusSelect.appendChild(opt);
       });
-      statusSelect.value = iss.status || '';
+      statusSelect.value = iss.status || ''; statusSelect.dataset.base = iss.status || '';
       statusGroup.appendChild(statusSelect);
       metaGrid2.appendChild(statusGroup);
       panel.appendChild(metaGrid2);
@@ -14665,10 +14704,10 @@ function _persistIssueFilters() {
         se.value = val || ''; g.appendChild(se); return g;
       };
       var jobGroup = _mkSel('issueDetail_jobPart', '직군', [{ v: '', l: '미정' }].concat(AF13.PARTS.map(function(x) { return { v: x, l: x }; })), iss.jobPart || '');
-      var _jobAuto = [];
+      var _jobAuto = _keep && window._afJobAuto && window._afJobAuto.id === issueId ? window._afJobAuto.list : []; window._afJobAuto = { id: issueId, list: _jobAuto };
       jobGroup.querySelector('select').addEventListener('change', function() {
         var r = AF13.partAssign(_getMcValues('detail_assignees'), _jobAuto, this.value);
-        _jobAuto = r.auto; _setMcValues('detail_assignees', r.list); window._issueDirty = true;
+        _jobAuto = r.auto; window._afJobAuto = { id: issueId, list: _jobAuto }; _setMcValues('detail_assignees', r.list); window._issueDirty = true;
       });
       metaGridJ.appendChild(jobGroup);
       metaGridJ.appendChild(_mkSel('issueDetail_verifier', '검증 담당', [{ v: '', l: '선택...' }].concat(TEAM.map(function(m) { return { v: m.id, l: m.name }; })), iss.verifier || ''));
@@ -14973,7 +15012,8 @@ function _persistIssueFilters() {
       panel.appendChild(attGroup);
 
       // _commentAttachments는 외부 스코프(전역)에서 관리 — 이슈 패널 열릴 때마다 초기화
-      _commentAttachments = [];
+      _commentAttachments = _cmtAtt[issueId] || (_cmtAtt[issueId] = []); // 쓰던 댓글의 첨부도 글처럼 이슈별로 남김
+      if (_commentAttachments.length) setTimeout(function() { if (_currentIssueId === issueId) _renderCommentAttachPreview(issueId); }, 0);
 
       // Comments section
       var commGroup = document.createElement('div');
@@ -15237,7 +15277,7 @@ function _persistIssueFilters() {
         var submitBtn = document.createElement('button');
         submitBtn.className = 'comment-submit-btn';
         submitBtn.textContent = '등록';
-        submitBtn.disabled = true;
+        submitBtn.disabled = !canWrite || !input.value.length;
         submitBtn.title = canWrite ? 'Enter로도 전송할 수 있습니다' : '쓰기 권한이 없습니다';
         submitBtn.onclick = function() { if (!submitBtn.disabled) addIssueComment(issueId); };
 
@@ -15263,7 +15303,7 @@ function _persistIssueFilters() {
             }
             _uploadMediaWithProgress(file, function(att) {
               if (!att) return;
-              _commentAttachments.push(att);
+              (_cmtAtt[issId] = _cmtAtt[issId] || []).push(att);
               _renderCommentAttachPreview(issId);
             });
             return;
@@ -15273,7 +15313,7 @@ function _persistIssueFilters() {
             reader.onload = function(ev) {
               _compressCommentImage(ev.target.result, function(compressed, info) {
                 var att = { type: 'image', data: compressed, name: file.name, size: file.size, id: 'att_' + Date.now() + '_' + Math.random().toString(36).substr(2,4) };
-                _commentAttachments.push(att);
+                (_cmtAtt[issId] = _cmtAtt[issId] || []).push(att);
                 _renderCommentAttachPreview(issId);
                 if (info) _showToast('이미지 압축: ' + info, 1800, 'success');
               });
@@ -15288,7 +15328,7 @@ function _persistIssueFilters() {
             _showToast('동영상 처리 중...', 1200);
             _compressCommentVideo(file, function(result) {
               var att = { type: 'video', data: result.data, name: file.name, size: result.size, id: 'att_' + Date.now() };
-              _commentAttachments.push(att);
+              (_cmtAtt[issId] = _cmtAtt[issId] || []).push(att);
               _renderCommentAttachPreview(issId);
               if (result.info) _showToast(result.info, 2000, 'success');
             });
@@ -15385,11 +15425,13 @@ function _persistIssueFilters() {
         });
       }, 0);
 
-      if (_keep) setTimeout(function() {
+      if (_keep) window._afRest = function() {
+        if (!_keep || _currentIssueId !== issueId) return;
         Object.keys(_keep.v).forEach(function(id) { var el = document.getElementById(id); if (el) el.value = _keep.v[id]; });
         Object.keys(_keep.mc).forEach(function(f) { _setMcValues(f, _keep.mc[f]); });
-        window._issueDirty = true; _resoShow();
-      }, 30);
+        window._issueDirty = true; _resoShow(); _keep = null; window._afRest = null;
+      };
+      if (_keep) setTimeout(window._afRest, 30);
       var _idb = document.getElementById('issueDetailBody');
       if (_idb && !_idb._dirtyBound) {
         _idb._dirtyBound = true;
@@ -15429,6 +15471,7 @@ function _persistIssueFilters() {
     function saveIssue() {
       if (!_hasWritePermission()) { _checkWritePermission(); return; }
       if (!_currentIssueId) return;
+      if (window._afRest) { var _dz = window._issueDirty; window._afRest(); window._issueDirty = _dz; }
 
       var iss = _issues.find(function(i) { return i.id === _currentIssueId; });
       if (!iss) { _showToast('다른 사용자가 삭제한 이슈입니다. 저장하지 않았습니다.', 3500, 'error'); return; }
@@ -15639,7 +15682,7 @@ function _persistIssueFilters() {
 
     function _renderCommentAttachPreview(issueId) {
       var preview = document.getElementById('commentAttachPreview');
-      if (!preview) return;
+      if (!preview || issueId !== _currentIssueId) return;
       preview.innerHTML = '';
       _commentAttachments.forEach(function(att, idx) {
         var thumb = document.createElement('div');
@@ -15677,6 +15720,7 @@ function _persistIssueFilters() {
       });
     }
 
+    var _cmtAtt = {};
     var _cmtDraft = {}; // 이슈별로 쓰던 댓글(창을 닫거나 저장해도 남김)
     function addIssueComment(issueId) {
       var iss = _issues.find(function(i) { return i.id === issueId; });
@@ -15713,7 +15757,7 @@ function _persistIssueFilters() {
 
       var _refocus = document.activeElement && document.activeElement.id === 'newCommentText';
       document.getElementById('newCommentText').value = ''; delete _cmtDraft[issueId];
-      _commentAttachments = [];
+      _commentAttachments = _cmtAtt[issueId] = [];
       var cprev = document.getElementById('commentAttachPreview');
       if (cprev) cprev.innerHTML = '';
       var charCountEl = document.getElementById('commentCharCount');
@@ -16983,8 +17027,9 @@ function renderDeployBundles() {
         btn.onclick = function() {
           if (!_hasWritePermission()) { _checkWritePermission(); return; }
           bundle.status = t.next;
+          var _dAt = t.next === 'deployed' && !bundle.deployedAt ? new Date().toISOString() : ''; if (_dAt) bundle.deployedAt = _dAt;
           _saveDeployBundlesToLocal();
-          if (_fb.db) { var o={}; o['deployBundles/'+bundle.id+'/status']=t.next; dbRef().update(o); }
+          if (_fb.db) { var o={}; o['deployBundles/'+bundle.id+'/status']=t.next; if (_dAt) o['deployBundles/'+bundle.id+'/deployedAt']=_dAt; dbRef().update(o); }
           renderDeployBundles();
           openDeployBundleDetail(bundle.id);
           _showToast('배포 상태가 "'+statusMap[t.next]+'"으로 변경되었습니다');
@@ -18544,7 +18589,7 @@ function renderDeployBundles() {
               }
 
               bar.onmousedown = (e) => { e.preventDefault(); startDrag(e, project.id, phase); };
-              bar.ontouchstart = (e) => { startDrag(e, project.id, phase); }; if (_hasWritePermission()) bar.style.touchAction = 'pan-y';
+              bar.ontouchstart = (e) => { startDrag(e, project.id, phase); }; if (_hasWritePermission()) { bar.style.touchAction = 'pan-y'; bar.onmousemove = _afEdgeCur; }
               row.appendChild(bar);
             }
           });
@@ -18896,7 +18941,7 @@ function renderDeployBundles() {
                 bar.style.boxShadow = '0 0 4px rgba(239,68,68,0.3)';
               }
               bar.onmousedown = (e) => { e.preventDefault(); startDrag(e, item.project.id, item.phase); };
-              bar.ontouchstart = (e) => { startDrag(e, item.project.id, item.phase); }; if (_hasWritePermission()) bar.style.touchAction = 'pan-y';
+              bar.ontouchstart = (e) => { startDrag(e, item.project.id, item.phase); }; if (_hasWritePermission()) { bar.style.touchAction = 'pan-y'; bar.onmousemove = _afEdgeCur; }
             }
             row.appendChild(bar);
           });
@@ -18968,6 +19013,15 @@ function renderDeployBundles() {
       _showToast(r.skipped ? '되돌리기 완료 — 그 뒤에 바뀐 ' + r.skipped + '곳은 유지했습니다' : '되돌리기 완료');
     }
 
+    // 아래 안내의 되돌리기: 그 뒤에 다른 작업을 했어도 안내에 적힌 작업만 되돌림
+    function _afUndoOne(u) {
+      var i = undoStack.indexOf(u); if (i === -1) return;
+      if (i === undoStack.length - 1) { undo(); return; }
+      if (!_checkWritePermission()) return;
+      undoStack.splice(i, 1);
+      var r = _afSafeRestore(u.b, u.a); saveProjects(); rerenderCurrentTab();
+      _showToast(r.skipped ? '그 뒤에 바뀐 ' + r.skipped + '곳은 유지했습니다' : '되돌리기 완료');
+    }
     function redo() {
       if (redoStack.length === 0) return;
       if (!_checkWritePermission()) return;
@@ -19069,11 +19123,13 @@ function renderDeployBundles() {
       t.className = warn ? 'warn' : '';
       t.innerHTML = '<span></span><button type="button">되돌리기</button>';
       t.firstChild.textContent = msg;
-      t.querySelector('button').onclick = function() { t.classList.remove('in'); try { undo(); } catch (e) {} };
+      var u = undoStack[undoStack.length - 1];
+      t.querySelector('button').onclick = function() { t.classList.remove('in'); try { _afUndoOne(u); } catch (e) {} };
       void t.offsetWidth; t.classList.add('in');
       if (t._tm) clearTimeout(t._tm);
       t._tm = setTimeout(function() { t.classList.remove('in'); }, 7000);
     }
+    function _afEdgeCur(e) { var r = this.getBoundingClientRect(), z = Math.min(8, r.width / 4); this.style.cursor = r.width >= 24 && (e.clientX - r.left <= z || r.right - e.clientX <= z) ? 'ew-resize' : ''; }
     function startDrag(e, projectId, phase) {
       if (!_hasWritePermission()) return;
       const bar = e.target.closest('.gantt-bar');
@@ -19085,6 +19141,8 @@ function renderDeployBundles() {
       let isDragging = false;
       const DRAG_THRESHOLD = isTouch ? 10 : 5;
 
+      const _br = bar.getBoundingClientRect(), _ez = Math.min(isTouch ? 14 : 8, _br.width / 4);
+      const edge = _br.width < 24 ? '' : startX - _br.left <= _ez ? 'l' : _br.right - startX <= _ez ? 'r' : '';
       const project = state.projects.find(p => p.id === projectId);
       if (!project) return;
       const phaseData = project.phases[phase];
@@ -19113,14 +19171,15 @@ function renderDeployBundles() {
         if (isTouch) ev.preventDefault();
 
         const deltaDays = Math.round(delta / (DAY_WIDTH * state.zoom));
-        if (deltaDays === 0 && phaseData.start === origStart) return;
+        if (deltaDays === 0 && phaseData.start === origStart && phaseData.end === origEnd) return;
 
         const oldStart = parseLocalDate(origStart);
         const oldEnd = parseLocalDate(origEnd);
         const newStart = new Date(oldStart);
         const newEnd = new Date(oldEnd);
-        newStart.setDate(newStart.getDate() + deltaDays);
-        newEnd.setDate(newEnd.getDate() + deltaDays);
+        if (edge !== 'r') newStart.setDate(newStart.getDate() + deltaDays);
+        if (edge !== 'l') newEnd.setDate(newEnd.getDate() + deltaDays);
+        if (newStart > newEnd) { if (edge === 'l') newStart.setTime(newEnd.getTime()); else newEnd.setTime(newStart.getTime()); }
         phaseData.start = formatDate(newStart);
         phaseData.end = formatDate(newEnd);
 
@@ -19128,7 +19187,7 @@ function renderDeployBundles() {
         var _dep = /^\d{4}-\d{2}-\d{2}$/.test(project.deployDate || '') ? project.deployDate : '';
         dragLabel.style.whiteSpace = 'pre';
         dragLabel.classList.toggle('warn', !!(_dep && phaseData.end > _dep));
-        dragLabel.textContent = (deltaDays > 0 ? '+' : '') + deltaDays + '일 · ' + _afMD(phaseData.start) + ' ~ ' + _afMD(phaseData.end) + '\n원래 ' + _afMD(origStart) + ' ~ ' + _afMD(origEnd) + (_dep && phaseData.end > _dep ? '\n배포 목표 ' + _afMD(_dep) + '보다 늦습니다' : '');
+        dragLabel.textContent = (edge === 'l' ? '시작일 ' : edge === 'r' ? '종료일 ' : '') + (deltaDays > 0 ? '+' : '') + deltaDays + '일 · ' + _afMD(phaseData.start) + ' ~ ' + _afMD(phaseData.end) + '\n원래 ' + _afMD(origStart) + ' ~ ' + _afMD(origEnd) + (_dep && phaseData.end > _dep ? '\n배포 목표 ' + _afMD(_dep) + '보다 늦습니다' : '');
         dragLabel.style.display = 'block';
         dragLabel.style.left = Math.max(8, Math.min(clientX + 12, window.innerWidth - dragLabel.offsetWidth - 8)) + 'px';
         dragLabel.style.top = Math.max(8, Math.min(clientY - 28, window.innerHeight - dragLabel.offsetHeight - 8)) + 'px';
@@ -19152,10 +19211,10 @@ function renderDeployBundles() {
           redoStack.length = 0;
           saveProjects();
           try {
-            var _n = Math.round((parseLocalDate(phaseData.start) - parseLocalDate(origStart)) / 864e5);
+            var _n = edge === 'r' ? Math.round((parseLocalDate(phaseData.end) - parseLocalDate(origEnd)) / 864e5) : Math.round((parseLocalDate(phaseData.start) - parseLocalDate(origStart)) / 864e5);
             var _dep2 = /^\d{4}-\d{2}-\d{2}$/.test(project.deployDate || '') ? project.deployDate : '';
             var _late = _dep2 && phaseData.end > _dep2 && !(origEnd > _dep2);
-            if (_n) _afUndoToast(project.id + ' ' + (PHASE_LABELS[phase] || phase) + ' ' + (_n > 0 ? '+' : '') + _n + '일 · ' + _afMD(phaseData.start) + ' ~ ' + _afMD(phaseData.end) + (_late ? ' · 배포 목표 ' + _afMD(_dep2) + '보다 늦어졌습니다' : ''), _late);
+            if (_n) _afUndoToast(project.id + ' ' + (PHASE_LABELS[phase] || phase) + (edge === 'l' ? ' 시작일 ' : edge === 'r' ? ' 종료일 ' : ' ') + (_n > 0 ? '+' : '') + _n + '일 · ' + _afMD(phaseData.start) + ' ~ ' + _afMD(phaseData.end) + (_late ? ' · 배포 목표 ' + _afMD(_dep2) + '보다 늦어졌습니다' : ''), _late);
           } catch (e2) {}
         } else {
           openEditModal(projectId, phase);
@@ -20668,6 +20727,8 @@ function renderDeployBundles() {
           btn.onmouseout = function() { if (_inlineState.phase !== ph) { this.style.background = 'white'; this.style.color = '#1A1A1A'; } };
           btn.onclick = function() {
             _inlineState.phase = ph;
+            var ex = (project.assignments && project.assignments[ph]) || [], cbs = [].slice.call(document.querySelectorAll('.inline-assignee-cb'));
+            cbs.forEach(function(c) { if (c.dataset.auto) { c.checked = false; delete c.dataset.auto; } if (!c.checked && ex.indexOf(c.value) !== -1) { c.checked = true; c.dataset.auto = '1'; } });
             btnContainer.querySelectorAll('button').forEach(b => { b.style.background = 'white'; b.style.color = '#1A1A1A'; });
             this.style.background = PHASE_COLORS[ph];
             this.style.color = 'white';
@@ -22648,6 +22709,7 @@ function renderDeployBundles() {
       } catch(e) {}
     }
 
+    function _afNotifRead() { if (!_notifications.some(function(n) { return !n.read; })) return; _notifications.forEach(function(n) { n.read = true; }); localStorage.setItem('af_notifications', JSON.stringify(_notifications)); _updateNotifBadge(); }
     function toggleNotifPanel() {
       var panel = document.getElementById('notifPanel');
       if (!panel) return;
@@ -22655,12 +22717,8 @@ function renderDeployBundles() {
       panel.style.display = isOpen ? 'none' : 'flex';
       if (!isOpen) {
         renderNotifList();
-        setTimeout(function() {
-          _notifications.forEach(function(n) { n.read = true; });
-          localStorage.setItem('af_notifications', JSON.stringify(_notifications));
-          _updateNotifBadge();
-        }, 1000);
-      }
+        setTimeout(function() { if (_notifFilter !== 'unread') _afNotifRead(); }, 1000);
+      } else _afNotifRead();
     }
 
         // ===== CYCLE 11: 알림 필터 =====
@@ -22682,8 +22740,9 @@ function renderNotifList() {
         return;
       }
       var filteredNotifs = _notifications.filter(function(n) {
-        if (_notifFilter === 'issue') return n.issueId || (n.msg && n.msg.includes('이슈'));
-        if (_notifFilter === 'deploy') return n.msg && (n.msg.includes('배포') || n.msg.includes('번들'));
+        var _hd = String(n.msg || '').split(':')[0], _hI = _hd.includes('이슈'), _hB = /배포|번들/.test(_hd); if (!_hI && !_hB) { _hd = String(n.msg || ''); _hI = _hd.includes('이슈'); _hB = /배포|번들/.test(_hd); }
+        if (_notifFilter === 'issue') return n.issueId || _hI;
+        if (_notifFilter === 'deploy') return !n.issueId && _hB;
         if (_notifFilter === 'unread') return !n.read;
         return true;
       });
@@ -23051,7 +23110,7 @@ function renderNotifList() {
           var _gsOv = document.getElementById('globalSearchOverlay');
           if (_gsOv && _gsOv.style.display !== 'none') { closeGlobalSearch(); return; }
           var _dyn = ['appInstallOverlay', 'serviceTypeMgmtOverlay', 'mediaSettingsOverlay', 'memberMgmtOverlay'];
-          for (var _di = 0; _di < _dyn.length; _di++) { var _o = document.getElementById(_dyn[_di]); if (_o) { if (_dyn[_di] === 'appInstallOverlay') closeAppInstall(); else { _o.remove(); _unlockBodyScroll(); } return; } }
+          for (var _di = 0; _di < _dyn.length; _di++) { var _o = document.getElementById(_dyn[_di]); if (_o) { if (_dyn[_di] === 'appInstallOverlay') closeAppInstall(); else if (_dyn[_di] === 'memberMgmtOverlay') _afMemberClose(); else { _o.remove(); _unlockBodyScroll(); } return; } }
           var _isp = document.getElementById('issueSchedulePopup'); if (_isp) { _isp.remove(); return; }
           var _itb = document.getElementById('issueToBundleOverlay'); if (_itb && _itb.style.display === 'flex') { closeIssueToBundleModal(); return; }
           var _ism = document.getElementById('issueSchedModalOverlay'); if (_ism && _ism.classList.contains('open') && typeof closeIssueScheduleModal === 'function') { closeIssueScheduleModal(); return; }
@@ -23909,7 +23968,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.39';
+    var AF_BUILD = 'v15.40';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -24561,7 +24620,7 @@ function renderNotifList() {
   A.decT = function(x) { return x.text + (x.kind === 'q' && x.answer ? ' → ' + x.answer : ''); };
   A.openQs = function(p) { return arr(p && p.decisions).filter(function(x) { return x.kind === 'q' && !x.done; }); };
   A.setPhase = function(pid, ph, which, val) {
-    if (!needW()) return;
+    if (!needW()) return; try { pushUndo(); } catch (e) {}
     var p = proj(pid); if (!p) return;
     if (!p.phases) p.phases = {};
     if (!p.phases[ph]) p.phases[ph] = { start: '', end: '' };
@@ -24716,7 +24775,7 @@ function renderNotifList() {
     var dn = liveBundles().filter(function(b) { return b.status === 'deployed'; }).sort(function(a, b) { return String(b.deployedAt || b.targetDate || '').localeCompare(String(a.deployedAt || a.targetDate || '')); }).slice(0, 15);
     var pop = openPop(ev, '<div style="font-size:12px;font-weight:800;padding:6px 10px">어느 배포에 담을까요?</div>' +
       bs.map(function(b) { return '<button class="it pick" data-id="' + esc(b.id) + '">' + esc(b.title) + '<small>' + (fmtD(b.targetDate) || '날짜 미정') + '</small></button>'; }).join('') +
-      (dn.length ? '<div style="font-size:11px;font-weight:700;color:var(--af-sub);padding:8px 10px 4px">배포완료 (지난 배포에 추가)</div><div style="max-height:220px;overflow:auto">' + dn.map(function(b) { return '<button class="it pick done" data-id="' + esc(b.id) + '">' + esc(b.title) + '<small>' + (fmtD(b.deployedAt || b.targetDate) || '') + '</small></button>'; }).join('') + '</div>' : '') +
+      (dn.length ? '<div style="font-size:11px;font-weight:700;color:var(--af-sub);padding:8px 10px 4px">배포완료 (지난 배포에 추가)</div><div style="max-height:220px;overflow:auto">' + dn.map(function(b) { return '<button class="it pick done" data-id="' + esc(b.id) + '">' + esc(b.title) + '<small>' + (fmtD(bDay(b)) || '') + '</small></button>'; }).join('') + '</div>' : '') +
       '<button class="it new" style="color:var(--af-accent)">＋ 새 배포 만들어 담기</button>');
     pop.querySelectorAll('.pick').forEach(function(x) { x.onclick = function() { if (x.classList.contains('done') && !confirm('이미 배포완료된 배포에 ' + items.length + '건을 추가할까요?')) return; closePop(); items.forEach(function(it) { A.addToBundle(x.dataset.id, it.kind, it.val, true); }); toast(items.length + '건을 배포에 담았습니다'); A.sel = {}; A.render(true); }; });
     pop.querySelector('.new').onclick = function() {
@@ -24810,7 +24869,7 @@ function renderNotifList() {
       '<div class="m">' + (opts.edit && cw ? '<textarea class="a13-tinput" rows="1" aria-label="할 일 이름" oninput="AF13.oneLine(this)" onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();this.blur()}" onblur="AF13.renameTask(\'' + q(p.id) + '\',\'' + q(t.id) + '\',this)">' + esc(t.title) + '</textarea>' : '<div class="t" onclick="AF13.go(\'a13project\',\'' + q(p.id) + '\')">' + esc(t.title) + '</div>') +
       '<div class="s">' + (opts.proj ? '<span class="a13-pid">' + esc(p.id) + '</span>' + esc(p.name) : '') + (t.phase && opts.proj ? '<span class="a13-chip" style="color:' + phc(t.phase) + '">' + PHL[t.phase] + '</span>' : '') + (ic ? '<span class="a13-chip rel">이슈 ' + ic + '</span>' : '') + relChip(b) + '</div></div>' +
       (cw ? '<button class="a13-avbtn' + (arr(t.assignees).length ? ' has' : '') + '" onclick="AF13.pickTaskMembers(event,\'' + q(p.id) + '\',\'' + q(t.id) + '\')">' + (arr(t.assignees).length ? avs(t.assignees) : '+ 담당') + '</button>' : avs(t.assignees)) +
-      (cw ? '<button class="a13-datebtn' + (t.end ? '' : ' empty') + '" onclick="AF13.pickTaskDate(event,\'' + q(p.id) + '\',\'' + q(t.id) + '\')">' + (t.end ? (t.start ? fmtD(t.start) + '~' : '') + fmtD(t.end) : '기간') + '</button>' : '<span class="a13-chip">' + (fmtD(t.end) || '-') + '</span>') +
+      (cw ? '<button class="a13-datebtn' + (t.end || t.start ? '' : ' empty') + '" onclick="AF13.pickTaskDate(event,\'' + q(p.id) + '\',\'' + q(t.id) + '\')">' + (t.end ? (t.start ? fmtD(t.start) + '~' : '') + fmtD(t.end) : t.start ? fmtD(t.start) + '~' : '기간') + '</button>' : '<span class="a13-chip">' + (fmtD(t.end) || '-') + '</span>') +
       ddH(t.end, done) + taskStatusBtn(p.id, t) +
       (cw && opts.menu ? '<button class="menu" onclick="AF13.taskMenu(event,\'' + q(p.id) + '\',\'' + q(t.id) + '\')" aria-label="더보기">⋯</button>' : '') +
       '</div>';
@@ -25349,7 +25408,7 @@ function renderNotifList() {
     var sig = function(label, n, unit) { return '<div class="' + (n ? 'bad' : 'ok') + '"><b>' + (n ? n + unit : '✓') + '</b>' + label + '</div>'; };
     var st = { planning: ['준비중', '#f59e0b'], ready: ['배포준비', '#3b82f6'], deployed: ['배포완료', '#10b981'], failed: ['실패', '#EE0005'], rolledback: ['롤백', '#FF4C14'], cancelled: ['취소', '#919191'] }[b.status] || [b.status, '#919191'];
     var h = '<div class="a13-bundle" ondragover="event.preventDefault();this.classList.add(\'drop\')" ondragleave="this.classList.remove(\'drop\')" ondrop="AF13.dropToBundle(event,\'' + q(b.id) + '\')">' +
-      '<div class="a13-row" style="justify-content:space-between"><div><h3>' + esc(b.title) + '</h3><div class="a13-hint" style="margin-top:2px">' + esc(b.id) + ' · ' + (closedB ? (b.deployedAt ? '배포 ' + fmtD(b.deployedAt) : (fmtD(b.targetDate) || '')) : (fmtD(b.targetDate) || '날짜 미정') + ' ' + ddH(b.targetDate)) + '</div></div>' + pill(st[0], st[1]) + '</div>' +
+      '<div class="a13-row" style="justify-content:space-between"><div><h3>' + esc(b.title) + '</h3><div class="a13-hint" style="margin-top:2px">' + esc(b.id) + ' · ' + (closedB ? (b.deployedAt ? '배포 ' + fmtD(bDay(b)) : (fmtD(b.targetDate) || '')) : (fmtD(b.targetDate) || '날짜 미정') + ' ' + ddH(b.targetDate)) + '</div></div>' + pill(st[0], st[1]) + '</div>' +
       noteH(b, 'card') +
       (closedB ? '' : '<div class="a13-sig">' + sig('미완료 Task', R.r1, '건') + sig('검증 전 이슈', R.r2, '건') + sig('열린 Block', R.r3, '건') + '</div>') +
       '<div class="a13-row">' + (cw ? '<button class="a13-btn sm a13-dsel-btn" onclick="AF13.putSelected(\'' + q(b.id) + '\')"' + (Object.keys(A.dsel).length ? '' : ' disabled') + '>선택 항목 담기 (<span class="a13-dsel-n">' + Object.keys(A.dsel).length + '</span>)</button>' : '') +
@@ -25390,7 +25449,7 @@ function renderNotifList() {
           x.iss.map(function(i) { var k = 'issues|' + i.id; return '<div class="a13-cand" draggable="' + cw + '" ondragstart="event.dataTransfer.setData(\'text/plain\',\'issue:' + q(i.id) + '\')">' + (cw ? '<input type="checkbox"' + (A.dsel[k] ? ' checked' : '') + ' onchange="AF13.dselToggle(\'' + q(k) + '\',this.checked)" style="accent-color:var(--af-accent)">' : '') + sevB(i.severity) + '<span class="t" onclick="AF13.openIssue(\'' + q(i.id) + '\')">' + esc(i.title) + '</span>' + avs(issueAssignees(i)) + '</div>'; }).join('') + '</div>';
       }).join('') : '<div class="a13-empty"><b>배포 후보가 없습니다</b>이슈가 "운영배포예정"이 되거나 Task가 완료되면 여기에 모입니다</div>') + '</div>' +
       '<div>' + (active.length ? active.map(bundleCard).join('') : '<div class="a13-card"><div class="a13-empty"><b>진행 중인 배포가 없습니다</b>위에서 새 배포를 만드세요</div></div>') +
-      (done.length ? '<details class="a13-card"><summary style="cursor:pointer;font-weight:800">최근 배포완료 ' + done.length + '</summary><div class="a13-list" style="margin-top:8px">' + done.map(function(b) { var R = A.readiness(b); return '<div class="a13-li" style="cursor:pointer" onclick="AF13.bundleSheet(\'' + q(b.id) + '\')"><div class="m"><div class="t">' + esc(b.title) + '</div><div class="s">' + esc(b.id) + ' · ' + R.total + '건 · ' + (fmtD(b.deployedAt || b.targetDate) || '') + '</div></div>' + pill('배포완료', '#10b981') + '</div>'; }).join('') + '</div><button class="a13-btn sm ghost" style="margin-top:6px" onclick="AF13.ui.dl.st=\'deployed\';AF13.setDv(\'all\')">전체 배포 목록 보기</button></details>' : '') + '</div></div>';
+      (done.length ? '<details class="a13-card"><summary style="cursor:pointer;font-weight:800">최근 배포완료 ' + done.length + '</summary><div class="a13-list" style="margin-top:8px">' + done.map(function(b) { var R = A.readiness(b); return '<div class="a13-li" style="cursor:pointer" onclick="AF13.bundleSheet(\'' + q(b.id) + '\')"><div class="m"><div class="t">' + esc(b.title) + '</div><div class="s">' + esc(b.id) + ' · ' + R.total + '건 · ' + (fmtD(bDay(b)) || '') + '</div></div>' + pill('배포완료', '#10b981') + '</div>'; }).join('') + '</div><button class="a13-btn sm ghost" style="margin-top:6px" onclick="AF13.ui.dl.st=\'deployed\';AF13.setDv(\'all\')">전체 배포 목록 보기</button></details>' : '') + '</div></div>';
     el.innerHTML = '<div class="a13">' + h + '</div>'; A._dselSync();
   }
 
@@ -25422,7 +25481,7 @@ function renderNotifList() {
   // 같은 화면이 다시 그려지거나 안쪽 탭을 오갈 때 쓰던 글·고른 값을 남긴다
   A._drGet = function(el) {
     var o = A._drS, ae = document.activeElement;
-    el.querySelectorAll('#a13RoundT, #a13TaskAll, #a13NewB, #a13NewBD, #a13NewProj, #a13NewTier, #a13PIss, #wwAdd, #wwSel, input[id^="a13Dec_"], [data-dk]').forEach(function(x) {
+    el.querySelectorAll('#a13RoundT, #a13RoundP, #a13TaskAll, #a13NewB, #a13NewBD, #a13NewProj, #a13NewTier, #a13PIss, #wwAdd, #wwSel, input[id^="a13Dec_"], [data-dk]').forEach(function(x) {
       var k = x.id || x.dataset.dk, sel = x.tagName === 'SELECT', d0 = sel && [].filter.call(x.options, function(p) { return p.defaultSelected; })[0];
       if (sel ? x.value !== (d0 ? d0.value : (x.options[0] || {}).value) : x.value) o[k] = { v: x.value, f: x === ae, s: sel || x.type === 'date' ? null : x.selectionStart }; else delete o[k];
       var bx = (k === 'a13RoundT' || k === 'a13PIss') && x.closest('.a13-round, .a13-add'), sv = bx && bx.querySelector('.a13-seg.sev button.on');
@@ -25433,7 +25492,7 @@ function renderNotifList() {
   A._drPut = function(el, o) {
     Object.keys(o).forEach(function(k) {
       var x = document.getElementById(k) || el.querySelector('[data-dk="' + k + '"]'), d = o[k]; if (!x || !el.contains(x)) return;
-      if (x.tagName === 'SELECT') { if ([].some.call(x.options, function(p) { return p.value === d.v; })) x.value = d.v; return; }
+      if (x.tagName === 'SELECT') { if (x.value !== d.v && [].some.call(x.options, function(p) { return p.value === d.v; })) { x.value = d.v; x.dispatchEvent(new Event('change', { bubbles: true })); } return; }
       if (x.value) return;
       x.value = d.v; if (d.f) { x.focus({ preventScroll: true }); if (d.s != null) try { x.setSelectionRange(d.s, d.s); } catch (e) {} }
       if (d.sev) { var bx = x.closest('.a13-round, .a13-add'); if (bx) bx.querySelectorAll('.a13-seg.sev button').forEach(function(b) { b.classList.toggle('on', b.dataset.v === d.sev); }); }
@@ -25754,7 +25813,7 @@ function renderNotifList() {
     // 필터 더보기 버튼에 걸린 조건 수
     var mb = [].slice.call(el.querySelectorAll('button')).filter(function(b) { return /필터 더보기/.test(b.textContent); })[0];
     var more = el.querySelector('#a13IfMore');
-    if (mb && more) { var n = more.querySelectorAll('.on:not(.a13-allf), select').length; var act = [].filter.call(more.querySelectorAll('select'), function(x) { return x.value; }).length + more.querySelectorAll('.a13-fchip.on').length; if (act && !/·/.test(mb.textContent)) mb.firstChild && (mb.insertAdjacentHTML('beforeend', ' <b class="a13-cnt">' + act + '</b>')); }
+    if (mb && more) { var n = more.querySelectorAll('.on:not(.a13-allf), select').length; var act = [].filter.call(more.querySelectorAll('select'), function(x) { return x.value; }).length + more.querySelectorAll('.a13-fchip.on').length; if (act && !mb.querySelector('.a13-cnt')) mb.firstChild && (mb.insertAdjacentHTML('beforeend', ' <b class="a13-cnt">' + act + '</b>')); }
   };
   // 바뀐 곳 둘러보기
   A.TOUR = [
@@ -26075,6 +26134,7 @@ function renderNotifList() {
   A.verdictH = function(b) { var v = A.verdict(b); return '<span class="a13-vd ' + v.k + '" title="' + esc(v.why.join(' · ')) + '">' + v.l + '</span>'; };
   A.regressStat = function(b) { var it = b && b.regress && arr(b.regress.items); if (!it || !it.length) return null; return { n: it.length, ok: it.filter(function(x) { return x.s === 'pass' || x.s === 'skip'; }).length, pass: it.filter(function(x) { return x.s === 'pass'; }).length, rec: it.filter(function(x) { return !!x.s; }).length, fail: it.filter(function(x) { return x.s === 'fail'; }).length }; };
   A.regressTxt = function(RG) { return RG ? '회귀 기록 ' + RG.rec + '/' + RG.n + ' · 통과 ' + RG.pass + (RG.fail ? ' · 실패 ' + RG.fail : '') : ''; };
+  ['click', 'keydown', 'pointerdown'].forEach(function(t) { document.addEventListener(t, function(e) { if (e.target && e.target.closest && e.target.closest('.a13-np-bg.out')) { e.stopPropagation(); e.preventDefault(); } }, true); });
   A.issuesVerify = function() { A.ifReset(); A.go('a13issues'); };
   A.issuesBySev = function(sv) { var f = A.ui.if; f.sev = ''; f.svc = ''; f.sevs = [sv]; f.mine = false; f.verify = false; f.open = true; f.pid = ''; f.q = ''; f.cats = []; f.tags = []; f.parts = []; f.folder = ''; try { localStorage.setItem('a13_if', JSON.stringify({ view: f.view, mine: false, verify: false, pid: '', sevs: f.sevs, svc: f.svc, cats: [], tags: [], folder: '', parts: [], open: true })); } catch (e) {} A.go('a13issues'); };
   A.copyWeekly = function() {
@@ -26220,7 +26280,7 @@ function renderNotifList() {
     var rest = [].filter.call(sels, function(x) { return x !== psel; });
     if (rest.length) { more.appendChild(lab('서비스')); rest.forEach(function(x) { more.appendChild(x); }); }
     var nMore = (f.cats || []).length + (f.tags || []).length + (f.svc ? 1 : 0) + (f.folder ? 1 : 0);
-    var open = A.ui.ifMore || nMore > 0;
+    var open = A.ui.ifMore == null ? nMore > 0 : A.ui.ifMore;
     var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'a13-btn sm a13-fmore-tg' + (open ? ' on' : ''); tg.setAttribute('aria-expanded', open); tg.setAttribute('aria-controls', 'a13IfMore');
     tg.innerHTML = '필터 더보기' + (nMore ? ' <span class="a13-cnt">' + nMore + '</span>' : '') + ' <span aria-hidden="true">' + (open ? '▴' : '▾') + '</span>';
     tg.onclick = function() { A.ui.ifMore = !open; A.render(true); };
@@ -26581,7 +26641,7 @@ function renderNotifList() {
       if (canPh) PH.forEach(function(ph) { P.querySelector('[data-ph="' + ph + '"][data-w="start"]').value = pl.phases[ph].start; P.querySelector('[data-ph="' + ph + '"][data-w="end"]').value = pl.phases[ph].end; });
       var text = pl.lines.join('\n');
       if (canTk && tasksEl) { tasksEl.value = text; tasksEl.dispatchEvent(new Event('input', { bubbles: true })); }
-      last = { phases: curPhases(), text: canTk && tasksEl ? tasksEl.value : (last ? last.text : null) };
+      last = { phases: canPh ? curPhases() : (last ? last.phases : null), text: canTk && tasksEl ? tasksEl.value : (last ? last.text : null) };
       ['ph', 'task'].forEach(function(k) { var x = P.querySelector('details[data-sec="' + k + '"]'); if (x) x.open = true; });
       P.querySelectorAll('.np-phases input').forEach(function(el) { el.classList.remove('ai-filled'); void el.offsetWidth; el.classList.add('ai-filled'); });
       info.innerHTML = '<div class="np-plan-ok"><b>' + esc(fmtD(d)) + ' 배포 기준으로 거꾸로 잡았어요</b> · ' + esc(fmtD(pl.start)) + ' 시작 · 영업일 ' + pl.bdays + '일' + (ai ? ' · 복잡도 ' + pl.k + '(AI)' : '') + (canTk ? ' · Task ' + pl.lines.length + '건' + (ai && ai.tasks && ai.tasks.length ? '(AI 초안)' : '(기본 틀)') : ' · 직접 쓴 Task는 그대로 뒀어요') +
@@ -26600,7 +26660,7 @@ function renderNotifList() {
     dep.addEventListener('change', function() { run('date'); });
     var chips = P.querySelector('.np-chips');
     if (chips) chips.addEventListener('click', function() { setTimeout(function() { if (dep.value && last && sameAsLast()) run('svc'); }, 0); });
-    wrap._plan = run;
+    wrap._plan = run; wrap._planReset = function() { if (last) last.text = null; info.innerHTML = ''; };
   };
   // 이미 있는 안건: 배포일 기준으로 단계 다시 잡기(+ Task가 없으면 기본 Task)
   A.planExisting = function(pid) {
@@ -26985,6 +27045,7 @@ function renderNotifList() {
         var n = tasksEl.value.trim() ? A.addTasks(p.id, tasksEl.value) : 0;
         toast(p.id + ' "' + name + '" 등록' + (n ? ' · Task ' + n + '건' : ''));
         if (more) {
+          if (wrap._planReset) wrap._planReset();
           titleEl.value = ''; tasksEl.value = ''; q1('.np-preview').innerHTML = ''; q1('.np-dup').innerHTML = '';
           q1('.np-desc').value = ''; q1('.np-rat').value = '';
           try { wrap._links = []; var lb0 = q1('.np-links'); if (lb0) lb0.outerHTML = A.linkBoxH([], false); A.linkWire(P, wrap, null); } catch (e) {}
@@ -27016,8 +27077,8 @@ function renderNotifList() {
   A.ui.dlOpen = A.ui.dlOpen || {};
   A.ui.dl = A.ui.dl || { st: 'all', q: '' };
   var BST = { planning: ['준비중', '#f59e0b'], ready: ['배포준비', '#3b82f6'], deployed: ['배포완료', '#10b981'], failed: ['실패', '#EE0005'], rolledback: ['롤백', '#FF4C14'], cancelled: ['취소', '#919191'] };
-  function bDay(b) { return String(b.deployedAt || b.targetDate || '').slice(0, 10); } // 목표일이 없으면 빈 값(만든 날로 대신하지 않음)
-  function bDate(b) { return String(b.deployedAt || b.targetDate || b.created || '').slice(0, 10); }
+  function bDay(b) { return b.deployedAt ? wlKst(b.deployedAt) || String(b.deployedAt).slice(0, 10) : String(b.targetDate || '').slice(0, 10); } // 목표일이 없으면 빈 값(만든 날로 대신하지 않음)
+  function bDate(b) { return bDay(b) || wlKst(b.created) || String(b.created || '').slice(0, 10); }
   A.releaseNote = function(b) {
     var R = A.readiness(b);
     var lines = ['[배포] ' + b.title + ' (' + (bDay(b) || '날짜 미정') + ')'];
@@ -27058,7 +27119,7 @@ function renderNotifList() {
       if (m !== lastM) { lastM = m; h += '<div class="a13-dmonth">' + (m ? m.replace('-', '년 ') + '월' : '날짜 미정') + '</div>'; }
       var R = A.readiness(b), st = BST[b.status] || [b.status || '-', '#919191'];
       h += '<div class="a13-drow" tabindex="0" role="button" onclick="AF13.bundleSheet(\'' + q(b.id) + '\')" onkeydown="if(event.key===\'Enter\')AF13.bundleSheet(\'' + q(b.id) + '\')">' +
-        '<div class="dt">' + (fmtD(b.deployedAt || b.targetDate) || '-') + (b.status === 'deployed' || b.status === 'failed' || b.status === 'rolledback' ? '' : ' ' + ddH(b.targetDate, b.status === 'cancelled')) + '</div>' +
+        '<div class="dt">' + (fmtD(bDay(b)) || '-') + (b.status === 'deployed' || b.status === 'failed' || b.status === 'rolledback' ? '' : ' ' + ddH(b.targetDate, b.status === 'cancelled')) + '</div>' +
         '<div class="nm"><b>' + (function() { var m = (String(b.title || '') + '\n' + String(b.notes || '').split('\n').slice(0, 3).join(' ')).match(/\bv?\d+\.\d+(?:\.\d+)?(?:-[\w.]+)?\b/); return m ? '<span class="a13-ver">' + esc(m[0].charAt(0) === 'v' ? m[0] : 'v' + m[0]) + '</span>' : ''; })() + esc(String(b.title || '(이름 없음)').replace(/\s*:\s*[A-Za-z][\w-]*-v?\d+\.\d+(?:\.\d+)?\s*$|\s*:\s*v?\d+\.\d+(?:\.\d+)?(?:-[\w.]+)?\s*$/, '')) + '</b><small>' + (b.source === 'chat' ? '<span class="a13-chatsrc">구글챗</span> ' : '') + esc(b.chatAuthor ? b.chatAuthor : b.id) + (b.chatLink ? ' · <a class="a13-tc" href="' + safeHref(b.chatLink) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">구글챗 원문</a>' : '') + (b.build ? ' · <span class="a13-build' + (/fail|실패/i.test(b.build) ? ' bad' : '') + '">' + esc(b.build.replace(/^\W+/, '').slice(0, 28)) + '</span>' : '') + (b.tcLink ? ' · <a class="a13-tc" href="' + safeHref(b.tcLink) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">TC 열기</a>' : '') + '</small></div>' +
         '<div>' + pill(st[0], st[1]) + '</div>' +
         '<div class="sv">' + (function() { var s = A._bundleSvcs(b); return s.length ? s.slice(0, 2).map(function(x) { return '<span class="a13-chip">' + esc(x) + '</span>'; }).join('') + (s.length > 2 ? '<span class="a13-hint">+' + (s.length - 2) + '</span>' : '') : '<span style="color:var(--af-disabled)">-</span>'; })() + '</div>' +
@@ -27127,7 +27188,7 @@ function renderNotifList() {
       var ae = document.activeElement; if (ae && wrap.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return; // 입력 중엔 다시 그리지 않음
       var st = BST[b2.status] || [b2.status, '#919191'];
       var RB = A.readiness(b2), svB = A._bundleSvcs ? A._bundleSvcs(b2) : [], vmB = (String(b2.title || '') + ' ' + String(b2.notes || '').split('\n').slice(0, 2).join(' ')).match(/\bv?\d+\.\d+(?:\.\d+)?(?:-[\w.]+)?\b/);
-      wrap.innerHTML = '<aside class="a13-np a13-bs" role="dialog" aria-modal="true" aria-label="배포 상세"><header><div><h2>' + esc(b2.title) + '</h2><p>' + esc(b2.id) + '<span class="a13-sep" aria-hidden="true"></span>' + pill(st[0], st[1]) + (b2.status === 'planning' || b2.status === 'ready' ? ' ' + A.verdictH(b2) : '') + (b2.deployedAt ? '<span class="a13-sep" aria-hidden="true"></span>배포 ' + esc(String(b2.deployedAt).slice(0, 10)) : (b2.targetDate ? '<span class="a13-sep" aria-hidden="true"></span>목표 ' + esc(b2.targetDate) : '')) + '</p><p class="bs-meta">' + (svB.length ? esc(svB.join(', ')) : '<span class="a13-hint">서비스 미지정</span>') + '<span class="a13-sep" aria-hidden="true"></span>' + esc(b2.environment || '운영') + (vmB ? '<span class="a13-sep" aria-hidden="true"></span>' + esc(vmB[0].charAt(0) === 'v' ? vmB[0] : 'v' + vmB[0]) : '') + '<span class="a13-sep" aria-hidden="true"></span>' + (RB.pids.length ? '안건 ' + esc(RB.pids.join(', ')) : '<span class="a13-hint">안건 미지정</span>') + '</p></div><button class="x" aria-label="닫기">✕</button></header>' +
+      wrap.innerHTML = '<aside class="a13-np a13-bs" role="dialog" aria-modal="true" aria-label="배포 상세"><header><div><h2>' + esc(b2.title) + '</h2><p>' + esc(b2.id) + '<span class="a13-sep" aria-hidden="true"></span>' + pill(st[0], st[1]) + (b2.status === 'planning' || b2.status === 'ready' ? ' ' + A.verdictH(b2) : '') + (b2.deployedAt ? '<span class="a13-sep" aria-hidden="true"></span>배포 ' + esc(bDay(b2)) : (b2.targetDate ? '<span class="a13-sep" aria-hidden="true"></span>목표 ' + esc(b2.targetDate) : '')) + '</p><p class="bs-meta">' + (svB.length ? esc(svB.join(', ')) : '<span class="a13-hint">서비스 미지정</span>') + '<span class="a13-sep" aria-hidden="true"></span>' + esc(b2.environment || '운영') + (vmB ? '<span class="a13-sep" aria-hidden="true"></span>' + esc(vmB[0].charAt(0) === 'v' ? vmB[0] : 'v' + vmB[0]) : '') + '<span class="a13-sep" aria-hidden="true"></span>' + (RB.pids.length ? '안건 ' + esc(RB.pids.join(', ')) : '<span class="a13-hint">안건 미지정</span>') + '</p></div><button class="x" aria-label="닫기">✕</button></header>' +
         '<div class="body"><div class="bf-form">' + A._bundleFormH(b2, false) + '</div>' + (function() {
           var R = A.readiness(b2), closed = b2.status === 'deployed' || b2.status === 'cancelled';
           var addB = canW() && !closed ? '<button type="button" class="a13-btn sm np-addiss" onclick="AF13.bundleAddIssues(event,\'' + q(bid) + '\')">＋ 이슈 담기</button>' : '';
@@ -27293,6 +27354,8 @@ function renderNotifList() {
     tagList().forEach(function(t) { add(t.name, '기능'); });
     return out;
   };
+  // 지금 목록에는 없지만 이슈·템플릿에서 서비스 칸에 쓰인 이름
+  function wasSvc(v) { if (tagList().some(function(t) { return t.name === v; })) return false; var h = function(i) { return i && _getServiceIds(i).indexOf(v) !== -1; }; return (_issues || []).some(h) || Object.keys(_issueTemplates || {}).some(function(k) { return _issueTemplates[k] && h(_issueTemplates[k].fields); }); }
   A.splitSvc = function(orig, sel) {
     orig = orig || {}; sel = arr(sel);
     var os = _getServiceIds(orig), oc = orig.buildCategory || '', ot = arr(orig.tags), was = A.svcAll(orig);
@@ -27300,7 +27363,7 @@ function renderNotifList() {
     if (was.length === sel.length && was.every(function(v) { return sel.indexOf(v) !== -1; })) return { same: true, serviceTypes: orig.serviceTypes, buildCategory: orig.buildCategory, tags: orig.tags };
     var has = function(v) { return sel.indexOf(v) !== -1; }, known = svcNames();
     var sv = os.filter(has), cat = oc && has(oc) ? oc : '', tg = ot.filter(has);
-    sel.forEach(function(v) { if (was.indexOf(v) !== -1) return; if (CAT_C[v]) { if (cat) tg.push(v); else cat = v; } else if (known.indexOf(v) !== -1 || NEW_SERVICES.indexOf(v) !== -1) sv.push(v); else tg.push(v); });
+    sel.forEach(function(v) { if (was.indexOf(v) !== -1) return; if (CAT_C[v]) { if (cat) tg.push(v); else cat = v; } else if (known.indexOf(v) !== -1 || NEW_SERVICES.indexOf(v) !== -1 || wasSvc(v)) sv.push(v); else tg.push(v); });
     if (!cat) { var k = tg.findIndex(function(t) { return CAT_C[t]; }); if (k !== -1) cat = tg.splice(k, 1)[0]; }
     return { serviceTypes: sv, buildCategory: cat, tags: tg };
   };
@@ -27834,7 +27897,7 @@ function renderNotifList() {
       (isNew ? '' : '<div class="np-f"><span>상태</span><div class="a13-seg bf-status">' + [['planning', '준비중'], ['ready', '배포준비'], ['deployed', '배포완료'], ['failed', '실패'], ['rolledback', '롤백'], ['cancelled', '취소']].map(function(x) { return '<button type="button" data-v="' + x[0] + '" class="' + (st === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>') +
       '<div class="np-grid"><div class="np-f"><span>목표일</span><input type="date" class="a13-input bf-date" value="' + esc(b.targetDate || '') + '"></div>' +
         (isNew ? '<div class="np-f"><span>환경</span><div class="a13-seg bf-env">' + BENV.map(function(e) { return '<button type="button" data-v="' + e + '" class="' + ((b.environment || '운영') === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div></div>'
-          : '<div class="np-f"><span>배포일</span><input type="date" class="a13-input bf-done" value="' + esc(String(b.deployedAt || '').slice(0, 10)) + '"' + (st === 'deployed' ? '' : ' disabled title="배포완료 상태일 때 입력"') + '></div>') + '</div>' +
+          : '<div class="np-f"><span>배포일</span><input type="date" class="a13-input bf-done" value="' + esc(b.deployedAt ? bDay(b) : '') + '"' + (st === 'deployed' ? '' : ' disabled title="배포완료 상태일 때 입력"') + '></div>') + '</div>' +
       (isNew ? '' : '<div class="np-f"><span>환경</span><div class="a13-seg bf-env">' + BENV.map(function(e) { return '<button type="button" data-v="' + e + '" class="' + ((b.environment || '운영') === e ? 'on' : '') + '">' + e + '</button>'; }).join('') + (b.environment && BENV.indexOf(b.environment) === -1 ? '<button type="button" class="on" data-v="' + esc(b.environment) + '">' + esc(b.environment) + '</button>' : '') + '</div></div>') +
       '<div class="np-f"><span>서비스 <em>여러 개</em></span><div class="np-chips bf-svc">' + A.BSVC.concat(svc.filter(function(s) { return A.BSVC.indexOf(s) === -1; })).map(function(s) { return '<button type="button" data-v="' + esc(s) + '" class="' + (svc.indexOf(s) !== -1 ? 'on' : '') + '">' + esc(s) + '</button>'; }).join('') + '</div></div>' +
       '<div class="np-f"><span>프로젝트 <em>배포에 묶을 안건 · 여러 개</em></span><div class="bf-proj">' + (isNew ? newProjChips(arr(b.projects)) : bundleProjChipsH(b, { full: 1 })) + '</div></div>' +
@@ -27871,6 +27934,7 @@ function renderNotifList() {
       var b = A.createBundle(t, q1('.bf-date').value, items);
       if (!b) return;
       toast('"' + t + '" 배포를 만들었습니다');
+      var nb = document.getElementById('a13NewB'), nd = document.getElementById('a13NewBD'); if (nb && prefill.title != null && nb.value === prefill.title) { nb.value = ''; if (nd) nd.value = ''; }
       close();
       if (Object.keys(A.dsel || {}).length && !prefill.items) A.putSelected(b.id); else A.render(true);
       if (prefill.after) prefill.after(b);
@@ -28287,19 +28351,19 @@ function renderNotifList() {
     var mid = me(); if (!mid || !A.wlReady) return [];
     var t = wlToday(), cur = wlWeek(t), lw = wlWeek(wlAdd(cur.mon, -7)), have = {};
     var thisDays = [0, 1, 2, 3, 4].map(function(i) { return wlAdd(cur.mon, i); });
-    wlItems((wlWk(mid, cur.key) || {}).plan).concat([].concat.apply([], thisDays.map(function(d) { return wlItems((wlDay(mid, d) || {}).plan); }))).forEach(function(x) { have[x.t] = 1; if (x.r) have[x.r] = 1; });
+    var haveL = wlItems((wlWk(mid, cur.key) || {}).plan).concat([].concat.apply([], thisDays.map(function(d) { return wlItems((wlDay(mid, d) || {}).plan); }))); haveL.forEach(function(x) { if (x.r) have[x.r] = 1; });
     var out = [], seen = {}, doneLW = wlDoneInWeek(mid, lw);
-    var push = function(x, kind, key) { if (wlDone(x) || (x.r && x.r.indexOf('meet:') === 0) || have[x.t] || (x.r && have[x.r]) || seen[x.t] || doneLW[x.t] || (x.r && doneLW[x.r])) return; seen[x.t] = 1; out.push({ t: x.t, p: x.p, r: x.r, id: x.id, kind: kind, key: key }); };
+    var push = function(x, kind, key) { if (wlDone(x) || (x.r && x.r.indexOf('meet:') === 0) || wlSameT(haveL, x) || (x.r && have[x.r]) || seen[x.t + '|' + (x.p || '')] || wlSameT(doneLW._L, x) || (x.r && doneLW[x.r])) return; seen[x.t + '|' + (x.p || '')] = 1; out.push({ t: x.t, p: x.p, ps: x.ps, r: x.r, id: x.id, kind: kind, key: key }); };
     [0, 1, 2, 3, 4].forEach(function(i) { var d = wlAdd(lw.mon, i); wlItems((wlDay(mid, d) || {}).plan).forEach(function(x) { push(x, 'd', d); }); });
     wlItems((wlWk(mid, lw.key) || {}).plan).forEach(function(x) { push(x, 'w', lw.key); });
     // 같은 일이 여러 날 이월된 경우 마지막 것만 남김
-    var last = {}; out.forEach(function(x) { last[x.t] = x; });
+    var last = {}; out.forEach(function(x) { last[x.t + '|' + (x.p || '')] = x; });
     return Object.keys(last).map(function(k) { return last[k]; });
   };
   A.wwCarryLast = function() {
     var list = A.wlLastWeekOpen(); if (!list.length) return;
     var mid = me(), wk = wlWeek(wlToday()).key, p = {}, base = Date.now();
-    list.forEach(function(x, i) { var v = { t: x.t, d: false, o: base + i, c: x.kind === 'd' ? x.key : wlWeek(wlToday()).mon }; if (x.p) v.p = x.p; if (x.r && x.r.indexOf('week:') !== 0) v.r = x.r; p['plan/' + wlId() + i] = v; });
+    list.forEach(function(x, i) { var v = { t: x.t, d: false, o: base + i, c: x.kind === 'd' ? x.key : wlWeek(wlToday()).mon }; if (x.p) v.p = x.p; if (x.p && Array.isArray(x.ps) && x.ps.length) v.ps = x.ps.slice(); if (x.r && x.r.indexOf('week:') !== 0) v.r = x.r; p['plan/' + wlId() + i] = v; });
     if (wlWrite(mid, 'weeks/' + wk, p, list.length + '건을 이번주 계획으로 가져왔습니다')) A.render(true);
   };
   A.wwDoneLast = function(kind, key, id) {
@@ -28442,8 +28506,8 @@ function renderNotifList() {
     var lines = inp.value.split(/\n/).map(function(s) { return s.replace(/^\s*[-•·*]\s*/, '').trim(); }).filter(Boolean);
     inp.value = '';
     var rec = wlRecentTexts(me());
-    lines.forEach(function(t) { A.wlAddItem(kind, key, t, { p: pid || (rec[t] || '') }); });
-    if (sel && !A.ui.wl.pinP) sel.value = '';
+    lines.forEach(function(t) { A.wlAddItem(kind, key, t, { p: pid || (sel && sel.dataset.t ? '' : rec[t] || '') }); });
+    if (sel && !A.ui.wl.pinP) sel.value = ''; if (sel) delete sel.dataset.t;
   };
   A.wlPaste = function(ev, kind) {
     var t = (ev.clipboardData || window.clipboardData); t = t && t.getData('text'); if (!t || !/\n/.test(t)) return;
@@ -28587,18 +28651,19 @@ function renderNotifList() {
   }
   // 그 주(월~금 일지 + 주간 계획)에서 한 번이라도 완료로 체크한 일의 제목·연결값
   function wlDoneInWeek(mid, wk) {
-    var o = {}; if (!wk || !wk.mon) return o;
-    var mark = function(x) { if (wlDone(x)) { o[x.t] = 1; if (x.r) o[x.r] = 1; } };
+    var o = { _L: [] }; if (!wk || !wk.mon) return o;
+    var mark = function(x) { if (wlDone(x)) { o._L.push(x); if (x.r) o[x.r] = 1; } };
     [0, 1, 2, 3, 4, 5, 6].forEach(function(i) { wlItems((wlDay(mid, wlAdd(wk.mon, i)) || {}).plan).forEach(mark); });
     wlItems((wlWk(mid, wk.key) || {}).plan).forEach(mark);
     return o;
   }
   function wlWkOfKey(k) { var m = /^(\d{4})-W(\d{2})$/.exec(k || ''); if (!m) return null; var j4 = new Date(+m[1], 0, 4); var mon = new Date(j4); mon.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (+m[2] - 1) * 7); return wlWeek(ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate())); }
+  function wlSameT(L, x) { return L.some(function(y) { return y.t === x.t && (y.c || !y.p || !x.p || y.p === x.p || (y.ps || []).indexOf(x.p) !== -1); }); }
   function wlCarry(mid, kind, fromKey, toKey) {
     var src = wlNode(mid, kind, fromKey), dst = wlNode(mid, kind, toKey);
-    var have = {}; wlItems(dst && dst.plan).forEach(function(x) { have[x.r || x.t] = 1; });
-    var dn = kind === 'w' ? wlDoneInWeek(mid, wlWkOfKey(fromKey)) : {};
-    return wlItems(src && src.plan).filter(function(x) { return !wlDone(x) && !have[x.r || x.t] && !dn[x.t] && !(x.r && dn[x.r]); });
+    var have = {}, dl = wlItems(dst && dst.plan); dl.forEach(function(x) { if (x.r) have[x.r] = 1; }); dl = dl.filter(function(x) { return !x.r; });
+    var dn = kind === 'w' ? wlDoneInWeek(mid, wlWkOfKey(fromKey)) : { _L: [] };
+    return wlItems(src && src.plan).filter(function(x) { return !wlDone(x) && !(x.r ? have[x.r] : wlSameT(dl, x)) && !wlSameT(dn._L, x) && !(x.r && dn[x.r]); });
   }
   A.wlCarryIn = function(kind) {
     var mid = me(), toKey = wlKeyOf(kind); var fromKey = kind === 'w' ? wlWeek(wlAdd(A.ui.wl.date || wlToday(), -7)).key : wlPrevDay(mid, toKey);
@@ -28674,7 +28739,7 @@ function renderNotifList() {
   }
   function wlAddRow(kind) {
     var list = wlActiveProjects(), pin = A.ui.wl.pinP;
-    var h = '<div class="wl-add" data-k="' + kind + '"><select class="wl-psel" data-dk="wlp_' + kind + '" data-k="' + kind + '" aria-label="프로젝트"><option value="">프로젝트 없음</option><option value="_adhoc"' + (pin === '_adhoc' ? ' selected' : '') + '>⚡ 돌발·요청</option>' +
+    var h = '<div class="wl-add" data-k="' + kind + '"><select class="wl-psel" data-dk="wlp_' + kind + '" onchange="this.dataset.t=1" data-k="' + kind + '" aria-label="프로젝트"><option value="">프로젝트 없음</option><option value="_adhoc"' + (pin === '_adhoc' ? ' selected' : '') + '>⚡ 돌발·요청</option>' +
       list.map(function(p) { return '<option value="' + esc(p.id) + '"' + (p.id === pin ? ' selected' : '') + '>' + esc(p.id + ' ' + p.name) + '</option>'; }).join('') + '</select>' +
       '<button class="wl-pin' + (pin ? ' on' : '') + '" aria-pressed="' + !!pin + '" onclick="AF13.wlPin(\'' + kind + '\')" title="' + (pin ? esc(wlProjLabel(pin)) + ' 고정 중 — 누르면 해제' : '지금 고른 프로젝트를 기본값으로 고정') + '" aria-label="프로젝트 고정">📌</button>' +
       '<input data-dk="wlt_' + kind + '" list="wl-recent-' + kind + '" placeholder="' + (kind === 'w' ? '이번주 할 일 입력 후 Enter' : '할 일 입력 후 Enter · 여러 줄 붙여넣으면 한 번에') + '" oninput="AF13.wlPfx(this,\'' + kind + '\')" onkeydown="AF13.wlKey(event,\'' + kind + '\')" onpaste="AF13.wlPaste(event,\'' + kind + '\')" aria-label="' + (kind === 'w' ? '이번주 계획 추가' : '오늘 계획 추가') + '">' +
@@ -28696,14 +28761,15 @@ function renderNotifList() {
     if (mid === me()) A.meetOf(date).forEach(function(m) { var r = wlMeetRef(date, m); if (!have[r] && !have['회의 — ' + m.t]) rows.push({ ref: r, t: '회의 — ' + m.t, p: '', tag: m.s + '~' + m.e, on: true }); });
     var uid0 = state.currentUser && state.currentUser.uid, tmr = wlAdd(date, 1);
     (_deployBundles || []).forEach(function(b) { if ((b.status === 'planning' || b.status === 'ready') && (b.targetDate === date || b.targetDate === tmr) && (b.createdBy === uid0 || arr(b.projects).some(function(pid) { var p = proj(pid); return p && (p.pm === me() || PH.some(function(ph) { return arr(p.assignments && p.assignments[ph]).indexOf(me()) !== -1; })); })) && !have['deploy:' + b.id]) rows.push({ ref: 'deploy:' + b.id, t: '배포 — ' + (b.title || b.id), p: arr(b.projects)[0] || '', tag: b.targetDate === date ? '오늘 배포' : '내일 배포', on: b.targetDate === date }); });
-    wlDeployOn(date).forEach(function(b) { if (!have['deploy:' + b.id] && wlDeployMine(b)) rows.push({ ref: 'deploy:' + b.id, t: '배포 — ' + (b.title || b.id), p: arr(b.projects)[0] || '', tag: b.status === 'deployed' ? '배포 완료' : '오늘 배포', on: true }); });
+    wlDeployOn(date).forEach(function(b) { if (!have['deploy:' + b.id] && wlDeployMine(b)) rows.push({ ref: 'deploy:' + b.id, t: '배포 — ' + (b.title || b.id), p: arr(b.projects)[0] || '', tag: b.status === 'deployed' ? '배포 완료' : b.targetDate === date ? '오늘 배포' : b.targetDate ? '배포 예정 ' + wlMD(b.targetDate) : '배포일 미정', on: b.status === 'deployed' || b.targetDate === date }); });
     workItems().forEach(function(x) { var dd = dday(x.due); if (dd == null) { if (x.k === 'task' && x.t.status === 'doing' && !have['task:' + x.p.id + ':' + x.t.id]) rows.push({ ref: 'task:' + x.p.id + ':' + x.t.id, t: x.t.title, p: x.p.id, tag: '진행 중', on: false }); else if (x.k === 'issue' && x.i.status === '작업 진행 중' && !have['issue:' + x.i.id]) rows.push({ ref: 'issue:' + x.i.id, t: x.i.title, p: arr(x.i.projectIds)[0] || x.i.projectId || '', tag: '진행 중 이슈', on: false }); return; } if (dd > 2) return; if (x.k === 'task') { var r = 'task:' + x.p.id + ':' + x.t.id; if (!have[r]) rows.push({ ref: r, t: x.t.title, p: x.p.id, tag: dd < 0 ? '기한 지남' : dd === 0 ? '오늘 마감' : 'D-' + dd, on: true }); } else { var r2 = 'issue:' + x.i.id; if (!have[r2]) rows.push({ ref: r2, t: x.i.title, p: arr(x.i.projectIds)[0] || x.i.projectId || '', tag: dd < 0 ? '기한 지남' : '이슈 D-' + dd, on: true }); } });
     (_issues || []).forEach(function(i) { if (i.status === '검증 진행 중' && i.verifier === me()) rows.push({ ref: 'issue:' + i.id, t: '검증 — ' + i.title, p: arr(i.projectIds)[0] || i.projectId || '', tag: '검증 대기', on: true }); });
-    var seen = {}; rows = rows.filter(function(r) { var k = r.ref.indexOf('carry:') === 0 ? r.t : r.ref; if (seen[k] || seen[r.t]) return false; seen[k] = 1; seen[r.t] = 1; return true; });
+    var seen = {}, seenL = []; rows = rows.filter(function(r) { if (seen[r.ref] || wlSameT(seenL, r)) return false; seen[r.ref] = 1; seenL.push({ t: r.t, p: r.p }); return true; });
     if (!rows.length) return '';
     return '<div class="wl-start"><div class="wl-start-h"><b>오늘 시작하기</b><span class="a13-hint">골라서 한 번에 담으세요</span></div>' +
-      rows.slice(0, 12).map(function(r) { return '<label><input type="checkbox" onchange="AF13.wlStartCount()" data-ref="' + esc(r.ref) + '"' + (r.on ? ' checked' : '') + '><span class="tt">' + esc(r.t) + '</span>' + (r.p ? '<span class="wl-pchip">' + esc(wlProjShort(r.p)) + '</span>' : '') + '<span class="tg">' + esc(r.tag) + '</span></label>'; }).join('') +
-      '<button class="a13-btn pri" onclick="AF13.wlStartAdd()">선택한 항목 담기 (' + rows.slice(0, 12).filter(function(r) { return r.on; }).length + ')</button><div class="a13-hint wl-kbdhint" style="text-align:center;margin-top:4px">⌘/Ctrl + Enter로도 담을 수 있어요</div></div>';
+      rows.map(function(r, i) { if (i > 11) r.on = false; return '<label' + (i > 11 ? ' hidden' : '') + '><input type="checkbox" onchange="AF13.wlStartCount()" data-ref="' + esc(r.ref) + '"' + (r.on ? ' checked' : '') + '><span class="tt">' + esc(r.t) + '</span>' + (r.p ? '<span class="wl-pchip">' + esc(wlProjShort(r.p)) + '</span>' : '') + '<span class="tg">' + esc(r.tag) + '</span></label>'; }).join('') +
+      (rows.length > 12 ? '<button type="button" class="wl-link" style="display:block;margin:4px auto 8px" onclick="[].forEach.call(this.parentNode.querySelectorAll(\'label[hidden]\'),function(l){l.hidden=false});this.remove()">나머지 ' + (rows.length - 12) + '건 더 보기</button>' : '') +
+      '<button class="a13-btn pri" onclick="AF13.wlStartAdd()">선택한 항목 담기 (' + rows.filter(function(r) { return r.on; }).length + ')</button><div class="a13-hint wl-kbdhint" style="text-align:center;margin-top:4px">⌘/Ctrl + Enter로도 담을 수 있어요</div></div>';
   }
 
   // ═══ v15.11 그날 배포 목록 → 업무일지 ═══
@@ -28922,9 +28988,9 @@ function renderNotifList() {
     if (blks.length) { L.push(hd('블로커·특이사항')); blks.forEach(function(x) { L.push(x); }); L.push(''); }
     // 다음 주 계획: 끝나지 않은 일 + 다음 주 계획에 미리 적힌 일
     var nextWk = wlWeek(wlAdd(wk.mon, 7)), nxt = [], nseen = {};
-    list.forEach(function(r) { if (!r.done && !r.verify) { var k2 = r.t + '|' + (r.p || ''); if (!nseen[k2]) { nseen[k2] = 1; nxt.push({ t: r.t, p: r.p, who: Object.keys(r.who) }); } } });
-    ms.forEach(function(mm) { wlItems((wlWk(mm.id, nextWk.key) || {}).plan).forEach(function(x) { var k3 = x.t + '|' + (x.p || ''); if (!nseen[k3]) { nseen[k3] = 1; nxt.push({ t: x.t, p: x.p, who: [mm.name] }); } }); });
-    if (nxt.length) { L.push(hd('다음 주 계획')); nxt.forEach(function(r) { L.push('- ' + (r.p ? '[' + (wlProjName(r.p) || r.p) + '] ' : '') + r.t + (names ? ' · ' + r.who.join(', ') : '')); }); L.push(''); }
+    list.forEach(function(r) { if (!r.done && !r.verify) { var k2 = r.t + '|' + (r.p || ''); if (!nseen[k2]) { nseen[k2] = 1; nxt.push({ t: r.t, p: r.p, ps: r.ps, who: Object.keys(r.who) }); } } });
+    ms.forEach(function(mm) { wlItems((wlWk(mm.id, nextWk.key) || {}).plan).forEach(function(x) { var k3 = x.t + '|' + (x.p || ''); if (!nseen[k3]) { nseen[k3] = 1; nxt.push({ t: x.t, p: x.p, ps: x.ps, who: [mm.name] }); } }); });
+    if (nxt.length) { L.push(hd('다음 주 계획')); nxt.forEach(function(r) { L.push('- ' + (r.p ? '[' + [r.p].concat((r.ps || []).filter(function(z) { return z !== r.p; })).map(function(z) { return wlProjName(z) || z; }).join(' · ') + '] ' : '') + r.t + (names ? ' · ' + r.who.join(', ') : '')); }); L.push(''); }
     L.push('이상입니다.', '', '스케줄 대시보드: ' + A.SCHED_URL);
     var miss = ms.filter(function(mm) { return !WL_NO_WRITE[mm.name] && !days.some(function(d) { return wlItems((wlDay(mm.id, d) || {}).plan).length; }) && !days.every(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); }).map(function(mm) { var lv = days.filter(function(d) { var l = A.leaveOf(mm.id, d); return l && l.k === '종일'; }); return mm.name + (lv.length ? '(' + lv.map(function(d) { return wlMD(d); }).join(', ') + ' 휴가)' : ''); });
     return { text: L.join('\n'), wk: wk, missing: miss, projects: projCount, etc: etc };
@@ -29617,7 +29683,8 @@ function renderNotifList() {
     var gone = function(el) { return !el.isConnected || !vis(el) || (el.classList.contains('show') === false && el.classList.contains('modal-overlay')); };
     var escOn = function(el) { try { el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); } catch (e) {} };
     // 가장 위에 열린 창 하나를 닫는다. 닫았으면 true
-    A.closeTop = function() {
+    A.closeTop = function() { var oc = window.confirm, n = 0; window.confirm = function(m) { n++; return n > 1 ? false : oc.call(window, m); }; try { return closeTop0(); } finally { window.confirm = oc; } };
+    var closeTop0 = function() {
       var el;
       if ((el = document.getElementById('a13Pop'))) { escOn(el); if (document.getElementById('a13Pop')) { try { closePop(); } catch (e) {} } return true; }
       if ((el = document.getElementById('afMobMore'))) { var bg = document.getElementById('afMobMoreBg'); if (bg) bg.click(); else el.remove(); return true; }

@@ -5663,6 +5663,7 @@
     /* 배포 상세: 담긴 항목 바깥 상자를 없애 카드 안의 카드를 피함 */
     .a13-bs > .body > :not(.bf-form) { background: transparent !important; border: 0 !important; padding: 0 !important; }
     /* 배포 목록: 빈 칸 숨김, 실패·롤백 탭 */
+    @media (max-width: 640px) { .a13-drow .ct > .dup { display: none; } }
     @media (min-width: 641px) {
       .a13-dlist.nosv .sv, .a13-dlist.nopj .pj { display: none !important; }
       .a13-dlist.nosv .a13-dhead, .a13-dlist.nosv .a13-drow { grid-template-columns: 84px minmax(0, 3fr) 88px 60px 96px minmax(0, 1.3fr) 150px; }
@@ -6866,6 +6867,34 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.45</span>
+              <span class="rn-version-title">점검에서 찾은 오류 수정</span>
+              <span class="rn-version-date">2026-12-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 정보에서 한 칸을 고치고 Tab으로 넘어가면 커서가 다음 칸에 그대로 있습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>자동 일정을 되돌릴 때 직접 입력한 단계 일정은 남습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈 등록에서 Task와 직군을 어떤 순서로 골라도 Task 담당자가 빠지지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>업무일지에서 이월한 업무의 제목을 바꾸거나 지난주 미완료 알림에서 완료해도 일일·주간 계획이 함께 맞게 바뀌고, 이미 가져온 일은 다시 추천되지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>새 안건·새 배포에서 제목 없이 티어·서비스·환경만 골라 두었어도 다른 항목을 보고 돌아오면 그대로 있습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>스케줄을 되돌리면 단계 완료 표시도 일정에 맞게 되돌아갑니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>서비스별 이슈 수가 이슈 화면과 개요에서 같습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>내 작업의 안건 진행상황에서 완료한 단계는 빠지고, 이슈로 연결된 배포일도 보입니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈를 복사한 뒤 Task를 고르거나 제목을 [커뮤니티]처럼 시작하면 새 이슈와 같게 자동으로 골라집니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>예전에 완료한 이슈의 제목을 고쳐도 보드의 최근 완료에 다시 나오지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>열어 둔 프로젝트 대화방의 제목도 안건 이름을 바꾸면 바로 바뀝니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>예전 이슈 목록의 프로젝트 필터에 새로 만든 안건도 나옵니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>예전 이슈 표에서 마지막 긴급 이슈를 끝내면 긴급 표시가 바로 사라집니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>배포를 만든 뒤 입력칸에 방금 만든 이름이 다시 나오지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>예전 이슈 목록의 전체 초기화가 「내 이슈」도 함께 풉니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>휴대폰의 배포 목록에서 서비스가 두 번 나오지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>검색창을 연 채 뒤로 가기를 누르면 검색창만 닫힙니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>스케줄 막대 끝을 끌 때 실제로 바뀌는 일수가 표시됩니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>방금 만든 안건의 일정을 고치고 바로 되돌려도 되돌아갑니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.44</span>
               <span class="rn-version-title">점검에서 찾은 오류 수정</span>
@@ -11528,7 +11557,8 @@
           var xm = _afTaskMap(x), ym = _afTaskMap(y);
           Object.keys(xm).forEach(function(tid) { if (_afJ(xm[tid]) !== _afJ(ym[tid])) out[pre + 'tasks/' + tid] = _afClean(xm[tid]); });
           Object.keys(ym).forEach(function(tid) { if (!xm[tid]) out[pre + 'tasks/' + tid] = null; });
-        } else if (_AF_DEEP[k] && _afIsObj(x) && _afIsObj(y)) {
+        } else if ((_AF_DEEP[k] && _afIsObj(x) && _afIsObj(y)) || (k === 'phaseDone' && (x == null || _afIsObj(x)) && (y == null || _afIsObj(y)))) {
+          x = x || {}; y = y || {};
           var sk = {}; Object.keys(x).forEach(function(q) { sk[q] = 1; }); Object.keys(y).forEach(function(q) { sk[q] = 1; });
           Object.keys(sk).forEach(function(q) { if (_afJ(x[q]) !== _afJ(y[q])) out[pre + k + '/' + q] = x[q] === undefined ? null : _afClean(x[q]); });
         } else {
@@ -11603,7 +11633,7 @@
         var patch = {};
         _afProjectPatch(target, from, patch, '', p.id);
         Object.keys(patch).forEach(function(path) {
-          var mine = _afMyWrites['projects/' + p.id + '/' + path];
+          var mine = _afMyWrites['projects/' + p.id + '/' + path]; if (mine === undefined && _afMyCreatedP[p.id]) mine = _afJ(_afGetPath(p, path));
           if (/^phases\//.test(path) && mine !== undefined) {
             var c = _afGetPath(p, path) || {}, T = _afGetPath(target, path) || {}, F = _afGetPath(from, path) || {}, v = _afClone(c), hit = 0;
             Object.keys(Object.assign({}, T, F)).forEach(function(k) { if (_afJ(T[k]) === _afJ(F[k])) return; if (_afJ(c[k]) === _afJ(F[k])) { if (T[k] === undefined) delete v[k]; else v[k] = T[k]; hit++; } else skipped++; });
@@ -11614,6 +11644,7 @@
           else skipped++;
         });
       });
+      state.projects.forEach(function(p) { if (oth[p.id] && p.phaseDone) ['plan','design','front','back','qa'].forEach(function(ph) { _afPhReset(p, ph); }); });
       snap.forEach(function(t) {
         if (!t || !t.id || curIds[t.id] || oth[t.id]) return;
         if (_afMyDeletedP[t.id]) { state.projects.push(_afClone(_afMyDeletedP[t.id])); delete _afMyDeletedP[t.id]; delete _afGone.projects[t.id]; applied++; }
@@ -11662,7 +11693,7 @@
       // 2) Recalculate Gantt range when projects change
       recalcGanttRange();
       // 3) Update chat project selector
-      populateChatProjectSelector();
+      populateChatProjectSelector(); try { _afProjRoomHead(); _afChatSync(true); } catch (e) {}
       // 4) Firebase: 바뀐 칸만 즉시 기록 (전체 덮어쓰기 금지)
       if (!_fb.available || !_fb.ref) return;
       _afFlushProjects();
@@ -12657,9 +12688,9 @@
       }
       // 그룹뷰 패널 라벨 업데이트
       var labelMap = { 'by-service':'서비스별', 'by-project':'프로젝트별', 'by-assignee':'담당자별' };
-      if (labelMap[mode]) _updateStGroupLabel(mode, labelMap[mode]);
+      if (labelMap[mode]) { _groupByMode = 'none'; _updateStGroupLabel(mode, labelMap[mode]); }
       else if (mode === 'all' || mode === 'my-issues' || mode === 'bookmarks') {
-        // 그룹뷰 패널 초기화는 안 함 (별도 groupBy 상태 유지)
+        _updateStGroupLabel(_groupByMode, { none: '없음', severity: '심각도별', status: '상태별' }[_groupByMode]);
       }
       renderIssues();
     }
@@ -12868,7 +12899,7 @@
       if (document.getElementById('issueSearchInput')) document.getElementById('issueSearchInput').value = '';
       if (document.getElementById('issueBundleFilter')) document.getElementById('issueBundleFilter').value = '';
       if (document.getElementById('issueProjectFilter')) document.getElementById('issueProjectFilter').value = '';
-      renderIssues();
+      if (_issueViewMode === 'my-issues' || _issueViewMode === 'bookmarks') switchIssueView('all'); else renderIssues();
       _updateFilterBadge();
     }
 
@@ -13233,13 +13264,16 @@ function _persistIssueFilters() {
       else { _persistIssueFilters(); }
       // 프로젝트 필터 옵션 동적 채우기
       var projFilterEl = document.getElementById('issueProjectFilter');
-      if (projFilterEl && projFilterEl.options.length <= 1) {
+      var _pfs = (state.projects || []).map(function(p) { return p.id + p.name; }).join('|');
+      if (projFilterEl && (projFilterEl.options.length <= 1 || projFilterEl.dataset.sig !== _pfs)) {
+        var _pfv = projFilterEl.value; while (projFilterEl.options.length > 1) projFilterEl.remove(1);
+        projFilterEl.dataset.sig = _pfs;
         (state.projects || []).forEach(function(p) {
           var opt = document.createElement('option');
           opt.value = p.id;
           opt.textContent = p.name;
           projFilterEl.appendChild(opt);
-        });
+        }); projFilterEl.value = _pfv; if (projFilterEl.selectedIndex < 0) projFilterEl.value = '';
       }
 
       var statusFilter = document.getElementById('issueStatusFilter').value;
@@ -13315,7 +13349,7 @@ function _persistIssueFilters() {
 
       var filtered = _issues.filter(function(iss) {
         if (statusFilter && iss.status !== statusFilter) return false;
-        if (serviceFilter && _getServiceIds(iss).indexOf(serviceFilter) === -1) return false;
+        if (serviceFilter && !AF13._svcMatch(iss, serviceFilter)) return false;
         if (severityFilter && iss.severity !== severityFilter) return false;
         if (defectTypeFilter && iss.defectType !== defectTypeFilter) return false;
         if (priorityFilter && iss.priority !== priorityFilter) return false;
@@ -13374,7 +13408,7 @@ function _persistIssueFilters() {
       _afSetNum('summaryProgress', progress);
       _afSetNum('summaryResolved', resolved);
       _afSetNum('summaryClosed', closed);
-      document.getElementById('summaryMyIssues').textContent = myIssues;
+      document.getElementById('summaryMyIssues').textContent = myIssues; _afUrgent();
 
       var container = document.getElementById('issuesContainer');
       container.innerHTML = '';
@@ -13627,13 +13661,15 @@ function _persistIssueFilters() {
           });
         }
       }
-
-      // 긴급 뱃지 업데이트
+      updateQaStatusBar();
+    }
+    // 긴급 뱃지 업데이트 (표·간단히 보기에서도)
+    function _afUrgent() {
       var urgentCount = _issues.filter(function(i) {
         if (i.status === '완료') return false;
         if (i.severity === 'Block') return true;
         if (i.deadline) {
-          var diff = (new Date(i.deadline) - new Date()) / (1000 * 60 * 60 * 24);
+          var diff = _dLeft(i.deadline);
           if (diff <= 3 && diff >= 0) return true;
         }
         return false;
@@ -13647,7 +13683,6 @@ function _persistIssueFilters() {
           urgentEl.style.display = 'none';
         }
       }
-      updateQaStatusBar();
     }
 
     function toggleAllIssues(masterCb) {
@@ -19383,7 +19418,8 @@ function renderDeployBundles() {
         var _dep = /^\d{4}-\d{2}-\d{2}$/.test(project.deployDate || '') ? project.deployDate : '';
         dragLabel.style.whiteSpace = 'pre';
         dragLabel.classList.toggle('warn', !!(_dep && phaseData.end > _dep));
-        dragLabel.textContent = (edge === 'l' ? '시작일 ' : edge === 'r' ? '종료일 ' : '') + (deltaDays > 0 ? '+' : '') + deltaDays + '일 · ' + _afMD(phaseData.start) + ' ~ ' + _afMD(phaseData.end) + '\n원래 ' + _afMD(origStart) + ' ~ ' + _afMD(origEnd) + (_dep && phaseData.end > _dep ? '\n배포 목표 ' + _afMD(_dep) + '보다 늦습니다' : '');
+        var _ad = Math.round(edge === 'r' ? (newEnd - oldEnd) / 864e5 : (newStart - oldStart) / 864e5);
+        dragLabel.textContent = (edge === 'l' ? '시작일 ' : edge === 'r' ? '종료일 ' : '') + (_ad > 0 ? '+' : '') + _ad + '일 · ' + _afMD(phaseData.start) + ' ~ ' + _afMD(phaseData.end) + '\n원래 ' + _afMD(origStart) + ' ~ ' + _afMD(origEnd) + (_dep && phaseData.end > _dep ? '\n배포 목표 ' + _afMD(_dep) + '보다 늦습니다' : '');
         dragLabel.style.display = 'block';
         dragLabel.style.left = Math.max(8, Math.min(clientX + 12, window.innerWidth - dragLabel.offsetWidth - 8)) + 'px';
         dragLabel.style.top = Math.max(8, Math.min(clientY - 28, window.innerHeight - dragLabel.offsetHeight - 8)) + 'px';
@@ -22014,17 +22050,17 @@ function renderDeployBundles() {
           return '<button onclick="_setOverviewService(\'' + s + '\')" style="padding:5px 12px;border-radius:14px;border:1px solid ' + (on ? c.color : 'var(--af-line)') + ';background:' + (on ? c.bg : 'var(--af-white)') + ';color:' + (on ? c.color : 'var(--af-sub)') + ';font-size:11px;font-weight:700;cursor:pointer;">' + s + '</button>';
         }).join('') + '</div>';
 
-      var svcIssues = (_issues || []).filter(function(i) { return (_getServiceIds(i) || []).indexOf(svc) !== -1; });
+      var svcIssues = (_issues || []).filter(function(i) { return AF13._svcMatch(i, svc); });
       var openIssues = svcIssues.filter(function(i) { return i.status !== '완료'; });
       var blocks = openIssues.filter(function(i) { return i.severity === 'Block'; }).length;
       var majors = openIssues.filter(function(i) { return i.severity === 'Major'; }).length;
-      var svcProjects = state.projects.filter(function(p) { return (p.serviceTypes || []).indexOf(svc) !== -1; });
+      var svcProjects = state.projects.filter(function(p) { return AF13._svcMatch({ serviceTypes: p.serviceTypes }, svc); });
       var activeProjects = svcProjects.filter(function(p) { return p.status !== '완료' && p.status !== 'Deprecated'; });
       var svcIssueIds = {}; svcIssues.forEach(function(i) { svcIssueIds[i.id] = true; });
       var svcProjIds = {}; svcProjects.forEach(function(p) { svcProjIds[p.id] = true; });
       var svcBundles = (_deployBundles || []).filter(function(b) {
         if (b.status === 'cancelled') return false;
-        return (b.services || []).indexOf(svc) !== -1 || (b.issues || []).some(function(id) { return svcIssueIds[id]; }) || (b.projects || []).some(function(id) { return svcProjIds[id]; });
+        return AF13._svcMatch({ serviceTypes: b.services }, svc) || (b.issues || []).some(function(id) { return svcIssueIds[id]; }) || (b.projects || []).some(function(id) { return svcProjIds[id]; });
       });
       var upcoming = svcBundles.filter(function(b) { return _bOpen(b.status); }).length;
 
@@ -24177,7 +24213,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.44';
+    var AF_BUILD = 'v15.45';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -25161,13 +25197,13 @@ function renderNotifList() {
     var tierRank = function(p) { var i = TIERS.indexOf(p.tier); return i === -1 ? 99 : i; };
     var pk = function(p) { return parked.indexOf(p) !== -1 ? 1 : 0; };
     list.sort(function(a, b) { return pk(a) - pk(b) || tierRank(a) - tierRank(b) || String(a.deployDate || '9999').localeCompare(String(b.deployDate || '9999')) || stRank(a) - stRank(b); });
-    var late = 0, wkDep = 0, noPlan = 0;
+    var late = 0, wkDep = 0, noPlan = 0, openB = liveBundles().filter(function(b) { return b.status === 'planning' || b.status === 'ready'; }).map(function(b) { return { b: b, p: A.readiness(b).pids }; });
     var rows = list.map(function(p) {
       var tk = arr(p.tasks), dn = tk.filter(function(t) { return t.status === 'done'; }).length;
       var odT = tk.filter(function(t) { return t.status !== 'done' && dday(t.end) != null && dday(t.end) < 0; }).length;
       var iss = issuesOf(p.id).filter(function(i) { return i.status !== '완료'; }).length;
       var sp = pSpan(p), ph = curPhase(p), dep = p.deployDate || '';
-      var nb = liveBundles().filter(function(b) { return arr(b.projects).indexOf(p.id) !== -1 && (b.status === 'planning' || b.status === 'ready'); }).sort(function(a, b) { return String(a.targetDate || '9').localeCompare(String(b.targetDate || '9')); })[0];
+      var nb = openB.filter(function(x) { return x.p.indexOf(p.id) !== -1; }).map(function(x) { return x.b; }).sort(function(a, b) { return String(a.targetDate || '9').localeCompare(String(b.targetDate || '9')); })[0];
       var depD = nb && nb.targetDate ? nb.targetDate : dep;
       var isLate = odT > 0 || (sp.e && sp.e < t0() && p.status !== '완료') || (depD && dday(depD) < 0 && p.status !== '완료');
       if (isLate) late++; if (depD && dday(depD) != null && dday(depD) >= 0 && dday(depD) <= 7) wkDep++; if (A.projRisks(p).some(function(x) { return x[2] === 'miss'; })) noPlan++;
@@ -25193,7 +25229,7 @@ function renderNotifList() {
   /* ═══ 페이지: 프로젝트 목록 ═══ */
   A.ui.pf = A.ui.pf || { st: 'active', tier: '', q: '' };
   function pSpan(p) { var s = null, e = null; PH.forEach(function(ph) { var d = p.phases && p.phases[ph]; if (!d) return; var a = dOnly(d.start), b = dOnly(d.end); if (a && (!s || a < s)) s = a; if (b && (!e || b > e)) e = b; }); return { s: s, e: e }; }
-  function curPhase(p) { var t = t0(), cur = ''; PH.forEach(function(ph) { var d = p.phases && p.phases[ph]; if (d && dOnly(d.start) && dOnly(d.end) && dOnly(d.start) <= t && dOnly(d.end) >= t) cur = cur || ph; }); return cur; }
+  function curPhase(p) { var t = t0(), cur = ''; PH.forEach(function(ph) { if (p.phaseDone && p.phaseDone[ph]) return; var d = p.phases && p.phases[ph]; if (d && dOnly(d.start) && dOnly(d.end) && dOnly(d.start) <= t && dOnly(d.end) >= t) cur = cur || ph; }); return cur; }
   function renderProjects(el) {
     var f = A.ui.pf;
     var list = state.projects.filter(function(p) {
@@ -25506,7 +25542,7 @@ function renderNotifList() {
       var cut = (anyF || A.ui.allDone) ? 0 : Date.now() - 14 * 864e5, hiddenDone = 0;
       if (cut) hiddenDone = list.filter(function(i) { return i.status === '완료' && i.updated && new Date(i.resolvedAt || i.updated).getTime() < cut; }).length;
       h += '<div class="a13-board">' + BUCKETS.map(function(bk) {
-        var items = list.filter(function(i) { return bk.st.indexOf(i.status) !== -1 && (bk.k !== 'done' || !i.updated || new Date(i.updated).getTime() >= cut); });
+        var items = list.filter(function(i) { return bk.st.indexOf(i.status) !== -1 && (bk.k !== 'done' || !i.updated || new Date(i.resolvedAt || i.updated).getTime() >= cut); });
         items.sort(function(a, b) { return A._newRank(a, b) || ['Block', 'Major', 'Minor', 'Trivial'].indexOf(a.severity) - ['Block', 'Major', 'Minor', 'Trivial'].indexOf(b.severity) || String(b.updated || '').localeCompare(String(a.updated || '')); });
         return '<div class="a13-col" data-bucket="' + bk.k + '" ondragover="event.preventDefault();this.classList.add(\'drop\')" ondragleave="this.classList.remove(\'drop\')" ondrop="AF13.dropIssue(event,\'' + bk.k + '\')">' +
           '<div class="a13-col-h" style="--bc:' + bk.c + '"><span>' + bk.l + '</span><span class="a13-cnt">' + items.length + '</span></div>' +
@@ -25696,14 +25732,17 @@ function renderNotifList() {
       if (document.getElementById('a13Pop')) return;
     }
     var y = window.scrollY, dk = pg + '|' + (A.cur.arg || ''), dr, oe = A._drKey && document.getElementById(A._drKey.split('|')[0]); if (oe) A._drGet(oe); A._drAll = A._drAll || {}; A._drS = dr = A._drAll[dk] || (A._drAll[dk] = {}); A._drKey = dk;
+    var _fa = document.activeElement, _fk = _fa && el.contains(_fa) && /^(INPUT|TEXTAREA|SELECT)$/.test(_fa.tagName) && _fa.type !== 'date' ? { el: _fa, tag: _fa.tagName, cls: _fa.className, pg: pg, at: Date.now(), dk: A._drKey, ph: _fa.getAttribute('aria-label') || _fa.placeholder || '', s: null, i: [].filter.call(el.querySelectorAll(_fa.tagName), function(x) { return x.className === _fa.className; }).indexOf(_fa) } : null; try { if (_fk) _fk.s = [_fa.selectionStart, _fa.selectionEnd]; } catch (e) {}
     try { def[1](el, A.cur.arg); } catch (e) { console.error('[v13]', e); el.innerHTML = '<div class="a13"><div class="a13-empty"><b>화면을 그리는 중 오류가 났습니다</b>' + esc(e.message) + '<br><br><button class="a13-btn" onclick="AF13.render(true)">다시 시도</button></div></div>'; }
     if (force !== 'nav') window.scrollTo(0, y);
     if (pg === 'a13project') { var _pt = document.getElementById('afPageTitle'), _pp = proj(A.cur.arg); if (_pt && _pp && _pt.textContent !== _pp.id + ' ' + _pp.name) _pt.textContent = _pp.id + ' ' + _pp.name; }
-    var _fo = A._fo; if (_fo && Date.now() - _fo.at < 80 && _fo.pg === pg && !_fo.el.isConnected && (!document.activeElement || document.activeElement === document.body)) { A._fo = null; var _nx = [].filter.call(el.querySelectorAll(_fo.tag), function(x) { return x.className === _fo.cls; })[_fo.i]; if (_nx) _nx.focus({ preventScroll: true }); }
+    var _fo = A._fo && Date.now() - A._fo.at < 600 ? A._fo : force !== 'nav' ? _fk : null;
+    if (_fo && _fo.pg === pg && !_fo.el.isConnected && (!document.activeElement || document.activeElement === document.body)) { var _nx = [].filter.call(el.querySelectorAll(_fo.tag), function(x) { return x.className === _fo.cls; })[_fo.i]; if (_nx && (_fo.ph == null || _fo.ph === (_nx.getAttribute('aria-label') || _nx.placeholder || ''))) { _nx.focus({ preventScroll: true }); _fo.el = _nx; if (_fo.s && _fo.s[0] != null) A._fsel = [_nx, _fo.s]; } else A._fo = null; }
     A._sig = sig();
     try { if (typeof _afIconizeTree === 'function') _afIconizeTree(el); } catch (e) {}
     try { A.uxSearch(el); if (pg === 'a13issues') { A.uxIssues(el); A.uxRound(el); } A.navBadges(); if (A._titleUpd) A._titleUpd(); A.uxGlide(el); } catch (e) { console.warn('[ux]', e); }
     if (dr) A._drPut(el, dr);
+    if (A._fsel) { try { if (document.activeElement === A._fsel[0]) A._fsel[0].setSelectionRange(A._fsel[1][0], A._fsel[1][1]); } catch (e) {} A._fsel = null; }
   };
   A._drS = {};
   // 같은 화면이 다시 그려지거나 안쪽 탭을 오갈 때 쓰던 글·고른 값을 남긴다
@@ -26878,7 +26917,7 @@ function renderNotifList() {
         (pl.short ? '<div class="np-plan-warn">⚠ 표준 일정보다 ' + pl.short + '영업일 부족해 단계마다 줄였어요. 범위를 줄이거나 배포일을 미루는 걸 검토하세요</div>' : '') +
         '<div class="np-plan-act"><button type="button" class="wl-link np-plan-undo">되돌리기</button><button type="button" class="wl-link np-plan-redo">다시 잡기</button></div>' + A.loadH(pl) + '</div>';
       info.querySelector('.np-plan-undo').onclick = function() {
-        PH.forEach(function(ph) { ['start', 'end'].forEach(function(w) { var x = P.querySelector('[data-ph="' + ph + '"][data-w="' + w + '"]'); if (!last || !last.phases || x.value === last.phases[ph][w]) x.value = prev.phases[ph][w]; }); });
+        PH.forEach(function(ph) { ['start', 'end'].forEach(function(w) { var x = P.querySelector('[data-ph="' + ph + '"][data-w="' + w + '"]'); if (canPh && (!last || !last.phases || x.value === last.phases[ph][w])) x.value = prev.phases[ph][w]; }); });
         if (tasksEl && canTk) { var auto = last && last.text != null ? last.text.split('\n') : [], own = tasksEl.value.split('\n').filter(function(l) { var k = auto.indexOf(l); if (k === -1) return true; auto.splice(k, 1); return false; }).join('\n').trim(); tasksEl.value = last && last.text != null ? [prev.text, own].filter(function(z) { return z && z.trim(); }).join('\n') : tasksEl.value; tasksEl.dispatchEvent(new Event('input', { bubbles: true })); }
         last = null; info.innerHTML = '<button type="button" class="a13-btn sm np-plan-redo">배포일 기준으로 다시 잡기</button>'; info.querySelector('.np-plan-redo').onclick = force;
       };
@@ -27053,9 +27092,10 @@ function renderNotifList() {
   A.editProject = function(pid) { A.projectSheet('edit', pid); };
 
   // 새로 쓰던 시트(새 안건·새 배포)는 지우지 않고 숨겨 두었다가, 위에 연 시트를 닫으면 다시 보여 준다
+  A._formSnap = function(P) { return [].map.call(P.querySelectorAll('input:not([type=file]), textarea, select'), function(e) { return e.type === 'checkbox' ? e.checked : e.value; }).join('\u0001') + '\u0002' + [].map.call(P.querySelectorAll('button.on'), function(b) { return b.dataset.v || b.textContent; }).join('\u0001'); };
   A._holdDraft = function(id) {
     var w = document.getElementById(id); if (!w) return;
-    if (!w._isDraft || w.classList.contains('out') || !w._isDraft()) { w.remove(); try { _unlockBodyScroll(); } catch (e) {} return; }
+    if (!w._isDraft || w.classList.contains('out') || !w._isDraft(1)) { w.remove(); try { _unlockBodyScroll(); } catch (e) {} return; }
     w.id = id + 'keep'; w.style.display = 'none';
     var tm = setInterval(function() {
       if (!w.isConnected) { clearInterval(tm); return; }
@@ -27162,7 +27202,7 @@ function renderNotifList() {
       P.querySelectorAll('.np-chips button').forEach(function(b) { b.classList.toggle('on', arr(p.serviceTypes).indexOf(b.dataset.v) !== -1); });
     }
     if (!isNew) A._sheetRefresh = refresh;
-    if (isNew) wrap._isDraft = function() { return ['.np-title', '.np-tasks', '.np-desc', '.np-rat', '.np-deploy', '.np-ai-in', '.np-lk-url'].some(function(c) { var e = q1(c); return e && String(e.value || '').trim(); }) || !!(wrap._links && wrap._links.length) || !!(wrap._aiImgs && wrap._aiImgs.length) || [].some.call(P.querySelectorAll('[data-ph][data-w]'), function(e) { return e.value; }); };
+    if (isNew) wrap._isDraft = function() { return !!q1('.np-title').value.trim() || (wrap._base != null && A._formSnap(P) !== wrap._base) || !!(wrap._links && wrap._links.length) || !!(wrap._aiImgs && wrap._aiImgs.length); };
     wrap._close = closeIt;
     function closeIt(force) {
       if (isNew && !force) {
@@ -27259,7 +27299,7 @@ function renderNotifList() {
     wire();
     P.querySelector('.x').onclick = function() { closeIt(); };
     wrap.addEventListener('mousedown', function(e) { if (e.target === wrap) closeIt(); });
-    if (isNew) { try { A.aiWire(P, wrap, prefill); } catch (e) { console.warn('[ai]', e); } try { A.planWire(P, wrap); } catch (e) { console.warn('[plan]', e); } }
+    if (isNew) { try { A.aiWire(P, wrap, prefill); } catch (e) { console.warn('[ai]', e); } try { A.planWire(P, wrap); } catch (e) { console.warn('[plan]', e); } wrap._base = A._formSnap(P); }
     if (isNew) {
       var submit = function(more) {
         var titleEl = q1('.np-title'), name = titleEl.value.trim();
@@ -27297,7 +27337,7 @@ function renderNotifList() {
           q1('.np-desc').value = ''; q1('.np-rat').value = '';
           try { wrap._links = []; var lb0 = q1('.np-links'); if (lb0) lb0.outerHTML = A.linkBoxH([], false); A.linkWire(P, wrap, null); } catch (e) {}
           try { wrap._ai = null; var ai0 = q1('.np-ai-in'); if (ai0) ai0.value = ''; var ao = q1('.np-ai-out'); if (ao) ao.innerHTML = ''; var at0 = q1('.np-ai-att'); if (at0) at0.innerHTML = ''; wrap._aiImgs = []; } catch (e) {}
-          titleEl.focus(); A.render(true);
+          wrap._base = A._formSnap(P); titleEl.focus(); A.render(true);
         } else { closeIt(true); A.go('a13project', p.id); }
       };
       q1('.np-ok').onclick = function() { submit(false); };
@@ -27372,7 +27412,7 @@ function renderNotifList() {
         '<div>' + pill(st[0], st[1]) + '</div>' +
         '<div class="sv">' + (function() { var s = A._bundleSvcs(b); return s.length ? s.slice(0, 2).map(function(x) { return '<span class="a13-chip">' + esc(x) + '</span>'; }).join('') + (s.length > 2 ? '<span class="a13-hint">+' + (s.length - 2) + '</span>' : '') : '<span style="color:var(--af-disabled)">-</span>'; })() + '</div>' +
         '<div class="ev">' + esc(b.environment || '-') + '</div>' +
-        '<div class="ct">' + (noSv ? A._bundleSvcs(b).slice(0, 2).map(function(x) { return '<span class="a13-chip">' + esc(x) + '</span> '; }).join('') : '') + (noPj ? bundleProjChipsH(b, { ro: 1 }) : '') + (R.total ? (R.tasks.length ? 'Task ' + R.tasks.length : '') + (R.tasks.length && R.iss.length ? ' · ' : '') + (R.iss.length ? '이슈 ' + R.iss.length : '') : (b.notes ? '<span class="a13-chip">노트 ' + String(b.notes).split('\n').filter(function(x) { return x.trim(); }).length + '줄</span>' : '<span style="color:var(--af-disabled)">비어 있음</span>')) + '</div>' +
+        '<div class="ct">' + (noSv || noPj ? '<span class="dup">' + (noSv ? A._bundleSvcs(b).slice(0, 2).map(function(x) { return '<span class="a13-chip">' + esc(x) + '</span> '; }).join('') : '') + (noPj ? bundleProjChipsH(b, { ro: 1 }) : '') + '</span>' : '') + (R.total ? (R.tasks.length ? 'Task ' + R.tasks.length : '') + (R.tasks.length && R.iss.length ? ' · ' : '') + (R.iss.length ? '이슈 ' + R.iss.length : '') : (b.notes ? '<span class="a13-chip">노트 ' + String(b.notes).split('\n').filter(function(x) { return x.trim(); }).length + '줄</span>' : '<span style="color:var(--af-disabled)">비어 있음</span>')) + '</div>' +
         '<div class="pj" onclick="event.stopPropagation()">' + bundleProjChipsH(b) + '</div>' +
         (canW() ? '<div class="ac" onclick="event.stopPropagation()"><button type="button" class="a13-btn sm ghost" title="배포 링크 복사" onclick="AF13.copyBundleLink(event,\'' + q(b.id) + '\')">링크</button><button type="button" class="a13-btn sm" onclick="AF13.bundleSheet(\'' + q(b.id) + '\')">수정</button><button type="button" class="a13-btn sm ghost del" onclick="AF13.deleteBundle(\'' + q(b.id) + '\')">삭제</button></div>' : '<div class="ac" onclick="event.stopPropagation()"><button type="button" class="a13-btn sm ghost" onclick="AF13.copyBundleLink(event,\'' + q(b.id) + '\')">링크</button></div>') +
         noteH(b) + '</div>';
@@ -27993,7 +28033,7 @@ function renderNotifList() {
     var onAsg = function() { return asgBtns().filter(function(b) { return b.classList.contains('on'); }).map(function(b) { return b.dataset.v; }); };
     var setPart = function(v) {
       P.querySelectorAll('.is-part button').forEach(function(x) { x.classList.toggle('on', !!v && x.dataset.v === v); });
-      var r = A.partAssign(onAsg(), autoAsg, v); autoAsg = r.auto; asgBtns().forEach(function(b) { b.classList.toggle('on', r.list.indexOf(b.dataset.v) !== -1); });
+      var tkOn = onAsg().filter(function(x) { return tkAsg.indexOf(x) !== -1; }), r = A.partAssign(onAsg(), autoAsg, v); tkOn.forEach(function(x) { if (r.list.indexOf(x) === -1) r.list.push(x); }); autoAsg = r.auto; asgBtns().forEach(function(b) { b.classList.toggle('on', r.list.indexOf(b.dataset.v) !== -1); });
     };
     P.querySelectorAll('.is-part button').forEach(function(b) { b.onclick = function() { setPart(b.classList.contains('on') ? '' : b.dataset.v); }; });
     P.querySelectorAll('.is-plat button').forEach(function(b) { b.onclick = function() { b.classList.toggle('on'); }; });
@@ -28041,11 +28081,11 @@ function renderNotifList() {
       if (arr(f.projectIds)[0] && pick('.is-pid', arr(f.projectIds)[0])) q1('.is-pid').dispatchEvent(new Event('change', { bubbles: true }));
       else if (exact && !arr(f.projectIds).length && q1('.is-pid').value) { q1('.is-pid').value = ''; q1('.is-pid').dispatchEvent(new Event('change', { bubbles: true })); }
       seg('.a13-seg.sev', f.severity); seg('.is-type', f.type); seg('.is-env', f.environment);
-      var sv = A.svcAll(f); if (sv.length || exact) { setSvc(sv); svcTouched = catTouched = true; }
+      var sv = A.svcAll(f); if (sv.length || exact) { setSvc(sv); svcTouched = catTouched = true; if (exact) { svcTouched = !!P.querySelector('.is-svc .is-svrow:first-child button.on'); catTouched = !!P.querySelector('.a13-catchips button.on'); } }
       if (arr(f.platforms).length) P.querySelectorAll('.is-plat button').forEach(function(b) { b.classList.toggle('on', arr(f.platforms).indexOf(b.dataset.v) !== -1); });
       if (f.jobPart) setPart(f.jobPart);
       if (exact) { xPids = arr(_getProjectIds(f)).filter(function(x) { return x !== q1('.is-pid').value && proj(x); }); drawX(); }
-      if (arr(f.assignees).length || exact) { autoAsg = f.jobPart ? A.jobAutoOf(f) : []; asgBtns().forEach(function(b) { b.classList.toggle('on', arr(f.assignees).indexOf(b.dataset.v) !== -1); b.dataset.touched = '1'; }); }
+      if (arr(f.assignees).length || exact) { autoAsg = f.jobPart ? A.jobAutoOf(f) : []; asgBtns().forEach(function(b) { b.classList.toggle('on', arr(f.assignees).indexOf(b.dataset.v) !== -1); if (!exact || arr(f.assignees).length) b.dataset.touched = '1'; else delete b.dataset.touched; }); }
       pick('.is-ver', f.verifier); pick('.is-defect', f.defectType);
       // 직접 쓴 글은 덮지 않음. 앞서 고른 템플릿이 넣은 글은 새 템플릿 글로 바꿈
       Object.keys(TXT).forEach(function(k) { var e = q1(TXT[k]); if (e.value.trim() && e.value !== e.dataset.tpl) return; e.value = f[k] || ''; e.dataset.tpl = e.value; });
@@ -28120,7 +28160,7 @@ function renderNotifList() {
       var ti = titleEl.value.trim();
       if (!ti) { titleEl.focus(); titleEl.classList.add('err'); setTimeout(function() { titleEl.classList.remove('err'); }, 600); return; }
       var r = read();
-      var iss = A.createIssue(Object.assign(r, { title: ti, pid: q1('.is-pid').value, taskId: q1('.is-task').value, xPids: xPids.slice(), asgSet: 1, jobAuto: autoAsg.slice(), env: r.environment, buildVer: (q1('.is-ver2').value || '').trim(), deadline: q1('.is-due').value, relatedIssues: _getMcValues('is_related'), attachments: (_createIssueAttachments || []).slice() }));
+      var iss = A.createIssue(Object.assign(r, { title: ti, pid: q1('.is-pid').value, taskId: q1('.is-task').value, xPids: xPids.slice(), asgSet: 1, jobAuto: autoAsg.filter(function(x) { return tkAsg.indexOf(x) === -1; }), env: r.environment, buildVer: (q1('.is-ver2').value || '').trim(), deadline: q1('.is-due').value, relatedIssues: _getMcValues('is_related'), attachments: (_createIssueAttachments || []).slice() }));
       if (!iss) return;
       toast(iss.id + ' 등록');
       if (more) {
@@ -28210,7 +28250,8 @@ function renderNotifList() {
     wireP();
     var nSel = !prefill.items && A.cur.page === 'a13deploy' && state.currentTab === 'a13deploy' && A.ui.dv !== 'all' ? Object.keys(A.dsel || {}).length : 0;
     if (nSel) { var nh = document.createElement('p'); nh.className = 'a13-hint bf-sel'; nh.textContent = '왼쪽에서 체크한 후보 ' + nSel + '건을 함께 담습니다'; q1('.bf-title').after(nh); }
-    wrap._isDraft = function() { return q1('.bf-title').value.trim() !== String(prefill.title || '').trim() || q1('.bf-date').value !== (prefill.date || '') || !!q1('.bf-notes').value.trim() || !!q1('.bf-tc').value.trim() || !!P.querySelector('.bf-svc button.on'); };
+    var snapB = function() { return A._formSnap(P) + '|' + selP.join(','); }, base0 = snapB();
+    wrap._isDraft = function(hold) { return snapB() !== base0 || !!(hold && q1('.bf-title').value.trim()); };
     var close = function(ok) { if (ok !== 1 && wrap._isDraft() && !confirm('작성 중인 내용이 있습니다. 닫을까요?')) return; wrap.classList.add('out'); setTimeout(function() { wrap.remove(); try { _unlockBodyScroll(); } catch (e) {} }, 180); };
     var submit = function() {
       var t = q1('.bf-title').value.trim(); if (!t) { q1('.bf-title').focus(); q1('.bf-title').classList.add('err'); setTimeout(function() { q1('.bf-title').classList.remove('err'); }, 600); return; }
@@ -28222,6 +28263,7 @@ function renderNotifList() {
       if (!b) return;
       toast('"' + t + '" 배포를 만들었습니다');
       var nb = document.getElementById('a13NewB'), nd = document.getElementById('a13NewBD'); if (nb && prefill.title != null && nb.value === prefill.title) { nb.value = ''; if (nd) nd.value = ''; }
+      if (prefill.title) Object.keys(A._drAll || {}).forEach(function(k) { var o = A._drAll[k]; if (o && o.a13NewB && String(o.a13NewB.v).trim() === String(prefill.title).trim()) { delete o.a13NewB; delete o.a13NewBD; } });
       close(1);
       if (Object.keys(A.dsel || {}).length && !prefill.items && nSel) A.putSelected(b.id); else A.render(true);
       if (prefill.after) prefill.after(b);
@@ -28638,9 +28680,9 @@ function renderNotifList() {
     var mid = me(); if (!mid || !A.wlReady) return [];
     var t = wlToday(), cur = wlWeek(t), lw = wlWeek(wlAdd(cur.mon, -7)), have = {};
     var thisDays = [0, 1, 2, 3, 4].map(function(i) { return wlAdd(cur.mon, i); });
-    var haveL = wlItems((wlWk(mid, cur.key) || {}).plan).concat([].concat.apply([], thisDays.map(function(d) { return wlItems((wlDay(mid, d) || {}).plan); }))); haveL.forEach(function(x) { if (x.r) have[x.r] = 1; });
+    var haveL = wlItems((wlWk(mid, cur.key) || {}).plan).concat([].concat.apply([], thisDays.map(function(d) { return wlItems((wlDay(mid, d) || {}).plan); }))); haveL.forEach(function(x) { if (x.r) have[x.r] = 1; }); var hRoot = wlRoots(haveL);
     var out = [], seen = {}, doneLW = wlDoneInWeek(mid, lw);
-    var push = function(x, kind, key) { if (wlDone(x) || (x.r && x.r.indexOf('meet:') === 0) || (x.r && have[x.r]) || wlSameT(doneLW._L, x) || (x.r && doneLW[x.r])) return; var o = { t: x.t, p: x.p, ps: x.ps, r: x.r, c: x.c, id: x.id, kind: kind, key: key }, k = -1; out.some(function(y, i) { if ((x.r && y.r === x.r) || wlSameT([y], x)) { k = i; return true; } return false; }); if (k === -1) out.push(o); else if (kind === 'd') out[k] = o; };
+    var push = function(x, kind, key) { if (wlDone(x) || (x.r && x.r.indexOf('meet:') === 0) || (x.r && have[x.r]) || wlSameT(doneLW._L, x) || (x.r && doneLW[x.r])) return; var rt = wlRoot(kind, key, x); if (hRoot[rt] || doneLW._R[rt]) return; var o = { rt: rt, t: x.t, p: x.p, ps: x.ps, r: x.r, c: x.c, id: x.id, kind: kind, key: key }, k = -1; out.some(function(y, i) { if ((x.r && y.r === x.r) || y.rt === rt || wlSameT([y], x)) { k = i; return true; } return false; }); if (k === -1) out.push(o); else if (kind === 'd') out[k] = o; };
     [0, 1, 2, 3, 4].forEach(function(i) { var d = wlAdd(lw.mon, i); wlItems((wlDay(mid, d) || {}).plan).forEach(function(x) { push(x, 'd', d); }); });
     wlItems((wlWk(mid, lw.key) || {}).plan).forEach(function(x) { push(x, 'w', lw.key); });
     // 같은 일이 여러 날 이월된 경우 마지막 것만 남김
@@ -28649,11 +28691,12 @@ function renderNotifList() {
   A.wwCarryLast = function() {
     var list = A.wlLastWeekOpen(); if (!list.length) return;
     var mid = me(), wk = wlWeek(wlToday()).key, p = {}, base = Date.now();
-    list.forEach(function(x, i) { var v = { t: x.t, d: false, o: base + i, c: x.kind === 'd' ? x.key : wlWeek(wlToday()).mon }; if (x.p) v.p = x.p; if (x.p && Array.isArray(x.ps) && x.ps.length) v.ps = x.ps.slice(); if (x.r && x.r.indexOf('week:') !== 0) v.r = x.r; p['plan/' + wlId() + i] = v; });
+    list.forEach(function(x, i) { var v = { t: x.t, d: false, o: base + i, c: x.kind === 'd' ? x.key : wlWeek(wlToday()).mon, cr: x.rt }; if (x.p) v.p = x.p; if (x.p && Array.isArray(x.ps) && x.ps.length) v.ps = x.ps.slice(); if (x.r && x.r.indexOf('week:') !== 0) v.r = x.r; p['plan/' + wlId() + i] = v; });
     if (wlWrite(mid, 'weeks/' + wk, p, list.length + '건을 이번주 계획으로 가져왔습니다')) A.render(true);
   };
   A.wwDoneLast = function(kind, key, id) {
-    var mid = me(), p = {}; p['plan/' + id + '/d'] = true;
+    var mid = me(), p = {}; p['plan/' + id + '/d'] = true; var it0 = ((wlNode(mid, kind === 'w' ? 'w' : 'd', key) || {}).plan || {})[id], wa0 = kind !== 'w' && it0 && it0.r && it0.r.indexOf('week:') === 0 ? it0.r.split(':') : null;
+    if (wa0 && ((wlWk(mid, wa0[1]) || {}).plan || {})[wa0[2]]) { var wp0 = {}; wp0['plan/' + wa0[2] + '/d'] = true; wlWrite(mid, 'weeks/' + wa0[1], wp0); }
     if (wlWrite(mid, (kind === 'w' ? 'weeks/' : 'days/') + key, p, '완료로 바꿨습니다')) A.render(true);
   };
   A.wwHideLast = function() { try { localStorage.setItem('a13_ww_hide_' + wlWeek(wlToday()).key, '1'); } catch (e) {} A.render(true); };
@@ -28937,10 +28980,10 @@ function renderNotifList() {
   }
   // 그 주(월~금 일지 + 주간 계획)에서 한 번이라도 완료로 체크한 일의 제목·연결값
   function wlDoneInWeek(mid, wk) {
-    var o = { _L: [] }; if (!wk || !wk.mon) return o;
-    var mark = function(x) { if (wlDone(x)) { o._L.push(x); if (x.r) o[x.r] = 1; } };
-    [0, 1, 2, 3, 4, 5, 6].forEach(function(i) { wlItems((wlDay(mid, wlAdd(wk.mon, i)) || {}).plan).forEach(mark); });
-    wlItems((wlWk(mid, wk.key) || {}).plan).forEach(mark);
+    var o = { _L: [], _R: {} }; if (!wk || !wk.mon) return o;
+    var mark = function(x, kd, ky) { if (wlDone(x)) { o._L.push(x); if (x.r) o[x.r] = 1; if (mid === me()) o._R[wlRoot(kd, ky, x)] = 1; } };
+    [0, 1, 2, 3, 4, 5, 6].forEach(function(i) { var d = wlAdd(wk.mon, i); wlItems((wlDay(mid, d) || {}).plan).forEach(function(x) { mark(x, 'd', d); }); });
+    wlItems((wlWk(mid, wk.key) || {}).plan).forEach(function(x) { mark(x, 'w', wk.key); });
     return o;
   }
   function wlWkOfKey(k) { var m = /^(\d{4})-W(\d{2})$/.exec(k || ''); if (!m) return null; var j4 = new Date(+m[1], 0, 4); var mon = new Date(j4); mon.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (+m[2] - 1) * 7); return wlWeek(ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate())); }
@@ -28951,12 +28994,17 @@ function renderNotifList() {
     return xs.filter(function(x) { var k = idx(function(y) { return wlSameT([y], x); }); if (k === -1) return true; used[k] = 1; return false; })
       .filter(function(x) { var k = idx(function(y, i) { return !used[i] && y.c && y.t === x.t; }); if (k === -1) return true; used[k] = 1; return false; });
   }
-  function wlRoot(kind, key, x) { return x.cr || kind + ':' + key + ':' + x.id; } // 처음 적은 날의 항목
+  // 처음 적은 항목. 주간 계획에서 담은 일은 그 주간 계획 항목이 처음이다
+  function wlRoot(kind, key, x) {
+    if (x.r && x.r.indexOf('week:') === 0) { var a = x.r.split(':'), w = ((wlWk(me(), a[1]) || {}).plan || {})[a[2]]; return (w && w.cr) || (!w && x.cr) || 'w:' + a[1] + ':' + a[2]; }
+    return x.cr || kind + ':' + key + ':' + x.id;
+  }
+  function wlRoots(xs, kind, key) { var o = {}; xs.forEach(function(x) { o[wlRoot(kind || '', key || '', x)] = 1; if (x.cr) o[x.cr] = 1; }); return o; }
   function wlCarry(mid, kind, fromKey, toKey) {
     var src = wlNode(mid, kind, fromKey), dst = wlNode(mid, kind, toKey);
-    var have = {}, dl = wlItems(dst && dst.plan); dl.forEach(function(x) { if (x.r) have[x.r] = 1; if (x.cr) have['cr ' + x.cr] = 1; }); var noR = function(x) { return !x.r || x.r.indexOf('week:') === 0; }; dl = dl.filter(noR);
-    var dn = kind === 'w' ? wlDoneInWeek(mid, wlWkOfKey(fromKey)) : { _L: [] };
-    var open = wlItems(src && src.plan).filter(function(x) { return !wlDone(x) && !(x.r && have[x.r]) && !have['cr ' + wlRoot(kind, fromKey, x)] && !wlSameT(dn._L, x) && !(x.r && dn[x.r]); });
+    var have = {}, dl = wlItems(dst && dst.plan); var roots = wlRoots(dl, kind, toKey); dl.forEach(function(x) { if (x.r) have[x.r] = 1; }); var noR = function(x) { return !x.r || x.r.indexOf('week:') === 0; }; dl = dl.filter(noR);
+    var dn = kind === 'w' ? wlDoneInWeek(mid, wlWkOfKey(fromKey)) : { _L: [], _R: {} };
+    var open = wlItems(src && src.plan).filter(function(x) { return !wlDone(x) && !(x.r && have[x.r]) && !roots[wlRoot(kind, fromKey, x)] && !dn._R[wlRoot(kind, fromKey, x)] && !wlSameT(dn._L, x) && !(x.r && dn[x.r]); });
     var left = wlNotIn(dl, open.filter(noR));
     return open.filter(function(x) { return !noR(x) || left.indexOf(x) !== -1; });
   }
@@ -28974,7 +29022,7 @@ function renderNotifList() {
   function wlReWeek(mid, key, it) {
     if (it.r && it.r.indexOf('week:') !== 0) return it.r;
     var wk = wlWeek(key).key; if (it.r && it.r.indexOf('week:' + wk + ':') === 0) return it.r;
-    var y = wlItems((wlWk(mid, wk) || {}).plan).find(function(x) { return !wlDone(x) && wlSameT([x], it); });
+    var L = wlItems((wlWk(mid, wk) || {}).plan), rt = it.r || it.cr ? wlRoot('', '', it) : '', y = (rt && L.find(function(x) { return x.cr === rt || 'w:' + wk + ':' + x.id === rt; })) || L.find(function(x) { return !wlDone(x) && wlSameT([x], it); });
     return y ? 'week:' + wk + ':' + y.id : it.r || '';
   }
   A.wlStartAdd = function() {
@@ -28982,7 +29030,7 @@ function renderNotifList() {
     var key = wlKeyOf('d'), mid = me(), n = 0;
     boxes.forEach(function(b) {
       var ref = b.dataset.ref, a = ref.split(':'); A._wlLast = null;
-      if (a[0] === 'carry') { var it = ((wlDay(mid, a[1]) || {}).plan || {})[a[2]]; if (it && A.wlAddItem('d', key, it.t, { cr: it.cr || 'd:' + a[1] + ':' + a[2], p: it.p || '', ps: it.ps, r: wlReWeek(mid, key, it), c: it.c || a[1] })) n++; }
+      if (a[0] === 'carry') { var it = ((wlDay(mid, a[1]) || {}).plan || {})[a[2]]; if (it && A.wlAddItem('d', key, it.t, { cr: wlRoot('d', a[1], { id: a[2], cr: it.cr, r: it.r }), p: it.p || '', ps: it.ps, r: wlReWeek(mid, key, it), c: it.c || a[1] })) n++; }
       else if (a[0] === 'week') { var w2 = ((wlWk(mid, a[1]) || {}).plan || {})[a[2]]; if (w2 && A.wlAddItem('d', key, w2.t, { p: w2.p || '', ps: w2.ps, r: ref })) n++; }
       else if (a[0] === 'meet') { var lab = b.parentNode && b.parentNode.querySelector('.tt'); if (lab && A.wlAddItem('d', key, lab.textContent, { r: ref })) n++; }
       else if (a[0] === 'tpl') { var tp = wlTpl(mid).find(function(x) { return x.id === a[1]; }); if (tp && A.wlAddItem('d', key, tp.t, { p: tp.p || '', r: 'tpl:' + tp.id })) n++; }
@@ -29059,8 +29107,8 @@ function renderNotifList() {
     var mid = me(), today = wlItems((wlDay(mid, date) || {}).plan), have = {};
     today.forEach(function(x) { have[x.r || x.t] = 1; });
     var rows = [], prev = wlPrevDay(mid, date);
-    if (prev) wlCarry(mid, 'd', prev, date).forEach(function(x) { rows.push({ ref: 'carry:' + prev + ':' + x.id, t: x.t, p: x.p, tag: wlMD(prev) + ' 미완료', on: true }); });
-    var wk = wlWeek(date); wlItems((wlWk(mid, wk.key) || {}).plan).forEach(function(x) { var r = 'week:' + wk.key + ':' + x.id; if (!wlDone(x) && !have[r] && !wlSameT(today.filter(function(y) { return !y.r || y.r.indexOf('week:') === 0; }), x)) rows.push({ ref: r, t: x.t, p: x.p, tag: '이번주 계획', on: false }); });
+    var cw0 = {}; if (prev) wlCarry(mid, 'd', prev, date).forEach(function(x) { var wr = wlReWeek(mid, date, x); if (wr) cw0[wr] = 1; rows.push({ ref: 'carry:' + prev + ':' + x.id, t: x.t, p: x.p, tag: wlMD(prev) + ' 미완료', on: true }); });
+    var wk = wlWeek(date); wlItems((wlWk(mid, wk.key) || {}).plan).forEach(function(x) { var r = 'week:' + wk.key + ':' + x.id; if (!wlDone(x) && !have[r] && !cw0[r] && !wlSameT(today.filter(function(y) { return !y.r || y.r.indexOf('week:') === 0; }), x)) rows.push({ ref: r, t: x.t, p: x.p, tag: '이번주 계획', on: false }); });
     var dow = String(wlDow(date)); wlTpl(mid).forEach(function(x) { if (x.w.indexOf(dow) !== -1 && !have[x.t] && !have['tpl:' + x.id]) rows.push({ ref: 'tpl:' + x.id, t: x.t, p: x.p, tag: '반복', on: true }); });
     if (mid === me()) A.meetOf(date).forEach(function(m) { var r = wlMeetRef(date, m); if (!have[r] && !have['회의 — ' + m.t]) rows.push({ ref: r, t: '회의 — ' + m.t, p: '', tag: m.s + '~' + m.e, on: true }); });
     var uid0 = state.currentUser && state.currentUser.uid, tmr = wlAdd(date, 1);
@@ -29992,12 +30040,12 @@ function renderNotifList() {
     A.closeTop = function() { var oc = window.confirm, n = 0; window.confirm = function(m) { n++; return n > 1 ? false : oc.call(window, m); }; try { return closeTop0(); } finally { window.confirm = oc; } };
     var closeTop0 = function() {
       var el;
+      if ((el = document.getElementById('globalSearchOverlay')) && vis(el)) { try { closeGlobalSearch(); } catch (e) { escOn(el); } if (vis(el)) escOn(el); return true; }
       if (document.getElementById('a13Psel')) { closePsel(); return true; }
       if ((el = document.getElementById('a13Pop'))) { escOn(el); if (document.getElementById('a13Pop')) { try { closePop(); } catch (e) {} } return true; }
       if ((el = document.getElementById('afMobMore'))) { var bg = document.getElementById('afMobMoreBg'); if (bg) bg.click(); else el.remove(); return true; }
       if (document.body.classList.contains('af-iss-top') && !document.querySelector('.a13-np-bg:not(.af-under):not(.out), .a13-sheet-bg:not(.af-under)') && document.querySelector('.issue-detail-panel.open')) { try { closeIssueDetail(); } catch (e) {} return true; }
       var sh = document.querySelectorAll('.a13-np-bg, .a13-sheet-bg'); if (sh.length) { el = sh[sh.length - 1]; var inner = el.firstElementChild || el; escOn(inner); if (el.isConnected && vis(el)) el.click(); if (el.isConnected && vis(el)) escOn(document); return true; }
-      if ((el = document.getElementById('globalSearchOverlay')) && vis(el) && el.classList.contains('show') !== false) { try { closeGlobalSearch(); } catch (e) { escOn(el); } if (vis(el)) escOn(el); return true; }
       var mo = [].filter.call(document.querySelectorAll('.modal-overlay.show'), vis); if (mo.length) { el = mo[mo.length - 1]; el.click(); return true; }
       if ((el = document.querySelector('.issue-detail-panel.open'))) { try { closeIssueDetail(); } catch (e) { el.classList.remove('open'); } return true; }
       if ((el = document.querySelector('.detail-panel.open'))) { try { closeDetailPanel(); } catch (e) { el.classList.remove('open'); } return true; }

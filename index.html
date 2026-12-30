@@ -6858,6 +6858,16 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.36</span>
+              <span class="rn-version-title">바뀐 값만 저장</span>
+              <span class="rn-version-date">2026-12-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건을 하나 저장할 때 바뀌지 않은 다른 안건의 단계 일정까지 다시 저장하던 것을 고쳤습니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.35</span>
               <span class="rn-version-title">화면 이슈 46건 고침</span>
               <span class="rn-version-date">2026-12-30</span>
@@ -11057,7 +11067,8 @@
     var _AF_DEEP = { phases: 1, assignments: 1 };
     var _AF_ARR_MERGE = { comments: 1, attachments: 1 };
     function _afClone(v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }
-    function _afJ(v) { return JSON.stringify(v === undefined ? null : v); }
+    // 비교용 문자열: 칸 순서만 다른 같은 값은 같다고 본다(서버는 이름순, 화면은 입력순이라 안 바뀐 일정까지 다시 저장되던 것)
+    function _afJ(v) { return JSON.stringify(v === undefined ? null : v, function(k, x) { if (!_afIsObj(x)) return x; var o = {}; Object.keys(x).sort().forEach(function(q) { o[q] = x[q]; }); return o; }); }
     function _afEmpty(v) { return v == null || v === '' || (Array.isArray(v) && v.length === 0) || (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0); }
     function _afSame(a, b) { var ea = _afEmpty(a), eb = _afEmpty(b); if (ea || eb) return ea && eb; return _afJ(a) === _afJ(b); }
     function _afIsObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -23726,7 +23737,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.35';
+    var AF_BUILD = 'v15.36';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);

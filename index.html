@@ -6865,6 +6865,27 @@
 
           <div class="rn-version-block rn-latest">
             <div class="rn-version-header">
+              <span class="rn-version-tag">v15.43</span>
+              <span class="rn-version-title">점검에서 찾은 오류 수정</span>
+              <span class="rn-version-date">2026-12-30</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>새 안건을 쓰다가 비슷한 안건을 열어 봐도, 닫으면 쓰던 내용이 그대로 있습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>이슈를 복사하면 원본의 안건·환경·플랫폼·직군·빌드가 그대로 들어갑니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 화면의 이슈 빠른 등록도 [커뮤니티]처럼 시작하면 영역이 들어갑니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>업무일지: 이월한 뒤 제목을 고친 일도 완료하면 이번 주 계획에 함께 완료됩니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>새 안건의 자동 일정을 되돌려도 직접 쓴 Task는 남습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 정보창에서 링크를 쓰다가 상태를 바꿔도 쓰던 링크가 남습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>스케줄의 이슈별·담당자별 보기에 이슈 변경이 바로 반영되고, 담당자별 보기의 이슈도 검색·상태 필터를 따릅니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>담당자별 스케줄에서 이슈 막대를 누르면 스케줄 화면 그대로 상세만 열립니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>완료로 넘긴 단계는 팀 화면의 마감·부하에 더 세지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>업무일지: 이미 담은 검증 업무가 다시 추천되지 않습니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 이름을 바꾸면 채팅방 제목도 바뀝니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-fix">수정</span>안건 정보에서 설명을 고치고 Tab을 누르면 다음 칸으로 넘어갑니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
+            <div class="rn-version-header">
               <span class="rn-version-tag">v15.42</span>
               <span class="rn-version-title">점검에서 찾은 오류 수정</span>
               <span class="rn-version-date">2026-12-30</span>
@@ -9656,11 +9677,12 @@
       el.dataset.room = room; el.value = _chatDraft[room] || '';
     }
 
+    function _afProjRoomHead() { var id = state.selectedProjectChat, p = id && state.projects.find(function(x) { return x.id === id; }), t = document.getElementById('projectRoomTitle'); if (id && t) t.textContent = p ? p.name : id; }
     function enterRoom(projId) {
       _chatDraftSwap('projectChatText', 'p:' + projId);
       state.selectedProjectChat = projId;
       var proj = state.projects.find(function(p) { return p.id === projId; });
-      document.getElementById('projectRoomTitle').textContent = proj ? proj.name : projId;
+      _afProjRoomHead();
       document.getElementById('projectRoomListView').style.display = 'none';
       document.getElementById('projectRoomView').style.display = 'flex';
       // Mark as reading
@@ -9797,7 +9819,7 @@
       var panel = document.getElementById('chatPanel');
       if (!panel.classList.contains('open')) {
         panel.classList.add('open');
-        clearChatBadge();
+        clearChatBadge(); _afProjRoomHead();
         _lockBodyScroll();
       }
       switchChatTab('issue');
@@ -9856,7 +9878,7 @@
       var panel = document.getElementById('chatPanel');
       panel.classList.toggle('open');
       if (panel.classList.contains('open')) {
-        clearChatBadge();
+        clearChatBadge(); _afProjRoomHead();
         _lockBodyScroll();
       } else {
         _unlockBodyScroll();
@@ -11940,6 +11962,7 @@
 
     function _saveIssuesToLocal() {
       try { var _ri = state.selectedIssueChat && _issues.find(function(i) { return i && i.id === state.selectedIssueChat; }); if (_ri) _afIssueRoomHead(_ri); } catch (e) {}
+      if (state.currentTab === 'schedule' && (state.view === 'issue' || state.view === 'member') && !window._afGIssT) window._afGIssT = setTimeout(function() { window._afGIssT = 0; if (state.currentTab !== 'schedule') return; if (Date.now() - (window._afDrag || 0) < 1500) { _saveIssuesToLocal(); return; } renderGantt(); }, 80);
       try {
         var trimmed = _issues.slice(-500);
         localStorage.setItem(_LS_ISSUES_KEY, JSON.stringify(trimmed));
@@ -14286,7 +14309,7 @@ function _persistIssueFilters() {
         btn.onclick = function() {
           Object.keys(_selectedIssues).forEach(function(id) {
             var iss = _issues.find(function(i) { return i.id === id; });
-            if (iss) { iss.assignee = member.id; iss.assignees = [member.id]; iss.updated = new Date().toISOString(); }
+            if (iss) { iss.assignee = member.id; iss.assignees = [member.id]; if (iss.jobPart) iss.jobAuto = ''; iss.updated = new Date().toISOString(); }
           });
           _saveIssuesToLocal();
           if (_fb && _fb.db) {
@@ -18688,6 +18711,15 @@ function renderDeployBundles() {
 
     }
 
+    function _afIssFilterOk(iss) {
+      if (!state.filters.status && iss.status === '완료') return false;
+      if (state.filters.status && ({ '대기': ['등록', '검토 중'], '진행': ['작업 진행 중', '검증 진행 중', '운영배포예정'], '완료': ['완료'], '연기': ['테스트 보류', '현재작업불가'] }[state.filters.status] || []).indexOf(iss.status || '등록') === -1) return false;
+      if (state.filters.member && _getAssigneeIds(iss).indexOf(state.filters.member) === -1 && iss.verifier !== state.filters.member) return false;
+      if (state.filters.tier && !(iss.projectIds && iss.projectIds.length ? iss.projectIds : [iss.projectId]).some(function(id) { var p = _findProjectById(id); return p && p.tier === state.filters.tier; })) return false;
+      var q = String(state.filters.search || '').toLowerCase();
+      if (q && (iss.id + ' ' + (iss.title || '') + ' ' + (iss.projectIds || [iss.projectId]).join(' ')).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    }
     function renderIssueView(namesScroll, ganttBars) {
       var statusOrder = ['등록', '검토 중', '작업 진행 중', '검증 진행 중', '운영배포예정', '테스트 보류', '현재작업불가', '완료'];
       var sevColors = { 'Block': '#ef4444', 'Major': '#f97316', 'Minor': '#3b82f6', 'Trivial': '#919191' };
@@ -18730,13 +18762,9 @@ function renderDeployBundles() {
 
       // Filter out completed unless status filter is set
       var filteredIssues = _issues.filter(function(iss) {
-        if (!state.filters.status && iss.status === '완료') return false;
-        if (state.filters.status && ({ '대기': ['등록', '검토 중'], '진행': ['작업 진행 중', '검증 진행 중', '운영배포예정'], '완료': ['완료'], '연기': ['테스트 보류', '현재작업불가'] }[state.filters.status] || []).indexOf(iss.status || '등록') === -1) return false;
-        if (state.filters.member && _getAssigneeIds(iss).indexOf(state.filters.member) === -1 && iss.verifier !== state.filters.member) return false;
-        if (state.filters.tier && !(iss.projectIds && iss.projectIds.length ? iss.projectIds : [iss.projectId]).some(function(id) { var p = _findProjectById(id); return p && p.tier === state.filters.tier; })) return false;
-        if (state.filters.search && !iss.title.includes(state.filters.search) && !iss.id.includes(state.filters.search)) return false;
-        return true;
+        return _afIssFilterOk(iss);
       });
+
 
       var grouped = {};
       statusOrder.forEach(function(s) { grouped[s] = []; });
@@ -18908,7 +18936,7 @@ function renderDeployBundles() {
 
       // Also include issues assigned to members
       _issues.forEach(function(iss) {
-        if (iss.status === '완료') return;
+        if (!_afIssFilterOk(iss)) return;
         var hasS = iss.scheduleStart && iss.scheduleEnd;
         var issCreated = hasS ? parseLocalDate(iss.scheduleStart) : iss.created ? new Date(iss.created) : null;
         var issDeadline = hasS ? parseLocalDate(iss.scheduleEnd) : iss.deadline ? parseLocalDate(iss.deadline) : null;
@@ -19000,12 +19028,6 @@ function renderDeployBundles() {
               bar.style.cursor = 'pointer';
               bar.onclick = function(e) {
                 e.stopPropagation();
-                state.currentTab = 'issues';
-                document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
-                document.querySelector('.tab[data-tab="issues"]').classList.add('active');
-                document.querySelectorAll('.tab-content').forEach(function(tc) { tc.classList.remove('active'); });
-                document.getElementById('issues').classList.add('active');
-                renderIssues();
                 openIssueDetail(item.project.id);
               };
             } else {
@@ -19109,6 +19131,7 @@ function renderDeployBundles() {
             if (!qb || _afJ(_afGetPath(qb, f)) !== from) break;
             _afSetPath(qb, f, to); L[i].d = 1;
             if (!qa || _afJ(_afGetPath(qa, f)) !== from) break;
+            if (_afJ(_afGetPath(by(state.projects, p0.id), f)) !== _afJ(to)) break;
             _afSetPath(qa, f, to);
           }
         });
@@ -19120,8 +19143,9 @@ function renderDeployBundles() {
       if (i === undoStack.length - 1) { undo(); return; }
       if (!_checkWritePermission()) return;
       undoStack.splice(i, 1); redoStack.push(u);
+      var r = _afSafeRestore(u.b, u.a);
       try { _afUndoRebase(u, undoStack.slice(i)); } catch (e) {}
-      var r = _afSafeRestore(u.b, u.a); saveProjects(); rerenderCurrentTab();
+      saveProjects(); rerenderCurrentTab();
       _showToast(r.skipped ? '그 뒤에 바뀐 ' + r.skipped + '곳은 유지했습니다' : '되돌리기 완료');
     }
     function redo() {
@@ -19269,7 +19293,7 @@ function renderDeployBundles() {
         const delta = clientX - startX;
         if (!isDragging && Math.abs(delta) < DRAG_THRESHOLD) return;
         if (!isDragging) pushUndo(true); // 실제로 끌기 시작할 때만 저장(누르기만 하면 되돌리기 단계가 쌓이지 않게)
-        isDragging = true;
+        isDragging = true; window._afDrag = Date.now();
         if (isTouch) ev.preventDefault();
 
         const deltaDays = Math.round(delta / (DAY_WIDTH * state.zoom));
@@ -24076,7 +24100,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.42';
+    var AF_BUILD = 'v15.43';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -25252,7 +25276,7 @@ function renderNotifList() {
   };
   A.quickIssue = function(pid) {
     var i = document.getElementById('a13PIss'); if (!i || !i.value.trim()) return;
-    var iss = A.createIssue({ title: i.value, pid: pid, severity: segVal(i.parentNode), env: 'development', verifier: me() || '' });
+    var iss = A.createIssue({ title: i.value, pid: pid, severity: segVal(i.parentNode), env: 'development', verifier: me() || '', buildCategory: A.catFromTitle(i.value) });
     if (iss) { i.value = ''; toast(iss.id + ' 등록'); A.render(true); setTimeout(function() { var x = document.getElementById('a13PIss'); if (x) x.focus(); }, 30); }
   };
   A.bundleFromProject = function(pid) {
@@ -25486,7 +25510,7 @@ function renderNotifList() {
     ids.forEach(function(id) {
       var i = _issues.find(function(x) { return x.id === id; }); if (!i) return;
       if (kind === 'status') i.status = v;
-      if (kind === 'assignee') { if (v === '__none') { i.assignees = []; i.assignee = ''; } else { i.assignees = [v]; i.assignee = v; } }
+      if (kind === 'assignee') { if (v === '__none') { i.assignees = []; i.assignee = ''; } else { i.assignees = [v]; i.assignee = v; } if (i.jobPart) i.jobAuto = ''; }
       i.updated = iso();
       saveIssueData(i);
     });
@@ -25580,6 +25604,10 @@ function renderNotifList() {
     A._inR = 1; try { A._render(force); } finally { A._inR = 0; }
     if (A._reR) { var r = A._reR; A._reR = 0; A.render(r === 1 ? undefined : r); }
   };
+  document.addEventListener('blur', function(e) {
+    var n = e.relatedTarget, el = n && A.cur && document.getElementById(A.cur.page); if (!n || !el || !el.contains(n) || !(e.target instanceof Element) || !el.contains(e.target)) return;
+    A._fo = { el: n, tag: n.tagName, cls: n.className, pg: A.cur.page, at: Date.now(), i: [].filter.call(el.querySelectorAll(n.tagName), function(x) { return x.className === n.className; }).indexOf(n) };
+  }, true);
   A._render = function(force) {
     try { if (A._sheetRefresh) A._sheetRefresh(); if (A._bsRefresh) A._bsRefresh(); } catch (e) { console.warn(e); }
     var pg = A.cur.page, def = PAGES[pg]; if (!def) return;
@@ -25592,6 +25620,8 @@ function renderNotifList() {
     var y = window.scrollY, dk = pg + '|' + (A.cur.arg || ''), dr, oe = A._drKey && document.getElementById(A._drKey.split('|')[0]); if (oe) A._drGet(oe); A._drAll = A._drAll || {}; A._drS = dr = A._drAll[dk] || (A._drAll[dk] = {}); A._drKey = dk;
     try { def[1](el, A.cur.arg); } catch (e) { console.error('[v13]', e); el.innerHTML = '<div class="a13"><div class="a13-empty"><b>화면을 그리는 중 오류가 났습니다</b>' + esc(e.message) + '<br><br><button class="a13-btn" onclick="AF13.render(true)">다시 시도</button></div></div>'; }
     if (force !== 'nav') window.scrollTo(0, y);
+    if (pg === 'a13project') { var _pt = document.getElementById('afPageTitle'), _pp = proj(A.cur.arg); if (_pt && _pp && _pt.textContent !== _pp.id + ' ' + _pp.name) _pt.textContent = _pp.id + ' ' + _pp.name; }
+    var _fo = A._fo; if (_fo && Date.now() - _fo.at < 80 && _fo.pg === pg && !_fo.el.isConnected && (!document.activeElement || document.activeElement === document.body)) { A._fo = null; var _nx = [].filter.call(el.querySelectorAll(_fo.tag), function(x) { return x.className === _fo.cls; })[_fo.i]; if (_nx) _nx.focus({ preventScroll: true }); }
     A._sig = sig();
     try { if (typeof _afIconizeTree === 'function') _afIconizeTree(el); } catch (e) {}
     try { A.uxSearch(el); if (pg === 'a13issues') { A.uxIssues(el); A.uxRound(el); } A.navBadges(); if (A._titleUpd) A._titleUpd(); A.uxGlide(el); } catch (e) { console.warn('[ux]', e); }
@@ -25880,7 +25910,7 @@ function renderNotifList() {
   // 시트가 열리거나 다시 그려질 때 정리
   A.uxSheet = function(wrap) {
     if (!wrap) return;
-    if (wrap.id === 'a13IS' && !wrap._mem) { wrap._mem = 1; try { var M = JSON.parse(localStorage.getItem('a13_is_last') || '{}'); var ps = wrap.querySelector('.is-pid'); if (ps && !ps.value && M.pid && [].some.call(ps.options, function(o) { return o.value === M.pid; })) { ps.value = M.pid; ps.dispatchEvent(new Event('change', { bubbles: true })); } if (M.env) { var eb = [].filter.call(wrap.querySelectorAll('.is-env button'), function(b) { return b.textContent.trim() === M.env; })[0]; if (eb && !eb.classList.contains('on')) eb.click(); } if (M.plat && M.plat.length) [].forEach.call(wrap.querySelectorAll('.is-plat button'), function(b) { var want = M.plat.indexOf(b.textContent.trim()) !== -1; if (want !== b.classList.contains('on')) b.click(); }); if (M.part) { var pb = [].filter.call(wrap.querySelectorAll('.is-part button'), function(b) { return b.textContent.trim() === M.part; })[0]; if (pb && !pb.classList.contains('on')) pb.click(); } var vi = wrap.querySelector('.is-ver2'); if (vi && M.ver && !vi.value) vi.value = M.ver; } catch (e) {}
+    if (wrap.id === 'a13IS' && !wrap._mem) { wrap._mem = 1; try { var M = wrap._noMem ? {} : JSON.parse(localStorage.getItem('a13_is_last') || '{}'); var ps = wrap.querySelector('.is-pid'); if (ps && !ps.value && M.pid && [].some.call(ps.options, function(o) { return o.value === M.pid; })) { ps.value = M.pid; ps.dispatchEvent(new Event('change', { bubbles: true })); } if (M.env) { var eb = [].filter.call(wrap.querySelectorAll('.is-env button'), function(b) { return b.textContent.trim() === M.env; })[0]; if (eb && !eb.classList.contains('on')) eb.click(); } if (M.plat && M.plat.length) [].forEach.call(wrap.querySelectorAll('.is-plat button'), function(b) { var want = M.plat.indexOf(b.textContent.trim()) !== -1; if (want !== b.classList.contains('on')) b.click(); }); if (M.part) { var pb = [].filter.call(wrap.querySelectorAll('.is-part button'), function(b) { return b.textContent.trim() === M.part; })[0]; if (pb && !pb.classList.contains('on')) pb.click(); } var vi = wrap.querySelector('.is-ver2'); if (vi && M.ver && !vi.value) vi.value = M.ver; } catch (e) {}
       wrap.addEventListener('click', function(e) { var b = e.target.closest && e.target.closest('footer button'); if (!b || !/등록/.test(b.textContent)) return; try { var ps = wrap.querySelector('.is-pid'), eb = wrap.querySelector('.is-env button.on'); localStorage.setItem('a13_is_last', JSON.stringify({ pid: ps ? ps.value : '', env: eb ? eb.textContent.trim() : '', plat: [].map.call(wrap.querySelectorAll('.is-plat button.on'), function(x) { return x.textContent.trim(); }), part: ((wrap.querySelector('.is-part button.on') || {}).textContent || '').trim(), ver: ((wrap.querySelector('.is-ver2') || {}).value || '').trim() })); } catch (x) {} }, true); }
     var np = wrap.querySelector('.a13-np'); if (!np) return;
     if (!wrap._fx) { wrap._fx = 1; setTimeout(function() { var ae = document.activeElement; if (ae && (ae.classList.contains('x') || /닫기/.test(ae.getAttribute('aria-label') || ''))) { var f = np.querySelector('.body input:not([type=hidden]):not([type=checkbox]), .body textarea'); if (f) f.focus({ preventScroll: true }); else ae.blur(); } }, 60); }
@@ -26640,7 +26670,7 @@ function renderNotifList() {
         var phTasks = tk.filter(function(t) { return t.phase === ph && arr(t.assignees).length; });
         var wins = [];
         if (phTasks.length) phTasks.forEach(function(t) { if (t.status !== 'done' && arr(t.assignees).indexOf(mid) !== -1 && (t.end || t.start)) wins.push([t.start || t.end, t.end || t.start, t.title]); });
-        else { var d = p.phases && p.phases[ph]; if (d && d.start && d.end && arr(p.assignments && p.assignments[ph]).indexOf(mid) !== -1) wins.push([d.start, d.end, '']); }
+        else { var d = p.phases && p.phases[ph]; if (d && d.start && d.end && !(p.phaseDone && p.phaseDone[ph]) && arr(p.assignments && p.assignments[ph]).indexOf(mid) !== -1) wins.push([d.start, d.end, '']); }
         wins.forEach(function(w) {
           var a = w[0] > from ? w[0] : from, b = w[1] < to ? w[1] : to;
           if (a > b) return;
@@ -26770,8 +26800,8 @@ function renderNotifList() {
         (pl.short ? '<div class="np-plan-warn">⚠ 표준 일정보다 ' + pl.short + '영업일 부족해 단계마다 줄였어요. 범위를 줄이거나 배포일을 미루는 걸 검토하세요</div>' : '') +
         '<div class="np-plan-act"><button type="button" class="wl-link np-plan-undo">되돌리기</button><button type="button" class="wl-link np-plan-redo">다시 잡기</button></div>' + A.loadH(pl) + '</div>';
       info.querySelector('.np-plan-undo').onclick = function() {
-        PH.forEach(function(ph) { P.querySelector('[data-ph="' + ph + '"][data-w="start"]').value = prev.phases[ph].start; P.querySelector('[data-ph="' + ph + '"][data-w="end"]').value = prev.phases[ph].end; });
-        if (tasksEl) { tasksEl.value = prev.text; tasksEl.dispatchEvent(new Event('input', { bubbles: true })); }
+        PH.forEach(function(ph) { ['start', 'end'].forEach(function(w) { var x = P.querySelector('[data-ph="' + ph + '"][data-w="' + w + '"]'); if (!last || !last.phases || x.value === last.phases[ph][w]) x.value = prev.phases[ph][w]; }); });
+        if (tasksEl) { var auto = last && last.text != null ? last.text.split('\n') : [], own = tasksEl.value.split('\n').filter(function(l) { var k = auto.indexOf(l); if (k === -1) return true; auto.splice(k, 1); return false; }).join('\n').trim(); tasksEl.value = last && last.text != null ? [prev.text, own].filter(function(z) { return z && z.trim(); }).join('\n') : tasksEl.value; tasksEl.dispatchEvent(new Event('input', { bubbles: true })); }
         last = null; info.innerHTML = '<button type="button" class="a13-btn sm np-plan-redo">배포일 기준으로 다시 잡기</button>'; info.querySelector('.np-plan-redo').onclick = force;
       };
       info.querySelector('.np-plan-redo').onclick = force;
@@ -26963,7 +26993,7 @@ function renderNotifList() {
       var tk = arr(p.tasks), dn = tk.filter(function(t) { return t.status === 'done'; }).length;
       var open = issuesOf(p.id).filter(function(i) { return i.status !== '완료'; });
       var bl = open.filter(function(i) { return i.severity === 'Block'; }).length;
-      var nb = liveBundles().filter(function(b) { return (b.status === 'planning' || b.status === 'ready') && (arr(b.projects).indexOf(p.id) !== -1 || arr(b.tasks).some(function(k) { return String(k).indexOf(p.id + ':') === 0; })); }).sort(function(a, b) { return (a.targetDate || '9999') < (b.targetDate || '9999') ? -1 : 1; })[0];
+      var nb = liveBundles().filter(function(b) { return (b.status === 'planning' || b.status === 'ready') && (arr(b.projects).indexOf(p.id) !== -1 || arr(b.issues).some(function(id) { return issuesOf(p.id).some(function(i) { return i.id === id; }); }) || arr(b.tasks).some(function(k) { return String(k).indexOf(p.id + ':') === 0; })); }).sort(function(a, b) { return (a.targetDate || '9999') < (b.targetDate || '9999') ? -1 : 1; })[0];
       return '<div class="np-sum">' +
         '<div><span>Task</span><b>' + (tk.length ? dn + '/' + tk.length : '-') + '</b></div>' +
         '<div><span>열린 이슈</span><b' + (bl ? ' style="color:var(--af-danger)"' : '') + '>' + open.length + (bl ? ' · Block ' + bl : '') + '</b></div>' +
@@ -27025,7 +27055,10 @@ function renderNotifList() {
       var ae = document.activeElement;
       if (ae && P.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) { A._sheetPending = true; syncValues(ae); return; }
       P.querySelectorAll('details[data-sec]').forEach(function(d) { openSecs[d.dataset.sec] = d.open; });
+      var saved = '.np-title, .np-deploy, .np-pm, .np-desc, .np-rat, [data-ph]', un = [], key = function(x) { return x.tagName + '.' + x.className; };
+      body.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea').forEach(function(x) { if (!x.matches(saved) && x.value && x.value !== x.defaultValue) un.push([key(x), x.value]); });
       var y = body.scrollTop; body.innerHTML = bodyH(); body.scrollTop = y; wire();
+      un.forEach(function(u) { var x = [].filter.call(body.querySelectorAll('input, textarea'), function(z) { return key(z) === u[0] && !z.value; })[0]; if (x) x.value = u[1]; });
       A._sheetPending = false;
     }
     // 입력 중일 때는 그 칸만 빼고 값만 맞춤
@@ -27093,7 +27126,14 @@ function renderNotifList() {
             var words = v.split(/\s+/).filter(function(w) { return w.length >= 2; });
             var hits = state.projects.filter(function(p) { var n = String(p.name || '').toLowerCase(); return n.indexOf(v) !== -1 || (words.length && words.filter(function(w) { return n.indexOf(w) !== -1; }).length >= Math.min(2, words.length)); }).slice(0, 3);
             box.innerHTML = hits.length ? '<span>비슷한 안건이 있어요</span>' + hits.map(function(p) { return '<button type="button" data-id="' + esc(p.id) + '"><span class="a13-pid">' + esc(p.id) + '</span>' + esc(p.name) + '</button>'; }).join('') : '';
-            box.querySelectorAll('button').forEach(function(b) { b.onclick = function() { closeIt(true); A.editProject(b.dataset.id); }; });
+            box.querySelectorAll('button').forEach(function(b) { b.onclick = function() {
+              wrap.id = 'a13NPkeep'; wrap.style.display = 'none'; A.editProject(b.dataset.id);
+              var ed = document.getElementById('a13NP'), tm = setInterval(function() {
+                if (ed && ed.isConnected) return; clearInterval(tm); if (!wrap.isConnected) return;
+                if (document.getElementById('a13NP')) { wrap.remove(); return; }
+                wrap.id = 'a13NP'; wrap.style.display = ''; titleEl.focus();
+              }, 120);
+            }; });
           }, 200);
         });
         var tasksEl = q1('.np-tasks');
@@ -27321,7 +27361,7 @@ function renderNotifList() {
           return '<div class="np-f"><span>담긴 항목</span>' + bundleCard(b2) + addB + '</div>';
         })() + A.regressH(b2) + A.incidentH(b2) + '</div>' +
         '<footer>' + (canW() ? '<button class="a13-btn ghost np-del" style="color:var(--af-danger)">삭제</button>' : '') + '<span class="np-hint">바꾸면 바로 저장됩니다 <span class="np-saved"></span></span><button class="a13-btn ghost np-close">닫기</button><button type="button" class="a13-btn a13-aibtn ai-nt-b" onclick="AF13.aiNotice(\'' + q(bid) + '\')">' + AI_IC + '<span>AI 공지 초안</span></button><button class="a13-btn np-link" onclick="AF13.copyBundleLink(event,\'' + q(bid) + '\')">링크 복사</button><button class="a13-btn pri np-note">릴리즈 노트 복사</button></footer></aside>';
-      if (keep) { ['header h2', 'header p', '.a13-bundle'].forEach(function(s) { var o = wrap.querySelector(s), n = box.querySelector(s); if (o && n && !o.contains(ae) && o.outerHTML !== n.outerHTML) o.replaceWith(n); }); return; }
+      if (keep) { ['header h2', 'header p', '.a13-bundle'].forEach(function(s) { var o = wrap.querySelector(s), n = box.querySelector(s); if (o && n && !o.contains(ae) && o.outerHTML !== n.outerHTML) o.replaceWith(n); }); var bd = wrap.querySelector('.bf-date'); if (bd && bd !== ae) bd.value = b2.targetDate || ''; return; }
       wrap.querySelector('.x').onclick = close; wrap.querySelector('.np-close').onclick = close;
       wrap.querySelector('.np-note').onclick = function() { A.copyNote(bid); };
       var dl = wrap.querySelector('.np-del'); if (dl) dl.onclick = function() { A.deleteBundle(bid); };
@@ -27775,8 +27815,15 @@ function renderNotifList() {
   // 열린 창 안에서만 Tab이 돌게
   document.addEventListener('keydown', function(e) {
     if (e.key !== 'Tab' || e.defaultPrevented || e.isComposing) return;
-    var tops = [].slice.call(document.querySelectorAll('.a13-np-bg:not(.out), .a13-sheet-bg')).filter(function(x) { return x.checkVisibility(); }), box = tops[tops.length - 1], ae = document.activeElement;
-    if (!box || (ae && ae !== document.body && !box.contains(ae) && ae.closest('#a13Pop, #a13Psel, #globalSearchOverlay, .modal-overlay'))) return;
+    var ae = document.activeElement, box = null;
+    if (ae && ae.closest('#a13Pop, #a13Psel')) return;
+    document.querySelectorAll('.a13-np-bg:not(.out), .a13-sheet-bg, #issueDetailPanel.open, .modal-overlay, #globalSearchOverlay, #chatPanel.open').forEach(function(x) {
+      if (!x.checkVisibility()) return;
+      var c = x.querySelector('.a13-np, .a13-sheet, .modal, .modal-content') || x, r = c.getBoundingClientRect();
+      var hit = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, r.left + r.width / 2)), Math.min(innerHeight - 2, Math.max(1, r.top + Math.min(r.height, innerHeight) / 2)));
+      if (hit && x.contains(hit)) box = x;
+    });
+    if (!box || box.id === 'chatPanel') return;
     var L = [].slice.call(box.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex], [contenteditable=true]')).filter(function(x) { return !x.disabled && x.tabIndex >= 0 && x.checkVisibility() && x.getClientRects().length; });
     if (!L.length) return;
     var i = L.indexOf(ae);
@@ -27819,7 +27866,7 @@ function renderNotifList() {
     try { _createIssueAttachments = []; } catch (e) {}
     var tasksOpt = function(pid) { var p = proj(pid); return '<option value="">연결 안 함</option>' + (p ? arr(p.tasks).map(function(t) { return '<option value="' + esc(t.id) + '"' + (t.id === o.taskId ? ' selected' : '') + '>' + esc(t.title) + '</option>'; }).join('') : ''); };
     var people = TEAM.filter(_isOnBoard); if (!people.length) people = TEAM.slice();
-    var wrap = document.createElement('div'); wrap.id = 'a13IS'; wrap.className = 'a13-np-bg';
+    var wrap = document.createElement('div'); wrap.id = 'a13IS'; wrap.className = 'a13-np-bg'; if (o.copy) wrap._noMem = 1;
     wrap.innerHTML = '<aside class="a13-np a13-is" role="dialog" aria-modal="true" aria-label="새 이슈">' +
       '<header><div><h2>새 이슈</h2><p>제목만 있어도 등록됩니다. 제목을 [커뮤니티]·[탐색]처럼 시작하면 서비스의 영역을 골라 둡니다.</p></div><button class="x" aria-label="닫기">✕</button></header>' +
       '<div class="body">' +
@@ -27867,7 +27914,7 @@ function renderNotifList() {
     asgBtns().forEach(function(b) { b.onclick = function() { b.classList.toggle('on'); b.dataset.touched = '1'; autoAsg = autoAsg.filter(function(x) { return x !== b.dataset.v; }); }; });
     var catTouched = false, svcTouched = false, svcAuto = '';
     var svcBtn = function(v) { return [].filter.call(P.querySelectorAll('.is-svc button'), function(b) { return b.dataset.v === v; })[0]; };
-    var wireSvc = function(b) { b.onclick = function() { b.classList.toggle('on'); if (b.dataset.c) catTouched = true; else svcTouched = true; }; };
+    var wireSvc = function(b) { b.onclick = function() { b.classList.toggle('on'); if (b.dataset.c) catTouched = true; else if (!b.closest('.is-svrow') || b.closest('.is-svrow') === P.querySelector('.is-svc .is-svrow')) svcTouched = true; }; };
     P.querySelectorAll('.is-svc button').forEach(wireSvc);
     // 목록에 없는 값(예전 서비스 이름 등)은 칩을 더해서 고른 채로 보여 줌
     var setSvc = function(list) {
@@ -27905,7 +27952,7 @@ function renderNotifList() {
       var sv = A.svcAll(f); if (sv.length) { setSvc(sv); svcTouched = catTouched = true; }
       if (arr(f.platforms).length) P.querySelectorAll('.is-plat button').forEach(function(b) { b.classList.toggle('on', arr(f.platforms).indexOf(b.dataset.v) !== -1); });
       if (f.jobPart) setPart(f.jobPart);
-      if (arr(f.assignees).length) { autoAsg = []; asgBtns().forEach(function(b) { b.classList.toggle('on', arr(f.assignees).indexOf(b.dataset.v) !== -1); b.dataset.touched = '1'; }); }
+      if (arr(f.assignees).length) { autoAsg = f.jobPart ? A.jobAutoOf(f) : []; asgBtns().forEach(function(b) { b.classList.toggle('on', arr(f.assignees).indexOf(b.dataset.v) !== -1); b.dataset.touched = '1'; }); }
       pick('.is-ver', f.verifier); pick('.is-defect', f.defectType);
       // 직접 쓴 글은 덮지 않음. 앞서 고른 템플릿이 넣은 글은 새 템플릿 글로 바꿈
       Object.keys(TXT).forEach(function(k) { var e = q1(TXT[k]); if (e.value.trim() && e.value !== e.dataset.tpl) return; e.value = f[k] || ''; e.dataset.tpl = e.value; });
@@ -28396,7 +28443,7 @@ function renderNotifList() {
     if (x.r.indexOf('task:') === 0) { var a = x.r.split(':'), p = proj(a[1]); var t = p && arr(p.tasks).find(function(t) { return t.id === a[2]; }); return t ? { st: ({ todo: '할 일', doing: '진행 중', done: '완료' })[t.status] || '', due: t.end || '', done: t.status === 'done' } : null; }
     if (x.r.indexOf('issue:') === 0) { var id = x.r.slice(6), i = (_issues || []).find(function(i) { return i.id === id; }); return i ? { st: i.status === '작업 진행 중' && i.reopenCount > 0 ? '재오픈' : i.status, due: i.deadline || '', done: i.status === '완료', issue: i } : null; }
     if (x.r.indexOf('meet:') === 0) return { st: '', due: '', done: wlMeetOver(x.r), meet: true };
-    if (x.r.indexOf('deploy:') === 0) { var b = (_deployBundles || []).find(function(b) { return b.id === x.r.slice(7); }); return b ? { st: ({ planning: '계획', ready: '배포 준비', deployed: '배포 완료', cancelled: '취소' })[b.status] || '', due: b.targetDate || '', done: b.status === 'deployed', bundle: b } : null; }
+    if (x.r.indexOf('deploy:') === 0) { var b = (_deployBundles || []).find(function(b) { return b.id === x.r.slice(7); }); return b ? { st: ({ planning: '계획', ready: '배포 준비', deployed: '배포 완료', cancelled: '취소', failed: '배포 실패', rolledback: '롤백' })[b.status] || '', due: bShut(b) || b.status === 'cancelled' ? '' : b.targetDate || '', done: b.status === 'deployed', bundle: b } : null; }
     return null;
   }
   // 결과 한 줄이 비어 있을 때 보드 상태로 채워 보여 줄 문구(저장하지 않음)
@@ -28824,9 +28871,9 @@ function renderNotifList() {
     var list = wlCarry(mid, kind, fromKey, toKey); if (!list.length) return;
     var p = {}, base = Date.now();
     var lk = {};
-    list.forEach(function(x, i) { if (kind === 'w') lk['week:' + fromKey + ':' + x.id] = 1; var v = { t: x.t, d: false, o: base + i, c: x.c || fromKey }; if (x.p) v.p = x.p; if (x.p && Array.isArray(x.ps) && x.ps.length) v.ps = x.ps.slice(); if (x.r) v.r = kind === 'd' ? wlReWeek(mid, toKey, x) : x.r; p['plan/' + wlId() + i] = v; });
+    list.forEach(function(x, i) { var nid = wlId() + i; if (kind === 'w') lk['week:' + fromKey + ':' + x.id] = 'week:' + toKey + ':' + nid; var v = { t: x.t, d: false, o: base + i, c: x.c || fromKey }; if (x.p) v.p = x.p; if (x.p && Array.isArray(x.ps) && x.ps.length) v.ps = x.ps.slice(); if (x.r) v.r = kind === 'd' ? wlReWeek(mid, toKey, x) : x.r; p['plan/' + nid] = v; });
     wlWrite(mid, wlBase(kind, toKey), p, list.length + '건을 가져왔습니다');
-    if (kind === 'w') { var mon = wlWkOfKey(toKey).mon; for (var di = 0; di < 7; di++) { var dk = wlAdd(mon, di), dp = {}, dn = 0; wlItems((wlDay(mid, dk) || {}).plan).forEach(function(y) { if (!lk[y.r] && !(y.c && !y.r)) return; var nr = wlReWeek(mid, dk, y); if (nr && nr !== y.r) { dp['plan/' + y.id + '/r'] = nr; dn++; } }); if (dn) wlWrite(mid, 'days/' + dk, dp); } }
+    if (kind === 'w') { var mon = wlWkOfKey(toKey).mon; for (var di = 0; di < 7; di++) { var dk = wlAdd(mon, di), dp = {}, dn = 0; wlItems((wlDay(mid, dk) || {}).plan).forEach(function(y) { if (!lk[y.r] && !(y.c && !y.r)) return; var nr = lk[y.r] || wlReWeek(mid, dk, y); if (nr && nr !== y.r) { dp['plan/' + y.id + '/r'] = nr; dn++; } }); if (dn) wlWrite(mid, 'days/' + dk, dp); } }
     A.render(true);
   };
   function wlReWeek(mid, key, it) {
@@ -28850,7 +28897,7 @@ function renderNotifList() {
   };
   A.wlAll = function(v) { A.ui.wl.all = !!v; A.ui.wl.open = {}; A.render(true); };
   A.wlNav = function(n) { var u = A.ui.wl; u.date = n === 0 ? wlToday() : wlAdd(u.date || wlToday(), n); A.render(true); };
-  A.wlDate = function(v) { if (v && dOnly(v)) { A.ui.wl.date = v; A.render(true); } };
+  A.wlDate = function(v) { if (v && dOnly(v) && v >= '2000') { A.ui.wl.date = v; A.render(true); } };
   A.wlTab = function(t) { A.ui.wl.tab = t; A.render(true); };
   A.wlWho = function(v) { A.ui.wl.who = v; A.render(true); };
   A.wlOpen = function(mid) { A.ui.wl.open[mid] = !A.ui.wl.open[mid]; A.render(true); };
@@ -28925,7 +28972,7 @@ function renderNotifList() {
     (_deployBundles || []).forEach(function(b) { if ((b.status === 'planning' || b.status === 'ready') && (b.targetDate === date || b.targetDate === tmr) && (b.createdBy === uid0 || arr(b.projects).some(function(pid) { var p = proj(pid); return p && (p.pm === me() || PH.some(function(ph) { return arr(p.assignments && p.assignments[ph]).indexOf(me()) !== -1; })); })) && !have['deploy:' + b.id]) rows.push({ ref: 'deploy:' + b.id, t: '배포 — ' + (b.title || b.id), p: arr(b.projects)[0] || '', tag: b.targetDate === date ? '오늘 배포' : '내일 배포', on: b.targetDate === date }); });
     wlDeployOn(date).forEach(function(b) { if (!have['deploy:' + b.id] && wlDeployMine(b)) rows.push({ ref: 'deploy:' + b.id, t: '배포 — ' + (b.title || b.id), p: arr(b.projects)[0] || '', tag: b.status === 'deployed' ? '배포 완료' : b.status === 'rolledback' ? '롤백' : b.status === 'failed' ? '배포 실패' : b.targetDate === date ? '오늘 배포' : b.targetDate ? '배포 예정 ' + wlMD(b.targetDate) : '배포일 미정', on: b.status === 'deployed' || b.targetDate === date }); });
     workItems().forEach(function(x) { var dd = dday(x.due); if (dd == null) { if (x.k === 'task' && x.t.status === 'doing' && !have['task:' + x.p.id + ':' + x.t.id]) rows.push({ ref: 'task:' + x.p.id + ':' + x.t.id, t: x.t.title, p: x.p.id, tag: '진행 중', on: false }); else if (x.k === 'issue' && x.i.status === '작업 진행 중' && !have['issue:' + x.i.id]) rows.push({ ref: 'issue:' + x.i.id, t: x.i.title, p: arr(x.i.projectIds)[0] || x.i.projectId || '', tag: '진행 중 이슈', on: false }); return; } if (dd > 2) return; if (x.k === 'task') { var r = 'task:' + x.p.id + ':' + x.t.id; if (!have[r]) rows.push({ ref: r, t: x.t.title, p: x.p.id, tag: dd < 0 ? '기한 지남' : dd === 0 ? '오늘 마감' : 'D-' + dd, on: true }); } else { var r2 = 'issue:' + x.i.id; if (!have[r2]) rows.push({ ref: r2, t: x.i.title, p: arr(x.i.projectIds)[0] || x.i.projectId || '', tag: dd < 0 ? '기한 지남' : '이슈 D-' + dd, on: true }); } });
-    (_issues || []).forEach(function(i) { if (i.status === '검증 진행 중' && i.verifier === me()) rows.push({ ref: 'issue:' + i.id, t: '검증 — ' + i.title, p: arr(i.projectIds)[0] || i.projectId || '', tag: '검증 대기', on: true }); });
+    (_issues || []).forEach(function(i) { if (i.status === '검증 진행 중' && i.verifier === me() && !have['issue:' + i.id]) rows.push({ ref: 'issue:' + i.id, t: '검증 — ' + i.title, p: arr(i.projectIds)[0] || i.projectId || '', tag: '검증 대기', on: true }); });
     var seen = {}, seenL = []; rows = rows.filter(function(r) { if (seen[r.ref] || wlSameT(seenL, r)) return false; seen[r.ref] = 1; seenL.push({ t: r.t, p: r.p }); return true; });
     if (!rows.length) return '';
     return '<div class="wl-start"><div class="wl-start-h"><b>오늘 시작하기</b><span class="a13-hint">골라서 한 번에 담으세요</span></div>' +
@@ -29095,7 +29142,7 @@ function renderNotifList() {
     if (opts && opts.by === 'ai') return A.wlProjPartText(wkKey, opts);
     opts = opts || {}; var names = opts.names !== false, by = opts.by === 'person' ? 'person' : opts.by === 'part' ? 'part' : 'proj', bold = !!opts.bold;
     var wk;
-    if (wkKey) { var m = /^(\d{4})-W(\d{2})$/.exec(wkKey); var j4 = new Date(+m[1], 0, 4); var mon = new Date(j4); mon.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (+m[2] - 1) * 7); wk = wlWeek(ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate())); }
+    var m = /^(\d{4})-W(\d{2})$/.exec(wkKey || ''); if (m) { var j4 = new Date(+m[1], 0, 4); var mon = new Date(j4); mon.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (+m[2] - 1) * 7); wk = wlWeek(ymd(mon.getFullYear(), mon.getMonth() + 1, mon.getDate())); }
     else wk = wlWeek(wlToday());
     var ms = wlMembers().filter(function(m) { return !WL_WK_EXCLUDE[m.name]; }), days = [0, 1, 2, 3, 4].map(function(i) { return wlAdd(wk.mon, i); });
     var rows = {}, list = [], weekOver = wlToday() > wk.fri, vexp = !!opts.vexp;

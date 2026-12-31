@@ -5070,6 +5070,13 @@
     #afWhatsNew { width: 300px; padding: 12px 16px; }
     #afWhatsNew ul { margin: 0 0 12px; font-size: 12px; }
     body:has(#issueDetailPanel.open, .a13-np-bg, .modal-overlay.show) #afWhatsNew { display: none; }
+    [data-lk]:not(.np-hint)::after { content: attr(data-lk) '님 수정 중'; display: inline-block; vertical-align: middle; align-self: center; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--af-accent-soft); color: var(--af-cta); font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+    #issueDetailTitle[data-lk] { font-size: 0 !important; }
+    #issueDetailTitle[data-lk]::after { margin-left: 0; font-size: 13px; }
+    .np-hint[data-lk] { font-size: 0 !important; }
+    .np-hint[data-lk] > * { display: none; }
+    .np-hint[data-lk]::before { content: attr(data-lk) '님이 수정 중입니다. 끝나면 바로 고칠 수 있습니다'; font-size: 13px; font-weight: 600; color: var(--af-cta); }
+    [data-lkd] :is(input, textarea, select):not(#newCommentText) { cursor: not-allowed; opacity: .62; }
     #afWhatsNew.afwn-quiet { opacity: .72; transition: opacity var(--m-feedback) var(--e-out); }
     #afWhatsNew.afwn-quiet:hover, #afWhatsNew.afwn-quiet:focus-within { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
@@ -6870,6 +6877,17 @@
           </div>
 
           <div class="rn-version-block rn-latest">
+            <div class="rn-version-header">
+              <span class="rn-version-tag">v15.63</span>
+              <span class="rn-version-title">수정 중인 항목 잠금</span>
+              <span class="rn-version-date">2026-12-31</span>
+            </div>
+            <div class="rn-body">
+              <div class="rn-item"><span class="rn-badge rn-badge-new">추가</span>한 사람이 이슈·배포·안건·Task를 고치는 동안에는 다른 사람 화면에서 그 항목이 잠기고 누가 수정 중인지 보입니다</div>
+              <div class="rn-item"><span class="rn-badge rn-badge-new">추가</span>수정을 마치거나 창을 닫으면 바로 풀리고, 2분 동안 입력이 없어도 풀립니다. 댓글 쓰기와 Task 추가는 잠그지 않습니다</div>
+            </div>
+          </div>
+          <div class="rn-version-block">
             <div class="rn-version-header">
               <span class="rn-version-tag">v15.62</span>
               <span class="rn-version-title">점검에서 찾은 오류 수정</span>
@@ -9047,8 +9065,10 @@
     function _loadPresence() {
       if (!_fb.db) return;
       dbRef('presence').on('value', function(snap) {
+        var _pv = function(o) { return JSON.stringify(o, function(k, v) { return k === 'edit' ? undefined : v; }); }, _p0 = _pv(_memberPresence);
         _memberPresence = snap.val() || {};
-        if (state.currentTab === 'team') renderTeam();
+        try { if (window.AF13 && AF13._lkSync) AF13._lkSync(); } catch (e) {}
+        if (state.currentTab === 'team' && _pv(_memberPresence) !== _p0) renderTeam(); // 수정 잠금만 바뀌었으면 다시 그리지 않음
       });
     }
 
@@ -19289,7 +19309,7 @@ function renderDeployBundles() {
                 bar.classList.add('hard-deadline');
               }
 
-              bar.onmousedown = (e) => { e.preventDefault(); startDrag(e, project.id, phase); };
+              bar.dataset.lkp = project.id; bar.onmousedown = (e) => { e.preventDefault(); startDrag(e, project.id, phase); };
               bar.ontouchstart = (e) => { startDrag(e, project.id, phase); }; if (_hasWritePermission()) { bar.style.touchAction = 'pan-y'; bar.onmousemove = _afEdgeCur; }
               row.appendChild(bar);
             }
@@ -19643,7 +19663,7 @@ function renderDeployBundles() {
                 bar.style.border = '2px solid #ef4444';
                 bar.style.boxShadow = '0 0 4px rgba(239,68,68,0.3)';
               }
-              bar.onmousedown = (e) => { e.preventDefault(); startDrag(e, item.project.id, item.phase); };
+              bar.dataset.lkp = item.project.id; bar.onmousedown = (e) => { e.preventDefault(); startDrag(e, item.project.id, item.phase); };
               bar.ontouchstart = (e) => { startDrag(e, item.project.id, item.phase); }; if (_hasWritePermission()) { bar.style.touchAction = 'pan-y'; bar.onmousemove = _afEdgeCur; }
             }
             row.appendChild(bar);
@@ -24786,7 +24806,7 @@ function renderNotifList() {
     })();
 
     /* ─── 버전 안내 (화면 표시만, 데이터 무관) ─── */
-    var AF_BUILD = 'v15.62';
+    var AF_BUILD = 'v15.63';
     function _afReloadToBuild(b) {
       try {
         var u = new URL(location.href);
@@ -28260,7 +28280,7 @@ function renderNotifList() {
   A.bundleSheet = function(bid) {
     var b = bundle(bid); if (!b) return;
     A._holdDraft('a13BS');
-    var wrap = document.createElement('div'); wrap.id = 'a13BS'; wrap.className = 'a13-np-bg';
+    var wrap = document.createElement('div'); wrap.id = 'a13BS'; wrap.className = 'a13-np-bg'; wrap.dataset.lkb = bid;
     var draw = function() {
       var b2 = bundle(bid); if (!b2) { var tx = [].filter.call(wrap.querySelectorAll('.bf-title, .bf-notes, .bf-tc, .rg-add, .rg-ver input'), function(x) { return x.classList.contains('rg-add') ? x.value.trim() : x.value !== x.defaultValue; })[0]; if (A._bsRefresh === draw) A._bsRefresh = null; toast('다른 사람이 삭제한 배포입니다' + (tx ? '. 쓰던 글은 창에 남겨 두었으니 복사한 뒤 닫아 주세요' : ''), 'error'); if (!tx) close(); return; }
       var ae = document.activeElement; if (ae && wrap.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) var keep = true; // 입력 중엔 입력칸은 그대로 두고 표시만 바꿈
@@ -31464,6 +31484,155 @@ function renderNotifList() {
     ['dragend', 'blur'].forEach(function(n) { window.addEventListener(n, function(e) { if (n === 'dragend' || e.target === window) { if (down) setTimeout(flush, 0); } }, true); });
   })();
   (function() { var r3 = A.render; A.render = function() { var o = r3.apply(this, arguments); try { [].forEach.call(document.querySelectorAll('.a13-title, .a13-tinput'), A.fitLine); } catch (e) {} return o; }; ['_sep', '_ai', '_mo'].forEach(function(k) { A.render[k] = 1; }); })();
+  // ═══ 수정 잠금: 한 사람이 고치는 동안 다른 사람 화면에서는 그 이슈·배포·안건·Task를 고칠 수 없게 한다 ═══
+  // presence/{내 ID}/edit/{창 ID} = {k 대상, n 이름, t 시작, h 살아 있음}. 기존 값은 건드리지 않고, 접속이 끊기면 서버가 지운다.
+  // 2분 동안 입력이 없으면 스스로 풀린다. 저장 규칙이 막으면 잠금만 꺼지고 지금까지의 합치기·알림이 그대로 동작한다.
+  (function() {
+    var SID = 's' + Math.random().toString(36).slice(2, 10), IDLE = 120000, BEAT = 20000, DEAD = 90000;
+    var cur = null, off = false, seen = {}, popK = '', ptr = null, ptrAt = 0, said = 0, swept = false, dragTo = 0;
+    var FT = /^(renameTask|pickTaskMembers|pickTaskDate|taskNext|taskMenu|toggleTask|delTask)$/;
+    var FP = /^(blurProject|setProject|setPhase|pickPhaseMembers|phaseDone|addLink|delLink|planExisting|aiRewrite|setScore|toggleSvc|answerQ|deleteProject)$/;
+    var FB = /^(setBundle|setRegress|setRegressVer|bundleProjPick|bundleAddIssues|deleteBundle|editNote|markReady|completeBundle|removeFromBundle|toggleCheck|toggleBundleProject|regressIssue|bundleMore)$/;
+    var FI = /^(tagPick|setIssueStatus)$/;
+    var FIELD = 'input:not([type=button]):not([type=submit]), textarea, select, [contenteditable="true"]';
+    function mid() { return (state.currentUser && state.currentUser.memberId) || ''; }
+    function ref() { var m = mid(); return m ? dbRef('presence/' + m + '/edit/' + SID) : null; }
+    function kind(k) { return { i: '이슈', b: '배포', p: '안건', t: 'Task' }[k.charAt(0)]; }
+    // 이 칸·버튼이 무엇을 고치는지. 고치는 것이 아니면 빈 값
+    function keyOf(el) {
+      if (!el || !el.closest) return '';
+      if (el.closest('#a13Pop, #a13Psel')) return popK;
+      var c = el.closest(FIELD + ', button, [onclick], [draggable="true"], .gantt-bar, .mc-wrap'); if (!c) return '';
+      if (c._lkk) return c._lkk;
+      for (var e = c, n = 0; e && n < 2; e = e.parentElement, n++) {
+        var h = ['onclick', 'onchange', 'onblur', 'oninput'].map(function(a) { return e.getAttribute(a) || ''; }).join(';'), re = /AF13\.(\w+)\((?:event,\s*)?'([^']+)'(?:,\s*'([^']+)')?/g, m;
+        while ((m = re.exec(h))) {
+          if (FT.test(m[1]) && m[3]) return 't:' + m[2] + ':' + m[3];
+          if (FP.test(m[1])) return 'p:' + m[2] + (m[1] === 'deleteProject' ? '*' : ''); // *는 안의 Task까지
+          if (FB.test(m[1])) return 'b:' + m[2];
+          if (FI.test(m[1])) return 'i:' + m[2];
+        }
+        if (e.matches(FIELD + ', button')) break;
+      }
+      var fld = c.matches(FIELD), bx;
+      if ((bx = c.closest('#issueDetailPanel'))) {
+        if (!_currentIssueId || c.closest('.comment, .comment-input-zone') || /^(newCommentText|commentFileInput)$/.test(c.id)) return '';
+        return fld || c.matches('.idp-tr, #headerStatusBadge, #issueDetailDeleteBtn, #issueDetailSaveBtn, .attachment-remove, .mc-wrap') ? 'i:' + _currentIssueId : '';
+      }
+      if (c.closest('.hs-menu')) return _currentIssueId ? 'i:' + _currentIssueId : '';
+      if ((bx = c.closest('#a13BS[data-lkb]'))) return fld || c.closest('.bf-form') || c.matches('.np-del') ? 'b:' + bx.dataset.lkb : '';
+      if ((bx = c.closest('#a13NP[data-mode="edit"][data-pid]'))) return c.matches('.np-taskadd, .x, .np-close') ? '' : c.matches('.np-del') ? 'p:' + bx.dataset.pid + '*' : fld || c.closest('.body') ? 'p:' + bx.dataset.pid : '';
+      if (c.closest('#inlineSchedulePopup')) return typeof _inlineState !== 'undefined' && _inlineState.projectId ? 'p:' + _inlineState.projectId : '';
+      if (c.matches('.gantt-bar[data-lkp]')) return 'p:' + c.dataset.lkp;
+      if (c.matches('.a13-ic[draggable="true"]')) return '';
+      return '';
+    }
+    A._lkKey = keyOf;
+    // 다른 사람이 먼저 잡은 잠금. 같은 사람의 다른 창은 막지 않는다
+    A.lockBy = function(k) {
+      if (!k || off) return null;
+      var star = k.slice(-1) === '*'; if (star) k = k.slice(0, -1); var tp = 't' + k.slice(1) + ':';
+      var me = mid(), now = Date.now(), best = null, mine = null, all = _memberPresence || {};
+      if (cur && cur.k === k) { var o = ((all[me] || {}).edit || {})[SID]; mine = (o && o.k === k && o.t) || Infinity; if (!o) mine = cur.t; }
+      Object.keys(all).forEach(function(m) {
+        if (m === me || !all[m] || !all[m].edit) return;
+        Object.keys(all[m].edit).forEach(function(s) {
+          var x = all[m].edit[s]; if (!x || (x.k !== k && !(star && String(x.k).indexOf(tp) === 0))) return;
+          var q = seen[m + s]; if (!q || now - q.at > DEAD) return;
+          if (mine !== null && (mine < x.t || (mine === x.t && me < m))) return;
+          if (!best || x.t < best.t) best = { id: m, name: x.n || '다른 사람', t: x.t };
+        });
+      });
+      return best;
+    };
+    function put() { var r = ref(), sv = { '.sv': 'timestamp' }; if (!r || !cur) return; var c = cur; try { r.onDisconnect().remove(); } catch (e) {} r.set({ k: c.k, n: _getCurrentMemberName(), t: c.t0 || sv, h: sv }).catch(function() { off = true; cur = null; paint(); }); c.beat = Date.now(); }
+    function take(k) {
+      k = String(k || '').replace(/\*$/, '');
+      if (off || !k || !mid() || !_hasWritePermission() || !_fb.db) return;
+      if (cur && cur.k === k) { cur.last = Date.now(); return; }
+      cur = { k: k, t: Date.now(), last: Date.now(), gone: 0 }; put();
+    }
+    function drop() { if (!cur) return; cur = null; var r = ref(); if (r) { try { r.onDisconnect().cancel(); } catch (e) {} r.remove().catch(function() {}); } }
+    A._lkDrop = drop; A._lkCur = function() { return cur && cur.k; };
+    // 아직 고치는 중인가
+    function busy() {
+      var k = cur.k, ae = document.activeElement;
+      if (Date.now() < dragTo) return true;
+      if (ae && ae.matches && ae.matches(FIELD) && keyOf(ae) === k) return true;
+      if (popK === k && document.querySelector('#a13Pop, #a13Psel')) return true;
+      if (k.charAt(0) === 'i' && window._issueDirty && k === 'i:' + _currentIssueId && document.querySelector('#issueDetailPanel.open')) return true;
+      if (k.charAt(0) === 'p' && typeof _inlineState !== 'undefined' && k === 'p:' + _inlineState.projectId && (document.getElementById('inlineSchedulePopup') || {}).offsetParent) return true;
+      return false;
+    }
+    function say(k, by) { if (Date.now() - said < 1500) return; said = Date.now(); _showToast(by.name + '님이 수정 중인 ' + kind(k) + '입니다. 끝나면 바로 고칠 수 있습니다', 3000, 'error'); }
+    function paint() {
+      var want = [], P = document.querySelector('#issueDetailPanel.open'), B = document.querySelector('#a13BS[data-lkb]'), N = document.querySelector('#a13NP[data-mode="edit"][data-pid]'), G = document.getElementById('a13project');
+      if (P && _currentIssueId) want.push([document.getElementById('issueDetailTitle'), 'i:' + _currentIssueId, document.getElementById('issueDetailBody')]);
+      if (B) want.push([B.querySelector('footer .np-hint'), 'b:' + B.dataset.lkb, B.querySelector('.bf-form')]);
+      if (N) want.push([N.querySelector('footer .np-hint'), 'p:' + N.dataset.pid, N.querySelector('.body')]);
+      if (G && G.offsetParent && A.cur && A.cur.page === 'a13project') {
+        want.push([G.querySelector('.a13-crumb'), 'p:' + A.cur.arg, G.querySelector('.a13-meta')]);
+        [].forEach.call(G.querySelectorAll('[data-tt]'), function(r) { var b = r.querySelector('[onclick*="taskMenu("], [onclick*="pickTaskDate("]'); if (b) want.push([r, keyOf(b)]); });
+      }
+      var on = [];
+      want.forEach(function(w) { var by = A.lockBy(w[1]); if (!by) return; if (w[0]) { on.push(w[0]); if (w[0].dataset.lk !== by.name) w[0].dataset.lk = by.name; } if (w[2]) { on.push(w[2]); if (w[2].dataset.lkd !== '1') w[2].dataset.lkd = '1'; } });
+var freed = false; [].forEach.call(document.querySelectorAll('[data-lk], [data-lkd]'), function(e) { if (on.indexOf(e) !== -1) return; if (e.id === 'issueDetailBody') freed = true; delete e.dataset.lk; delete e.dataset.lkd; });
+      // 이슈 상세는 열 때의 값을 보여 주므로, 잠금이 풀리면 방금 저장된 값으로 다시 연다(쓰던 댓글은 openIssueDetail이 지킨다)
+      if (freed && P && !window._issueDirty && _issues.some(function(i) { return i.id === _currentIssueId; })) { var y = document.getElementById('issueDetailBody').scrollTop, fc = document.activeElement && document.activeElement.id === 'newCommentText'; openIssueDetail(_currentIssueId); document.getElementById('issueDetailBody').scrollTop = y; if (fc) { var nc = document.getElementById('newCommentText'); if (nc) { nc.focus(); nc.setSelectionRange(nc.value.length, nc.value.length); } } }
+    }
+    A._lkSync = function() {
+      var all = _memberPresence || {}, now = Date.now(), me = mid();
+      Object.keys(all).forEach(function(m) { var E = all[m] && all[m].edit; if (E) Object.keys(E).forEach(function(s) { var q = seen[m + s], h = (E[s] || {}).h; if (!q || q.h !== h) seen[m + s] = { h: h, at: now }; }); });
+      if (!swept && me) { swept = true; var mineE = (all[me] || {}).edit || {}; Object.keys(mineE).forEach(function(s) { if (s !== SID && !(now - (mineE[s] || {}).h < 600000)) dbRef('presence/' + me + '/edit/' + s).remove().catch(function() {}); }); } // 비정상 종료로 남은 내 잠금 정리
+      if (cur) { var by = A.lockBy(cur.k); if (by) { var k = cur.k; drop(); said = 0; say(k, by); } } // 거의 동시에 잡았으면 먼저 잡은 사람만
+      paint();
+    };
+    setInterval(function() {
+      if (cur) {
+        var now = Date.now();
+        if (now - cur.last > IDLE) drop();
+        else if (busy()) { cur.gone = 0; var mv = ((_memberPresence[mid()] || {}).edit || {})[SID]; if (mv && mv.t) cur.t0 = mv.t; if (now - cur.beat > BEAT) put(); }
+        else if (!cur.gone) cur.gone = now;
+        else if (now - cur.gone > 1200) drop(); // 저장이 먼저 나간 뒤에 푼다
+      }
+      paint();
+    }, 600);
+    window.addEventListener('pagehide', drop); window.addEventListener('beforeunload', function() { if (!window._issueDirty) drop(); });
+    function hit(e) {
+      var el = e.target; if (!el || !el.closest || e.isTrusted === false && e._lkSkip) return;
+      var t = e.type, k = keyOf(el);
+      if ((t === 'mousedown' || t === 'touchstart') && !e.button) { ptr = el; ptrAt = Date.now(); if (!el.closest('#a13Pop, #a13Psel')) popK = k.replace(/\*$/, ''); }
+      if (!k) return;
+      var c = el.closest(FIELD), by = A.lockBy(k);
+      if (by) {
+        if (t === 'keydown' && (!c || /^(Tab|Escape|Shift|Control|Alt|Meta|Arrow\w+|Home|End|PageUp|PageDown)$/.test(e.key) || ((e.ctrlKey || e.metaKey) && /^[ac]$/i.test(e.key)))) return;
+        if (t === 'focusin') { if (c && Date.now() - ptrAt < 1000) { e.stopImmediatePropagation(); c.blur(); say(k, by); } return; }
+        if (t !== 'touchstart' && e.cancelable) e.preventDefault();
+        e.stopImmediatePropagation();
+        if (t === 'change' && c) { if (c.tagName === 'SELECT' && c._lkv !== undefined) c.value = c._lkv; setTimeout(function() { A.render(true); }, 0); }
+        say(k, by); return;
+      }
+      if (c && !c.closest('#a13Pop') && !/^(search)$/.test(c.type)) {
+        if (t === 'focusin') { c._lkv = c.value; if (ptr && Date.now() - ptrAt < 1000 && (ptr === c || c.contains(ptr))) take(k); }
+        else if (t === 'beforeinput' || t === 'change' || t === 'paste' || (t === 'keydown' && !/^(Tab|Escape|Shift|Control|Alt|Meta)$/.test(e.key))) take(k);
+      }
+      if (cur && cur.k === k) cur.last = Date.now();
+      if (t === 'click' && !c && el.closest('.mc-wrap')) take(k); // 안건·담당자 칩
+      if (t === 'click' && !c && !el.closest('#a13Pop')) setTimeout(function() { var ae = document.activeElement; if (ae && ae.classList && ae.classList.contains('a13-note-ta')) { ae._lkk = k; take(k); } else if (document.querySelector('#a13Pop')) { popK = k; take(k); } }, 0);
+      if ((t === 'mousedown' || t === 'touchstart') && k.charAt(0) === 'p' && el.closest('.gantt-bar') && !e.button) { dragTo = Date.now() + 60000; take(k); var end = function() { dragTo = 0; ['mouseup', 'touchend', 'touchcancel'].forEach(function(x) { window.removeEventListener(x, end, true); }); }; ['mouseup', 'touchend', 'touchcancel'].forEach(function(x) { window.addEventListener(x, end, true); }); }
+    }
+    ['mousedown', 'touchstart', 'click', 'focusin', 'keydown', 'beforeinput', 'change', 'paste'].forEach(function(t) { window.addEventListener(t, hit, t === 'touchstart' ? { capture: true, passive: true } : true); });
+    // 여러 건을 한 번에 바꿀 때는 남이 고치고 있는 이슈만 뺀다
+    ['bulk', 'bulkSet', 'bulkVerifyDone'].forEach(function(f) { var o = A[f]; A[f] = function() {
+      var hold = {}, who = ''; Object.keys(A.sel).forEach(function(id) { var by = A.lockBy('i:' + id); if (by) { hold[id] = A.sel[id]; delete A.sel[id]; who = by.name; } });
+      var n = Object.keys(hold).length; if (!n) return o.apply(this, arguments);
+      var r; if (Object.keys(A.sel).length) r = o.apply(this, arguments);
+      Object.keys(hold).forEach(function(id) { A.sel[id] = hold[id]; }); A.render(true);
+      setTimeout(function() { _showToast(who + '님이 수정 중인 이슈 ' + n + '건은 바꾸지 않았습니다', 3500, 'error'); }, 300); return r;
+    }; });
+    // 보드에서 끌어 상태를 바꿀 때
+    var di = A.dropIssue; A.dropIssue = function(e) { var id = ''; try { id = (e.dataTransfer.getData('text/plain') || '').replace(/^issue:/, ''); } catch (x) {} var by = A.lockBy('i:' + id); if (by) { e.preventDefault(); say('i:' + id, by); return; } return di.apply(this, arguments); };
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
 })();
 
